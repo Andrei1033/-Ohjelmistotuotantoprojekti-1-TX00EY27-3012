@@ -7,10 +7,7 @@
     <option name="selectedModelId" value="auto" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="f31bb096-3bbe-40b0-8ac5-86f65a3fc9f4" name="Changes" comment="sonar added to jenkis">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Classroom_Attendance_System/src/main/java/com/example/app/View/Admin.java" beforeDir="false" afterPath="$PROJECT_DIR$/Classroom_Attendance_System/src/main/java/com/example/app/View/Admin.java" afterDir="false" />
-    </list>
+    <list default="true" id="f31bb096-3bbe-40b0-8ac5-86f65a3fc9f4" name="Changes" comment="Improve Logout Button and sidebar" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -297,15 +294,7 @@
       <workItem from="1794683492768" duration="751000" />
       <workItem from="1794745991083" duration="7151000" />
       <workItem from="1795801323276" duration="22000" />
-      <workItem from="1795883274928" duration="5085000" />
-    </task>
-    <task id="LOCAL-00009" summary="Tehty jacoko ja minun StudentAttendanceTracking sivu + unversioned files.">
-      <option name="closed" value="true" />
-      <created>1789216507786</created>
-      <option name="number" value="00009" />
-      <option name="presentableId" value="LOCAL-00009" />
-      <option name="project" value="LOCAL" />
-      <updated>1789216507786</updated>
+      <workItem from="1795883274928" duration="5443000" />
     </task>
     <task id="LOCAL-00010" summary="b">
       <option name="closed" value="true" />
@@ -691,7 +680,15 @@
       <option name="project" value="LOCAL" />
       <updated>1795887703475</updated>
     </task>
-    <option name="localTasksCounter" value="58" />
+    <task id="LOCAL-00058" summary="Improve Logout Button and sidebar">
+      <option name="closed" value="true" />
+      <created>1795888722976</created>
+      <option name="number" value="00058" />
+      <option name="presentableId" value="LOCAL-00058" />
+      <option name="project" value="LOCAL" />
+      <updated>1795888722976</updated>
+    </task>
+    <option name="localTasksCounter" value="59" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -735,7 +732,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="c" />
     <MESSAGE value="&quot;empty&quot; test files" />
     <MESSAGE value="ja ebat obosralsja" />
     <MESSAGE value="StudentControllerTest.java" />
@@ -760,7 +756,8 @@
     <MESSAGE value="&quot;Hard-coded default password hash removed. Value is now injected via DEFAULT_PASSWORD_HASH environment variable. SonarQube issue S2068 resolved.&quot;" />
     <MESSAGE value="added and runed custom spotless formater." />
     <MESSAGE value="sonar added to jenkis" />
-    <option name="LAST_COMMIT_MESSAGE" value="sonar added to jenkis" />
+    <MESSAGE value="Improve Logout Button and sidebar" />
+    <option name="LAST_COMMIT_MESSAGE" value="Improve Logout Button and sidebar" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
