@@ -140,7 +140,7 @@ public class TeacherController {
     // =============================================================
 
     public List<User> getAllStudents(int courseId) {
-        return courseDao.getAllStudents();
+        return courseDao.getAvailableStudentsForCourse(courseId);
     }
 
     public boolean addStudents(List<Integer> studentIds, int courseId) {
