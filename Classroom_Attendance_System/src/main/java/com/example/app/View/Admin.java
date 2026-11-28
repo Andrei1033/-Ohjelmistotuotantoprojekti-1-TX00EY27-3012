@@ -132,15 +132,7 @@ public class Admin {
         VBox userInfo = new VBox(0, userNameLabel, userRoleLabel);
         user.getChildren().addAll(avatar, userInfo);
 
-        Button logout = new Button(i18n.t("app.logout"));
-        logout.setMaxWidth(Double.MAX_VALUE);
-        logout.setStyle("-fx-background-color: transparent; -fx-text-fill: #A9B0BD; "
-                + "-fx-font-size: 9px; -fx-alignment: CENTER-LEFT; -fx-cursor: hand;");
-        logout.setOnAction(event -> {
-            if (onLogout != null) {
-                onLogout.run();
-            }
-        });
+        Button logout = ViewSupport.createLogoutButton(onLogout);
 
         user.setOnMouseClicked(event -> {
             if (currentUser != null && user.getScene() != null) {
@@ -152,7 +144,7 @@ public class Admin {
             }
         });
 
-        sidebar.getChildren().addAll(header, new Region(), coursesButton, spacer, languageCombo, logout, user);
+        sidebar.getChildren().addAll(header, new Region(), coursesButton, spacer, languageCombo, user);
 
         HBox filters = new HBox(10);
         filters.setAlignment(Pos.CENTER_LEFT);
@@ -366,6 +358,11 @@ public class Admin {
         content.getChildren().addAll(filters, table);
 
         VBox.setVgrow(table, Priority.ALWAYS);
+
+        VBox logoutBox = new VBox(logout);
+        logoutBox.setPadding(new Insets(14, 0, 0, 0));
+        logoutBox.setAlignment(Pos.CENTER_RIGHT);
+        content.getChildren().add(logoutBox);
 
         BorderPane root = new BorderPane();
 
