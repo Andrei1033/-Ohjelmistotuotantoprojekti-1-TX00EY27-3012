@@ -1,26 +1,102 @@
+# Sprint 7 -katselmointiraportti
 
-## Sprintissä suoritetut tehtävät
+## 1. Sprintin tavoite ja yhteenveto tehdyistä töistä
 
-Täydennä vain sprintissä todella suoritetut tehtävät. Linkitä Trello-kortit, commitit ja testitulokset.
+Sprint 7:n tavoitteena oli varmistaa Classroom Attendance System -sovelluksen toimivuus Sprint 6:n hyväksymiskriteerien perusteella, tunnistaa ja korjata testauksessa löytyviä virheitä sekä varmistaa projektin laatu CI/CD-putken ja staattisen koodianalyysin avulla.
 
-| Tehtävä / käyttäjätarina | Toteutunut työ | Tulos / näyttö | Tila |
-|---|---|---|---|
-| Testisuunnitelma ja testien suoritus | [Täydennä suoritetut testit ja ympäristö.] | [Testiraportin linkki tai polku.] | [Valmis / Kesken] |
-| Yksikkö- ja integraatiotestit | [Täydennä ajon tulos ja korjatut regressiot.] | [Maven/Jenkins-ajon linkki.] | [Valmis / Kesken] |
-| Bugien korjaukset | [Kirjaa korjaukset tunnuksittain.] | [Issue- ja uudelleentestauksen näyttö.] | [Valmis / Kesken] |
-| Trellon backlog refinement | [Kirjaa päivitetyt storyt, AC:t, arviot ja omistajat.] | [Trello-korttien linkit.] | [Valmis / Kesken] |
-| Jenkins, Docker ja SonarQube | [Kirjaa build, test, analyysi ja image-julkaisu.] | [Build-linkki ja Sonar-kuvakaappaus.] | [Valmis / Kesken] |
-| UAT ja heuristinen arviointi | [Kirjaa Sprint 6 -kriteerien uusintatestit ja arvio.] | [Raporttilinkit.] | [Valmis / Kesken] |
-| Tekniset dokumentit ja arkkitehtuuri | [Kirjaa päivitetyt määrittelyt ja kaaviot.] | [GitHub-polut/commitit.] | [Valmis / Kesken] |
+Sprintin aikana tiimi suoritti seuraavia tehtäviä:
+
+- Laadittiin toiminnallisen ja ei-toiminnallisen testauksen testaussuunnitelma.
+- Suoritettiin yksikkö- ja integraatiotestausta.
+- Kirjattiin ja seurattiin testauksessa havaittuja virheitä ja ongelmia.
+- Tarkistettiin ja päivitettiin Trellon käyttäjätarinoita ja tehtäviä.
+- Suoritettiin staattista koodianalyysiä SonarQubella, PMD:llä ja SpotBugsilla.
+- Toteutettiin Nielsenin heuristinen arviointi.
+- Suoritettiin käyttäjähyväksyntätestaus (UAT) Sprint 6:n hyväksymiskriteerien perusteella.
+- Laadittiin jälkikäteen puuttuneet Sprint 5:n ja Sprint 6:n suunnitelmat ja katselmointiraportit, koska niitä ei ollut tehty kyseisten sprinttien aikana.
+
+## 2. Toiminnallisten tehtävien yksityiskohdat
+
+### 2.1 Yksikkö- ja integraatiotestaus
+
+Sprintin aikana suoritettiin yksikkö- ja integraatiotestausta sovelluksen keskeisten toimintojen varmistamiseksi. Testauksessa tarkasteltiin erityisesti käyttäjien, kurssien, oppituntien ja läsnäolotietojen käsittelyä sekä eri järjestelmäkomponenttien yhteistoimintaa.
+
+### 2.2 Bugien ja ongelmien seuranta
+
+Testauksen aikana löydetyille virheille ja ongelmille laadittiin bugiseurantataulukko. Taulukkoon kirjattiin ongelman kuvaus, vakavuus, tila, vastuuhenkilö ja tehty korjaus.
+
+Sprintin aikana käsiteltiin esimerkiksi seuraavia ongelmia:
+
+- Ylläpitäjän käyttäjänluontinäkymään lisättiin puuttuva sukunimikenttä.
+- Opettajan kurssille lisäämien opiskelijoiden päällekkäinen lisääminen estettiin.
+- Ylläpitäjän uloskirjautumispainikkeen kokoa ja sijaintia korjattiin.
+- Läsnäoloprosentin automaattista päivittymistä parannettiin.
+- Kielenvaihtopainikkeen väriä muutettiin.
+- Virheellisillä kirjautumistiedoilla näytettävää varoitusilmoitusta kehitettiin.
+
+### 2.3 Tuotebacklogin tarkentaminen
+
+Trellon tuotebacklog tarkistettiin ja käyttäjätarinoita sekä tehtäviä päivitettiin vastaamaan sovelluksen nykyisiä toiminnallisuuksia. Tavoitteena oli varmistaa, että projektin tehtävät ja niiden hyväksymiskriteerit vastaavat toteutettua järjestelmää.
+
+## 3. Ei-toiminnallisten tehtävien yksityiskohdat
+
+### 3.1 CI/CD ja staattinen koodianalyysi
+
+Projektin CI/CD-prosessia suoritettiin Jenkinsillä. Staattisessa koodianalyysissä hyödynnettiin SonarQubea, PMD:tä ja SpotBugsia mahdollisten koodin laatuun ja turvallisuuteen liittyvien ongelmien tunnistamiseksi.
+
+SonarQube-raportin kuvakaappaukset:
+
+<img width="897" height="438" alt="image" src="https://github.com/user-attachments/assets/4a3780b9-9222-40b8-b3b2-c62f5f916b66" />
 
 
+### 3.2 Heuristinen arviointi
 
+Sovellukselle suoritettiin Nielsenin kymmeneen käytettävyysheuristiikkaan perustuva arviointi. Arvioinnissa tarkasteltiin sovelluksen käyttöliittymää, navigointia, palautteita, virheilmoituksia ja käytettävyyttä.
 
-## Tiimin jäsenten sprinttiin käyttämä aika
+Arvioinnissa löydetyt ongelmat dokumentoitiin vakavuusluokituksineen ja parannusehdotuksineen.
 
-| Tiimin jäsen | Käytetty aika (h) |
-|---|---:|
-| Khaled Marai | 25 |
-| Andrei Tsizikov | 25 |
-| Aaro Haavisto  | 25 |
-| Sidiiq Mohamed | 25 |
+### 3.3 Käyttäjähyväksyntätestaus (UAT)
+
+Käyttäjähyväksyntätestaus suoritettiin Sprint 6:ssa määriteltyjen hyväksymiskriteerien perusteella. Testauksessa tarkistettiin sovelluksen keskeisten toimintojen vastaavuus määriteltyihin vaatimuksiin.
+
+Testien tulokset ja mahdolliset havaitut ongelmat dokumentoitiin erilliseen UAT-raporttiin.
+
+## 4. Dokumentaation päivitykset
+
+Sprint 7:n aikana projektin dokumentaatiota täydennettiin ja päivitettiin testauksen tulosten perusteella.
+
+Lisäksi tiimi laati jälkikäteen Sprint 5:n ja Sprint 6:n puuttuneet suunnitelmat ja katselmointiraportit, koska kyseisiä dokumentteja ei ollut laadittu alkuperäisten sprinttien aikana. Näin projektin dokumentaatiota saatiin täydennettyä ja yhtenäistettyä.
+
+Sprint 7:n aikana laadittiin ja päivitettiin myös seuraavia dokumentteja:
+
+- Testaussuunnitelma.
+- Sijoittelukaavio.
+- UAT-Testit
+- Heuristisen arvioinnin raportti.
+
+## 5. Jatkotoimenpiteet
+
+Seuraavaksi projektissa keskitytään sovelluksen ja dokumentaation viimeistelyyn.
+
+- Keskeneräisten virhekorjausten viimeistely.
+- Korjattujen toimintojen uudelleentestaus.
+- Avoimien bugien ja ongelmien arviointi.
+- Projektin lopullisen dokumentaation tarkistaminen.
+- Sovelluksen lopullisen version ja Docker-julkaisun toimivuuden varmistaminen.
+
+## 6. Tiimin jäsenten osallistuminen
+
+| Tiimin jäsen | Tehtävät | Käytetty aika (h) | Oppituntien tehtävät |
+|---|---|---:|---|
+| Khaled Marai | | | |
+| Andrei Tsizikov | | | |
+| Aaro Haavisto | | | |
+| Sidiiq Mohamed | | | |
+
+## 7. Katselmoinnin yhteenveto
+
+Sprint 7:n aikana keskityttiin Classroom Attendance System -sovelluksen testaukseen, laadunvarmistukseen ja dokumentaation täydentämiseen. Tiimi suoritti toiminnallista ja ei-toiminnallista testausta, heuristisen arvioinnin sekä käyttäjähyväksyntätestauksen.
+
+Testauksessa löydettyjä ongelmia kirjattiin bugiseurantataulukkoon, ja useita sovelluksen toiminnallisuuteen ja käyttöliittymään liittyviä korjauksia toteutettiin. Lisäksi projektin staattista koodilaatua arvioitiin analyysityökaluilla ja CI/CD-prosessia suoritettiin Jenkinsissä.
+
+Sprintin aikana täydennettiin myös aiemmin puuttunutta Sprint 5:n ja Sprint 6:n dokumentaatiota. Sprintin tuloksena projektin testaus- ja projektidokumentaatiota saatiin kattavammaksi ja sovelluksen viimeistelyä edistettiin.
