@@ -7,17 +7,8 @@
     <option name="selectedModelId" value="auto" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="f31bb096-3bbe-40b0-8ac5-86f65a3fc9f4" name="Changes" comment="admin page create new user window added Last Name field.">
+    <list default="true" id="f31bb096-3bbe-40b0-8ac5-86f65a3fc9f4" name="Changes" comment="added to warning to login page if email or password are wrong + warning if no internet">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Classroom_Attendance_System/src/main/java/com/example/app/App.java" beforeDir="false" afterPath="$PROJECT_DIR$/Classroom_Attendance_System/src/main/java/com/example/app/App.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Classroom_Attendance_System/src/main/java/com/example/app/Controller/LoginController.java" beforeDir="false" afterPath="$PROJECT_DIR$/Classroom_Attendance_System/src/main/java/com/example/app/Controller/LoginController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Classroom_Attendance_System/src/main/java/com/example/app/DaoElements/LoginDao/UserDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/Classroom_Attendance_System/src/main/java/com/example/app/DaoElements/LoginDao/UserDao.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Classroom_Attendance_System/src/main/java/com/example/app/View/Login.java" beforeDir="false" afterPath="$PROJECT_DIR$/Classroom_Attendance_System/src/main/java/com/example/app/View/Login.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Classroom_Attendance_System/src/main/resources/MessagesBundle_ar_AR.properties" beforeDir="false" afterPath="$PROJECT_DIR$/Classroom_Attendance_System/src/main/resources/MessagesBundle_ar_AR.properties" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Classroom_Attendance_System/src/main/resources/MessagesBundle_en_EN.properties" beforeDir="false" afterPath="$PROJECT_DIR$/Classroom_Attendance_System/src/main/resources/MessagesBundle_en_EN.properties" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Classroom_Attendance_System/src/main/resources/MessagesBundle_fi_FI.properties" beforeDir="false" afterPath="$PROJECT_DIR$/Classroom_Attendance_System/src/main/resources/MessagesBundle_fi_FI.properties" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Classroom_Attendance_System/src/main/resources/MessagesBundle_ja_JP.properties" beforeDir="false" afterPath="$PROJECT_DIR$/Classroom_Attendance_System/src/main/resources/MessagesBundle_ja_JP.properties" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Classroom_Attendance_System/src/main/resources/MessagesBundle_ru_RU.properties" beforeDir="false" afterPath="$PROJECT_DIR$/Classroom_Attendance_System/src/main/resources/MessagesBundle_ru_RU.properties" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -306,15 +297,7 @@
       <workItem from="1794745991083" duration="7151000" />
       <workItem from="1795801323276" duration="22000" />
       <workItem from="1795883274928" duration="5443000" />
-      <workItem from="1795955346055" duration="4051000" />
-    </task>
-    <task id="LOCAL-00012" summary="most important features in student pages are done">
-      <option name="closed" value="true" />
-      <created>1790282002239</created>
-      <option name="number" value="00012" />
-      <option name="presentableId" value="LOCAL-00012" />
-      <option name="project" value="LOCAL" />
-      <updated>1790282002239</updated>
+      <workItem from="1795955346055" duration="5663000" />
     </task>
     <task id="LOCAL-00013" summary="All pages now open in full screen automaticaly">
       <option name="closed" value="true" />
@@ -700,7 +683,15 @@
       <option name="project" value="LOCAL" />
       <updated>1795950381652</updated>
     </task>
-    <option name="localTasksCounter" value="61" />
+    <task id="LOCAL-00061" summary="added to warning to login page if email or password are wrong + warning if no internet">
+      <option name="closed" value="true" />
+      <created>1795963644782</created>
+      <option name="number" value="00061" />
+      <option name="presentableId" value="LOCAL-00061" />
+      <option name="project" value="LOCAL" />
+      <updated>1795963644783</updated>
+    </task>
+    <option name="localTasksCounter" value="62" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -744,7 +735,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="StudentControllerTest.java" />
     <MESSAGE value="UserDaoTest + UserTest" />
     <MESSAGE value="AttendanceDaoTest + CourseDaoTest" />
     <MESSAGE value="AttendanceRecordTest + CourseTest + ProfileEditWindowTest" />
@@ -769,7 +759,8 @@
     <MESSAGE value="Improve Logout Button and sidebar" />
     <MESSAGE value="Merge branch 'fixing-issues'&#10;logout button in admin page" />
     <MESSAGE value="admin page create new user window added Last Name field." />
-    <option name="LAST_COMMIT_MESSAGE" value="admin page create new user window added Last Name field." />
+    <MESSAGE value="added to warning to login page if email or password are wrong + warning if no internet" />
+    <option name="LAST_COMMIT_MESSAGE" value="added to warning to login page if email or password are wrong + warning if no internet" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

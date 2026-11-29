@@ -4,7 +4,10 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import com.example.app.Model.LoginComponents.Role;
 import com.example.app.Model.LoginComponents.User;
+import com.example.app.Model.StudentComponents.AttendanceRecord;
 import com.example.app.Model.StudentComponents.Course;
+import java.time.LocalDateTime;
+import java.util.Map;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -295,6 +298,59 @@ class StudentStartPageTest extends ApplicationTest {
     }
 
     // Interaction
+
+    @Test
+    @DisplayName("Attendance summary shows 75 percent for present, late and absent records")
+    void testAttendanceSummary() {
+        LocalDateTime now = LocalDateTime.now();
+        List<AttendanceRecord> records = List.of(
+                new AttendanceRecord(1, now, now.plusHours(1), "A", "present"),
+                new AttendanceRecord(2, now, now.plusHours(1), "B", "late"),
+                new AttendanceRecord(3, now, now.plusHours(1), "C", "absent"),
+                new AttendanceRecord(4, now, now.plusHours(1), "D", "excused"));
+
+        interact(() -> view = new StudentStartPage(testUser, testCourses,
+                Map.of(testCourses.get(0).getId(), records), selectedCourse::set,
+                () -> loggedOut.set(true), () -> { }));
+
+        assertNotNull(findAllByType(view, Label.class).stream()
+                .filter(label -> label.getText().contains("75") || label.getText().contains("75%"))
+                .findFirst().orElse(null), "Attendance percentage should be displayed");
+        assertTrue(findAllByType(view, VBox.class).stream()
+                .anyMatch(card -> card.getPrefHeight() == 112), "Attendance cards should use 112px height");
+    }
+
+    @Test
+    @DisplayName("Empty attendance map does not increase course card height")
+    void testNoAttendanceSummaryForEmptyMap() {
+        interact(() -> view = new StudentStartPage(testUser, testCourses, Map.of(),
+                selectedCourse::set, () -> loggedOut.set(true), () -> { }));
+
+        for (VBox card : findCourseCards()) {
+            assertEquals(90, card.getPrefHeight(), 0.01);
+        }
+    }
+
+    @Test
+    @DisplayName("Right-button card event does not select a course")
+    void testSecondaryMouseButtonDoesNotSelectCourse() {
+        VBox card = findCourseCards().get(0);
+        interact(() -> {
+            MouseEvent event = new MouseEvent(MouseEvent.MOUSE_CLICKED, 0, 0, 0, 0, MouseButton.SECONDARY,
+                    1, false, false, false, false, true, false, false, false, false, false, null);
+            card.fireEvent(event);
+        });
+        assertNull(selectedCourse.get());
+    }
+
+    @Test
+    @DisplayName("Profile update callback is accepted without firing during construction")
+    void testProfileUpdateCallbackIsNotPremature() {
+        AtomicBoolean profileUpdated = new AtomicBoolean(false);
+        interact(() -> view = new StudentStartPage(testUser, testCourses, selectedCourse::set,
+                () -> loggedOut.set(true), () -> profileUpdated.set(true)));
+        assertFalse(profileUpdated.get());
+    }
 
     @Test
     @DisplayName("Clicking a course card triggers onCourseSelected with that course")
