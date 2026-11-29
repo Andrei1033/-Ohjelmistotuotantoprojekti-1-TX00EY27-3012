@@ -113,9 +113,8 @@ public class TeacherController {
             return;
         }
 
-        TeacherAttendanceTracking tracking = new TeacherAttendanceTracking(currentTeacher, course, lessonId, () -> {
-            // Päivitetään kurssisivu tarvittaessa.
-        });
+        TeacherAttendanceTracking tracking = new TeacherAttendanceTracking(currentTeacher, course, lessonId,
+                () -> openCoursePage(courseId));
 
         tracking.show();
     }
