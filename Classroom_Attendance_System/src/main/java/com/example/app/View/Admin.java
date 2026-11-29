@@ -445,7 +445,12 @@ public class Admin {
             dialog.getDialogPane().getButtonTypes().add(delete);
         }
 
-        TextField name = new TextField(user == null ? "" : user.getName());
+        String[] existingName = user == null ? new String[]{"", ""}
+                : user.getName().trim().split("\\s+", 2);
+        TextField firstName = new TextField(existingName[0]);
+        TextField lastName = new TextField(existingName.length > 1 ? existingName[1] : "");
+        firstName.setId("firstNameField");
+        lastName.setId("lastNameField");
         TextField email = new TextField(user == null ? "" : user.getEmail());
         ComboBox<String> role = new ComboBox<>(FXCollections.observableArrayList(i18n.t("admin.userRoleStudent"),
                 i18n.t("admin.userRoleTeacher"), i18n.t("admin.userRoleAdmin")));
@@ -483,12 +488,13 @@ public class Admin {
         fields.getStyleClass().add("admin-dialog-fields");
         fields.setHgap(10);
         fields.setVgap(10);
-        fields.addRow(0, new Label(i18n.t("admin.userName")), name);
-        fields.addRow(1, new Label(i18n.t("admin.userEmail")), email);
-        fields.addRow(2, new Label(i18n.t("admin.userRole")), role);
-        fields.addRow(3, new Label(i18n.t("admin.userCourses")), courseFields);
-        fields.addRow(4, new Label(i18n.t("login.password")), password);
-        fields.addRow(5, new Label(i18n.t("app.confirm")), confirmPassword);
+        fields.addRow(0, new Label(i18n.t("profile.firstName")), firstName);
+        fields.addRow(1, new Label(i18n.t("profile.lastName")), lastName);
+        fields.addRow(2, new Label(i18n.t("admin.userEmail")), email);
+        fields.addRow(3, new Label(i18n.t("admin.userRole")), role);
+        fields.addRow(4, new Label(i18n.t("admin.userCourses")), courseFields);
+        fields.addRow(5, new Label(i18n.t("login.password")), password);
+        fields.addRow(6, new Label(i18n.t("app.confirm")), confirmPassword);
         ScrollPane scrollPane = new ScrollPane(fields);
         scrollPane.setFitToWidth(true);
         scrollPane.setPrefViewportHeight(360);
@@ -546,13 +552,18 @@ public class Admin {
                 if (!selectedPassword.isBlank() && !selectedPassword.equals(confirmPassword.getText())) {
                     throw new IllegalArgumentException(i18n.t("admin.confirmPasswordMismatch"));
                 }
+                String enteredFirstName = firstName.getText().trim();
+                String enteredLastName = lastName.getText().trim();
+                if (enteredFirstName.isBlank() || enteredLastName.isBlank()) {
+                    throw new IllegalArgumentException(i18n.t("admin.invalidUserData"));
+                }
                 if (user == null) {
-                    controller.addUser(name.getText(), email.getText(), selectedRole, selectedCourses,
-                            selectedPassword);
+                    controller.addUser(enteredFirstName, enteredLastName, email.getText(), selectedRole,
+                            selectedCourses, selectedPassword);
                 }
                 else {
-                    controller.updateUser(user, name.getText(), email.getText(), selectedRole, selectedCourses,
-                            selectedPassword.isBlank() ? null : selectedPassword);
+                    controller.updateUser(user, enteredFirstName, enteredLastName, email.getText(), selectedRole,
+                            selectedCourses, selectedPassword.isBlank() ? null : selectedPassword);
                 }
                 table.refresh();
             }

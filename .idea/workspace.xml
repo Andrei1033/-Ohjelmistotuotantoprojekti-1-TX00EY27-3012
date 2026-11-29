@@ -7,7 +7,12 @@
     <option name="selectedModelId" value="auto" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="f31bb096-3bbe-40b0-8ac5-86f65a3fc9f4" name="Changes" comment="Improve Logout Button and sidebar" />
+    <list default="true" id="f31bb096-3bbe-40b0-8ac5-86f65a3fc9f4" name="Changes" comment="Merge branch 'fixing-issues'&#10;logout button in admin page">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Classroom_Attendance_System/src/main/java/com/example/app/Controller/AdminController.java" beforeDir="false" afterPath="$PROJECT_DIR$/Classroom_Attendance_System/src/main/java/com/example/app/Controller/AdminController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Classroom_Attendance_System/src/main/java/com/example/app/DaoElements/AdminDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/Classroom_Attendance_System/src/main/java/com/example/app/DaoElements/AdminDao.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Classroom_Attendance_System/src/main/java/com/example/app/View/Admin.java" beforeDir="false" afterPath="$PROJECT_DIR$/Classroom_Attendance_System/src/main/java/com/example/app/View/Admin.java" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -33,7 +38,7 @@
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="main" />
+        <entry key="$PROJECT_DIR$" value="fixing-issues" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -124,7 +129,7 @@
     "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrary": "JUnit5",
     "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit5": "",
     "copilot.chat.legacySessionMetadata.migrated": "true",
-    "git-widget-placeholder": "fixing-issues",
+    "git-widget-placeholder": "main",
     "junie.onboarding.icon.badge.shown": "true",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "C:/Users/andre/Documents/metropolia_tehtavat/-Ohjelmistotuotantoprojekti-1-TX00EY27-3012/Documents/SQLKaaviot",
@@ -295,14 +300,6 @@
       <workItem from="1794745991083" duration="7151000" />
       <workItem from="1795801323276" duration="22000" />
       <workItem from="1795883274928" duration="5443000" />
-    </task>
-    <task id="LOCAL-00010" summary="b">
-      <option name="closed" value="true" />
-      <created>1789362924961</created>
-      <option name="number" value="00010" />
-      <option name="presentableId" value="LOCAL-00010" />
-      <option name="project" value="LOCAL" />
-      <updated>1789362924961</updated>
     </task>
     <task id="LOCAL-00011" summary="olen tehny login logika. nyt main sivu aloita ohjelma">
       <option name="closed" value="true" />
@@ -688,7 +685,15 @@
       <option name="project" value="LOCAL" />
       <updated>1795888722976</updated>
     </task>
-    <option name="localTasksCounter" value="59" />
+    <task id="LOCAL-00059" summary="Merge branch 'fixing-issues'&#10;logout button in admin page">
+      <option name="closed" value="true" />
+      <created>1795949349860</created>
+      <option name="number" value="00059" />
+      <option name="presentableId" value="LOCAL-00059" />
+      <option name="project" value="LOCAL" />
+      <updated>1795949349860</updated>
+    </task>
+    <option name="localTasksCounter" value="60" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -732,7 +737,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="&quot;empty&quot; test files" />
     <MESSAGE value="ja ebat obosralsja" />
     <MESSAGE value="StudentControllerTest.java" />
     <MESSAGE value="UserDaoTest + UserTest" />
@@ -757,7 +761,8 @@
     <MESSAGE value="added and runed custom spotless formater." />
     <MESSAGE value="sonar added to jenkis" />
     <MESSAGE value="Improve Logout Button and sidebar" />
-    <option name="LAST_COMMIT_MESSAGE" value="Improve Logout Button and sidebar" />
+    <MESSAGE value="Merge branch 'fixing-issues'&#10;logout button in admin page" />
+    <option name="LAST_COMMIT_MESSAGE" value="Merge branch 'fixing-issues'&#10;logout button in admin page" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
