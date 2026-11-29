@@ -7,9 +7,7 @@
     <option name="selectedModelId" value="auto" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="f31bb096-3bbe-40b0-8ac5-86f65a3fc9f4" name="Changes" comment="added to warning to login page if email or password are wrong + warning if no internet">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-    </list>
+    <list default="true" id="f31bb096-3bbe-40b0-8ac5-86f65a3fc9f4" name="Changes" comment="updated tests LoginTest.java, MainTest.java, StudentStertPageTest.java" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -297,15 +295,7 @@
       <workItem from="1794745991083" duration="7151000" />
       <workItem from="1795801323276" duration="22000" />
       <workItem from="1795883274928" duration="5443000" />
-      <workItem from="1795955346055" duration="5663000" />
-    </task>
-    <task id="LOCAL-00013" summary="All pages now open in full screen automaticaly">
-      <option name="closed" value="true" />
-      <created>1790282600522</created>
-      <option name="number" value="00013" />
-      <option name="presentableId" value="LOCAL-00013" />
-      <option name="project" value="LOCAL" />
-      <updated>1790282600522</updated>
+      <workItem from="1795955346055" duration="6112000" />
     </task>
     <task id="LOCAL-00014" summary="litlebit updated db">
       <option name="closed" value="true" />
@@ -691,7 +681,15 @@
       <option name="project" value="LOCAL" />
       <updated>1795963644783</updated>
     </task>
-    <option name="localTasksCounter" value="62" />
+    <task id="LOCAL-00062" summary="updated tests LoginTest.java, MainTest.java, StudentStertPageTest.java">
+      <option name="closed" value="true" />
+      <created>1795965295515</created>
+      <option name="number" value="00062" />
+      <option name="presentableId" value="LOCAL-00062" />
+      <option name="project" value="LOCAL" />
+      <updated>1795965295515</updated>
+    </task>
+    <option name="localTasksCounter" value="63" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -735,7 +733,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="UserDaoTest + UserTest" />
     <MESSAGE value="AttendanceDaoTest + CourseDaoTest" />
     <MESSAGE value="AttendanceRecordTest + CourseTest + ProfileEditWindowTest" />
     <MESSAGE value="maby some pom problem" />
@@ -760,7 +757,8 @@
     <MESSAGE value="Merge branch 'fixing-issues'&#10;logout button in admin page" />
     <MESSAGE value="admin page create new user window added Last Name field." />
     <MESSAGE value="added to warning to login page if email or password are wrong + warning if no internet" />
-    <option name="LAST_COMMIT_MESSAGE" value="added to warning to login page if email or password are wrong + warning if no internet" />
+    <MESSAGE value="updated tests LoginTest.java, MainTest.java, StudentStertPageTest.java" />
+    <option name="LAST_COMMIT_MESSAGE" value="updated tests LoginTest.java, MainTest.java, StudentStertPageTest.java" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

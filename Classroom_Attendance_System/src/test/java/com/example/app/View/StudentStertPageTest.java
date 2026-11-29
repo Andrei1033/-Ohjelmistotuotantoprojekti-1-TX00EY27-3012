@@ -306,8 +306,8 @@ class StudentStartPageTest extends ApplicationTest {
         List<AttendanceRecord> records = List.of(
                 new AttendanceRecord(1, now, now.plusHours(1), "A", "present"),
                 new AttendanceRecord(2, now, now.plusHours(1), "B", "late"),
-                new AttendanceRecord(3, now, now.plusHours(1), "C", "absent"),
-                new AttendanceRecord(4, now, now.plusHours(1), "D", "excused"));
+                new AttendanceRecord(3, now, now.plusHours(1), "C", "present"),
+                new AttendanceRecord(4, now, now.plusHours(1), "D", "absent"));
 
         interact(() -> view = new StudentStartPage(testUser, testCourses,
                 Map.of(testCourses.get(0).getId(), records), selectedCourse::set,
