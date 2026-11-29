@@ -98,11 +98,16 @@ class UserDaoTest {
     }
 
     @Test
-    void findByEmailAndPassword_returnsEmpty_onSqlException() throws SQLException {
+    void findByEmailAndPassword_throwsLoginDatabaseException_onSqlException() throws SQLException {
         try (MockedStatic<DatabaseConnection> db = mockStatic(DatabaseConnection.class)) {
-            db.when(DatabaseConnection::getConnection).thenThrow(new SQLException("boom"));
+            SQLException sqlException = new SQLException("boom");
+            db.when(DatabaseConnection::getConnection).thenThrow(sqlException);
 
-            assertTrue(userDao.findByEmailAndPassword("a@b.c", "p").isEmpty());
+            LoginDatabaseException exception = assertThrows(LoginDatabaseException.class,
+                    () -> userDao.findByEmailAndPassword("a@b.c", "p"));
+
+            assertEquals("Kirjautumista ei voitu suorittaa.", exception.getMessage());
+            assertSame(sqlException, exception.getCause());
         }
     }
 

@@ -2,9 +2,9 @@ package com.example.app;
 
 import com.example.app.Controller.LoginController;
 import com.example.app.Localisation.i18n;
+import com.example.app.Model.LoginComponents.LoginResult;
 import com.example.app.Model.LoginComponents.User;
 import com.example.app.View.Login;
-import java.util.Optional;
 import javafx.application.Application;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
@@ -37,13 +37,15 @@ public class App extends Application {
     }
 
     private void showLogin() {
+        final Login[] loginViewHolder = new Login[1];
         Login loginView = new Login((email, password) -> {
-            Optional<User> userOptional = loginController.login(email, password);
-            if (userOptional.isEmpty()) {
+            LoginResult result = loginController.loginWithStatus(email, password);
+            if (result.status() != LoginResult.Status.SUCCESS) {
+                loginViewHolder[0].showLoginError(result.status());
                 return;
             }
 
-            User user = userOptional.get();
+            User user = result.user().orElseThrow();
             loginController.savePreferredLanguage(user, i18n.getCurrentLang().code());
             Parent page = loginController.getStartPageFor(user, this::showLogin);
 
@@ -55,6 +57,7 @@ public class App extends Application {
             }
             primaryStage.setMaximized(true);
         });
+        loginViewHolder[0] = loginView;
 
         if (primaryStage.getScene() == null) {
             primaryStage.setScene(new Scene(loginView));

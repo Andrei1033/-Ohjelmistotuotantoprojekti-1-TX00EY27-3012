@@ -23,11 +23,12 @@ public class Login extends BorderPane {
     private static final String BLUE = "#344A70";
     private static final String MUTED = "#858585";
 
-    private final Label title, subtitle, emailLabel, passLabel, forgot;
+    private final Label title, subtitle, emailLabel, passLabel, forgot, serverError;
     private final TextField email;
     private final PasswordField password;
     private final Button login;
     private final ComboBox<i18n.Lang> langBox;
+    private String serverErrorKey;
 
     public Login(Runnable onLogin) {
         this((e, p) -> onLogin.run());
@@ -97,7 +98,13 @@ public class Login extends BorderPane {
         emailLabel = label("", 9, FontWeight.BOLD, MUTED);
         passLabel = label("", 9, FontWeight.BOLD, MUTED);
 
-        VBox form = new VBox(5, emailLabel, email, passLabel, password);
+        serverError = label("", 9, FontWeight.BOLD, "#B42318");
+        serverError.setWrapText(true);
+        serverError.setMaxWidth(196);
+        serverError.setVisible(false);
+        serverError.setManaged(false);
+
+        VBox form = new VBox(5, emailLabel, email, passLabel, password, serverError);
 
         Region spacer = new Region();
         VBox.setVgrow(spacer, Priority.ALWAYS);
@@ -106,6 +113,8 @@ public class Login extends BorderPane {
         login.setPrefSize(196, 29);
         login.setStyle("-fx-background-color: " + BLUE + ";" + "-fx-text-fill: white;" + "-fx-background-radius: 4;");
         login.setOnAction(e -> onLoginAttempt.accept(email.getText(), password.getText()));
+        email.textProperty().addListener((obs, oldValue, newValue) -> clearFieldError(email, emailLabel));
+        password.textProperty().addListener((obs, oldValue, newValue) -> clearFieldError(password, passLabel));
 
         forgot = label("", 9, FontWeight.BOLD, MUTED);
         forgot.setWrapText(true);
@@ -138,6 +147,9 @@ public class Login extends BorderPane {
 
         login.setText(i18n.t("login.button"));
         forgot.setText(i18n.t("login.forgot"));
+        if (serverErrorKey != null) {
+            serverError.setText(i18n.t(serverErrorKey));
+        }
 
         // Apply language-specific fonts
         String family = FontSupport.pickFamily();
@@ -166,6 +178,65 @@ public class Login extends BorderPane {
 
     private static void applyFont(Label l, double size, FontWeight weight) {
         l.setFont(FontSupport.font(size, weight));
+    }
+
+    public void showLoginError(com.example.app.Model.LoginComponents.LoginResult.Status status) {
+        clearErrors();
+        switch (status) {
+            case MISSING_EMAIL -> {
+                markFieldError(email, emailLabel);
+                setServerError("login.error.email.required");
+            }
+            case MISSING_PASSWORD -> {
+                markFieldError(password, passLabel);
+                setServerError("login.error.password.required");
+            }
+            case INVALID_CREDENTIALS -> {
+                markFieldError(email, emailLabel);
+                markFieldError(password, passLabel);
+                setServerError("login.error.credentials");
+            }
+            case NETWORK_ERROR -> setServerError("login.error.network");
+            case DATABASE_ERROR -> setServerError("login.error.database");
+            default -> clearErrors();
+        }
+    }
+
+    public void clearErrors() {
+        clearFieldError(email, emailLabel);
+        clearFieldError(password, passLabel);
+        serverErrorKey = null;
+        serverError.setText("");
+        serverError.setVisible(false);
+        serverError.setManaged(false);
+    }
+
+    private void setServerError(String key) {
+        serverErrorKey = key;
+        serverError.setText(i18n.t(key));
+        serverError.setVisible(true);
+        serverError.setManaged(true);
+    }
+
+    private void markFieldError(TextField field, Label label) {
+        field.setStyle(errorFieldStyle());
+        label.setTextFill(Color.web("#B42318"));
+    }
+
+    private void clearFieldError(TextField field, Label label) {
+        field.setStyle(fieldStyle());
+        label.setTextFill(Color.web(MUTED));
+        if (serverError.isVisible()) {
+            serverError.setText("");
+            serverError.setVisible(false);
+            serverError.setManaged(false);
+        }
+    }
+
+    private static String errorFieldStyle() {
+        return "-fx-background-color: #FBE6E2; -fx-border-color: #B42318; "
+                + "-fx-border-radius: 12; -fx-background-radius: 12; "
+                + "-fx-font-size: 10px; -fx-font-weight: bold; -fx-padding: 0 13px;";
     }
 
     private static String fieldStyle() {

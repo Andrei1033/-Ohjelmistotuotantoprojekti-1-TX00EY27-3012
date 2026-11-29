@@ -37,6 +37,7 @@ public class UserDao {
         }
         catch (SQLException e) {
             System.err.println("Tietokantavirhe kirjautumisessa: " + e.getMessage());
+            throw new LoginDatabaseException("Kirjautumista ei voitu suorittaa.", e);
         }
         return Optional.empty();
     }
