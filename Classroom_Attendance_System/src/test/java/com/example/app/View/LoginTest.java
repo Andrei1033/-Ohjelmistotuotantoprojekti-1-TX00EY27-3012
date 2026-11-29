@@ -2,6 +2,7 @@ package com.example.app.View;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import com.example.app.Model.LoginComponents.LoginResult;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -203,6 +204,70 @@ class LoginTest extends ApplicationTest {
 
         assertEquals("test@example.com", email.getText());
         assertEquals("secret123", pw.getText());
+    }
+
+    @Test
+    @DisplayName("BiConsumer callback receives entered credentials")
+    void testBiConsumerCallbackReceivesCredentials() {
+        final String[] submitted = new String[2];
+        interact(() -> loginView = new Login((email, password) -> {
+            submitted[0] = email;
+            submitted[1] = password;
+        }));
+
+        TextField email = findEmailField();
+        PasswordField password = findPasswordField();
+        interact(() -> {
+            email.setText("student@example.edu");
+            password.setText("top-secret");
+            findLoginButton().fire();
+        });
+
+        assertEquals("student@example.edu", submitted[0]);
+        assertEquals("top-secret", submitted[1]);
+    }
+
+    @Test
+    @DisplayName("All login error statuses are rendered and can be cleared")
+    void testLoginErrorStatuses() {
+        LoginResult.Status[] statuses = {
+                LoginResult.Status.MISSING_EMAIL,
+                LoginResult.Status.MISSING_PASSWORD,
+                LoginResult.Status.INVALID_CREDENTIALS,
+                LoginResult.Status.NETWORK_ERROR,
+                LoginResult.Status.DATABASE_ERROR,
+                LoginResult.Status.SUCCESS
+        };
+
+        interact(() -> {
+            for (LoginResult.Status status : statuses) {
+                loginView.showLoginError(status);
+            }
+            loginView.clearErrors();
+        });
+
+        assertFalse(findPasswordField().getStyle().contains("#FBE6E2"));
+        assertEquals("", findPasswordField().getText().isBlank() ? "" : findPasswordField().getText());
+    }
+
+    @Test
+    @DisplayName("Editing a field clears validation state")
+    void testEditingFieldClearsValidationState() {
+        interact(() -> loginView.showLoginError(LoginResult.Status.MISSING_EMAIL));
+        TextField email = findEmailField();
+
+        interact(() -> email.setText("fixed@example.edu"));
+
+        assertFalse(email.getStyle().contains("#FBE6E2"));
+    }
+
+    @Test
+    @DisplayName("Language selector contains supported languages")
+    void testLanguageSelector() {
+        javafx.scene.control.ComboBox<?> languages = findAllByType(loginView,
+                javafx.scene.control.ComboBox.class).get(0);
+        assertFalse(languages.getItems().isEmpty());
+        assertNotNull(languages.getValue());
     }
 
     @Test

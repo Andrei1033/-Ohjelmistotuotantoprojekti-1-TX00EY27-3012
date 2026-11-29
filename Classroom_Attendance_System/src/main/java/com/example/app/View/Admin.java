@@ -55,61 +55,24 @@ public class Admin {
 
         VBox sidebar = new VBox();
         sidebar.setPrefWidth(158);
+        sidebar.setMinWidth(158);
+        sidebar.setMaxWidth(158);
         sidebar.setPadding(new Insets(12, 14, 10, 10));
-        sidebar.setStyle("-fx-background-color: #202F49;");
+        sidebar.setStyle("-fx-background-color: " + ViewSupport.NAVY + ";");
 
-        HBox header = new HBox(9);
-        header.setAlignment(Pos.CENTER_LEFT);
-        header.setPadding(new Insets(0, 0, 20, 0));
+        HBox brand = ViewSupport.createBrandBox();
 
-        Circle logoCircle = new Circle(13, Color.web("#536FA4"));
-        Label logoText = sidebarText(i18n.t("app.logo"), 12, FontWeight.BOLD, "#FFFFFF");
-        StackPane logo = new StackPane(logoCircle, logoText);
-        logo.setPrefSize(20, 20);
+        Region sideSpacer = new Region();
+        VBox.setVgrow(sideSpacer, Priority.ALWAYS);
 
-        Label appName = sidebarText(i18n.t("app.attendance"), 13, FontWeight.BOLD, "#FFFFFF");
-        header.getChildren().addAll(logo, appName);
-
-        Button coursesButton = new Button("<   " + i18n.t("teacher.myCourses"));
-        coursesButton.setPrefHeight(22);
-        coursesButton.setMaxWidth(Double.MAX_VALUE);
-        coursesButton.setAlignment(Pos.CENTER_LEFT);
-        coursesButton.setFocusTraversable(false);
-        coursesButton.setStyle("-fx-background-color: #344A70; -fx-text-fill: white; "
-                + "-fx-font-size: 10px; -fx-font-weight: bold; -fx-background-radius: 4;");
-
-        Region spacer = new Region();
-        VBox.setVgrow(spacer, Priority.ALWAYS);
-
-        ComboBox<i18n.Lang> languageCombo = new ComboBox<>();
-        languageCombo.getItems().setAll(i18n.SUPPORTED);
-        languageCombo.setValue(i18n.getCurrentLang());
-        languageCombo.setMaxWidth(Double.MAX_VALUE);
-        languageCombo.setFocusTraversable(false);
-        languageCombo.setCursor(Cursor.HAND);
-        languageCombo.setStyle("-fx-background-color: #344A70; " + "-fx-background-radius: 4; " + "-fx-font-family: '"
-                + FontSupport.pickFamily() + "'; " + "-fx-font-size: 11px; " + "-fx-text-fill: white;");
-        languageCombo.setConverter(new StringConverter<>() {
-            @Override
-            public String toString(i18n.Lang language) {
-                return language == null ? "" : language.label();
-            }
-
-            @Override
-            public i18n.Lang fromString(String value) {
-                return null;
+        ComboBox<i18n.Lang> languageCombo = ViewSupport.createLanguageSelector(() -> {
+            javafx.scene.Scene scene = brand.getScene();
+            if (scene != null) {
+                scene.setRoot(getView());
             }
         });
-        FontSupport.configureLanguageSelector(languageCombo);
-        languageCombo.setOnAction(event -> {
-            i18n.Lang selected = languageCombo.getValue();
-            if (selected != null && !selected.equals(i18n.getCurrentLang())) {
-                i18n.setLanguage(selected);
-                if (languageCombo.getScene() != null) {
-                    languageCombo.getScene().setRoot(getView());
-                }
-            }
-        });
+        VBox langBox = new VBox(4, languageCombo);
+        langBox.setPadding(new Insets(0, 0, 12, 0));
 
         com.example.app.Model.Admin currentAdmin = controller.getUsers().stream()
                 .filter(user -> user.getRole() == Role.ADMIN).findFirst().orElse(null);
@@ -118,41 +81,30 @@ public class Admin {
                 : currentUser.getFullName();
         String userRole = currentUser == null ? i18n.t("app.admin.label") : roleLabel(currentUser);
 
-        HBox user = new HBox(7);
-        user.setAlignment(Pos.CENTER_LEFT);
-        user.setCursor(Cursor.HAND);
-        Circle avatarCircle = new Circle(15, Color.web("#536FA4"));
-        Label initials = sidebarText(initialsOf(userName), 12, FontWeight.BOLD, "#FFFFFF");
-        StackPane avatar = new StackPane(avatarCircle, initials);
-        avatar.setPrefSize(20, 20);
-        avatar.setCursor(Cursor.HAND);
+        User sidebarUser = currentUser;
+        if (sidebarUser == null) {
+            String[] nameParts = userName.trim().split("\\s+", 2);
+            String firstName = nameParts.length > 0 ? nameParts[0] : "";
+            String lastName = nameParts.length > 1 ? nameParts[1] : "";
+            sidebarUser = new User(0, firstName, lastName, "", Role.ADMIN);
+        }
 
-        Label userNameLabel = sidebarText(userName, 12, FontWeight.BOLD, "#FFFFFF");
-        Label userRoleLabel = sidebarText(userRole, 11, FontWeight.NORMAL, "#A9B0BD");
-        VBox userInfo = new VBox(0, userNameLabel, userRoleLabel);
-        user.getChildren().addAll(avatar, userInfo);
-
-        Button logout = new Button(i18n.t("app.logout"));
-        logout.setMaxWidth(Double.MAX_VALUE);
-        logout.setStyle("-fx-background-color: transparent; -fx-text-fill: #A9B0BD; "
-                + "-fx-font-size: 9px; -fx-alignment: CENTER-LEFT; -fx-cursor: hand;");
-        logout.setOnAction(event -> {
-            if (onLogout != null) {
-                onLogout.run();
-            }
-        });
-
-        user.setOnMouseClicked(event -> {
-            if (currentUser != null && user.getScene() != null) {
-                ProfileEditWindow.show(user.getScene().getWindow(), currentUser, () -> {
-                    userNameLabel.setText(currentUser.getFullName());
-                    initials.setText(initialsOf(currentUser.getFullName()));
+        HBox user = ViewSupport.createUserRow(sidebarUser, i18n.t("app.admin"), event -> {
+            javafx.scene.Node source = (javafx.scene.Node) event.getSource();
+            if (currentUser != null && source.getScene() != null) {
+                ProfileEditWindow.show(source.getScene().getWindow(), currentUser, () -> {
+                    javafx.scene.Scene scene = source.getScene();
+                    if (scene != null) {
+                        scene.setRoot(getView());
+                    }
                 });
                 event.consume();
             }
         });
 
-        sidebar.getChildren().addAll(header, new Region(), coursesButton, spacer, languageCombo, logout, user);
+        Button logout = ViewSupport.createLogoutButton(onLogout);
+
+        sidebar.getChildren().addAll(brand, sideSpacer, langBox, user);
 
         HBox filters = new HBox(10);
         filters.setAlignment(Pos.CENTER_LEFT);
@@ -367,6 +319,11 @@ public class Admin {
 
         VBox.setVgrow(table, Priority.ALWAYS);
 
+        VBox logoutBox = new VBox(logout);
+        logoutBox.setPadding(new Insets(14, 0, 0, 0));
+        logoutBox.setAlignment(Pos.CENTER_RIGHT);
+        content.getChildren().add(logoutBox);
+
         BorderPane root = new BorderPane();
 
         root.setLeft(sidebar);
@@ -488,7 +445,12 @@ public class Admin {
             dialog.getDialogPane().getButtonTypes().add(delete);
         }
 
-        TextField name = new TextField(user == null ? "" : user.getName());
+        String[] existingName = user == null ? new String[]{"", ""}
+                : user.getName().trim().split("\\s+", 2);
+        TextField firstName = new TextField(existingName[0]);
+        TextField lastName = new TextField(existingName.length > 1 ? existingName[1] : "");
+        firstName.setId("firstNameField");
+        lastName.setId("lastNameField");
         TextField email = new TextField(user == null ? "" : user.getEmail());
         ComboBox<String> role = new ComboBox<>(FXCollections.observableArrayList(i18n.t("admin.userRoleStudent"),
                 i18n.t("admin.userRoleTeacher"), i18n.t("admin.userRoleAdmin")));
@@ -526,12 +488,13 @@ public class Admin {
         fields.getStyleClass().add("admin-dialog-fields");
         fields.setHgap(10);
         fields.setVgap(10);
-        fields.addRow(0, new Label(i18n.t("admin.userName")), name);
-        fields.addRow(1, new Label(i18n.t("admin.userEmail")), email);
-        fields.addRow(2, new Label(i18n.t("admin.userRole")), role);
-        fields.addRow(3, new Label(i18n.t("admin.userCourses")), courseFields);
-        fields.addRow(4, new Label(i18n.t("login.password")), password);
-        fields.addRow(5, new Label(i18n.t("app.confirm")), confirmPassword);
+        fields.addRow(0, new Label(i18n.t("profile.firstName")), firstName);
+        fields.addRow(1, new Label(i18n.t("profile.lastName")), lastName);
+        fields.addRow(2, new Label(i18n.t("admin.userEmail")), email);
+        fields.addRow(3, new Label(i18n.t("admin.userRole")), role);
+        fields.addRow(4, new Label(i18n.t("admin.userCourses")), courseFields);
+        fields.addRow(5, new Label(i18n.t("login.password")), password);
+        fields.addRow(6, new Label(i18n.t("app.confirm")), confirmPassword);
         ScrollPane scrollPane = new ScrollPane(fields);
         scrollPane.setFitToWidth(true);
         scrollPane.setPrefViewportHeight(360);
@@ -589,13 +552,18 @@ public class Admin {
                 if (!selectedPassword.isBlank() && !selectedPassword.equals(confirmPassword.getText())) {
                     throw new IllegalArgumentException(i18n.t("admin.confirmPasswordMismatch"));
                 }
+                String enteredFirstName = firstName.getText().trim();
+                String enteredLastName = lastName.getText().trim();
+                if (enteredFirstName.isBlank() || enteredLastName.isBlank()) {
+                    throw new IllegalArgumentException(i18n.t("admin.invalidUserData"));
+                }
                 if (user == null) {
-                    controller.addUser(name.getText(), email.getText(), selectedRole, selectedCourses,
-                            selectedPassword);
+                    controller.addUser(enteredFirstName, enteredLastName, email.getText(), selectedRole,
+                            selectedCourses, selectedPassword);
                 }
                 else {
-                    controller.updateUser(user, name.getText(), email.getText(), selectedRole, selectedCourses,
-                            selectedPassword.isBlank() ? null : selectedPassword);
+                    controller.updateUser(user, enteredFirstName, enteredLastName, email.getText(), selectedRole,
+                            selectedCourses, selectedPassword.isBlank() ? null : selectedPassword);
                 }
                 table.refresh();
             }

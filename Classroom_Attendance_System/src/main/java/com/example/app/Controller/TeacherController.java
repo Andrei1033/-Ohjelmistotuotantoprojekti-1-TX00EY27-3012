@@ -1,5 +1,5 @@
 package com.example.app.Controller;
-
+//
 import com.example.app.DaoElements.LessonDao;
 import com.example.app.DaoElements.StudentDao.AttendanceDao;
 import com.example.app.DaoElements.StudentDao.CourseDao;
@@ -113,9 +113,8 @@ public class TeacherController {
             return;
         }
 
-        TeacherAttendanceTracking tracking = new TeacherAttendanceTracking(currentTeacher, course, lessonId, () -> {
-            // Päivitetään kurssisivu tarvittaessa.
-        });
+        TeacherAttendanceTracking tracking = new TeacherAttendanceTracking(currentTeacher, course, lessonId,
+                () -> openCoursePage(courseId));
 
         tracking.show();
     }
@@ -140,7 +139,7 @@ public class TeacherController {
     // =============================================================
 
     public List<User> getAllStudents(int courseId) {
-        return courseDao.getAllStudents();
+        return courseDao.getAvailableStudentsForCourse(courseId);
     }
 
     public boolean addStudents(List<Integer> studentIds, int courseId) {

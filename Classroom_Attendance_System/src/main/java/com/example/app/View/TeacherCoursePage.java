@@ -163,6 +163,7 @@ public class TeacherCoursePage extends BorderPane {
         startLesson.setOnAction(e -> {
             if (teacherController != null) {
                 teacherController.startLesson(courseId);
+                refreshStudents();
             }
         });
 

@@ -192,6 +192,38 @@ public class CourseDao {
         }
 
         return students;
+    }//
+    public List<User> getAvailableStudentsForCourse(int courseId) {
+        if (courseId <= 0) {
+            return Collections.emptyList();
+        }
+        List<User> students = new ArrayList<>();
+        String sql = "SELECT user_id, first_name, last_name, email "
+                + "FROM users "
+                + "WHERE role = 'STUDENT' "
+                + "AND user_id NOT IN (SELECT student_id FROM course_students WHERE course_id = ?) "
+                + "ORDER BY last_name, first_name";
+
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setInt(1, courseId);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    User student = new User(rs.getInt("user_id"), rs.getString("first_name"), rs.getString("last_name"),
+                            rs.getString("email"), Role.STUDENT);
+                    students.add(student);
+                }
+            }
+
+        }
+        catch (SQLException e) {
+            logger.log(Level.SEVERE, "Error retrieving available students for course", e);
+        }
+
+        return students;
+
     }
 
 }

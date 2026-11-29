@@ -71,9 +71,15 @@ public class AdminController {
     }
 
     public Admin addUser(String name, String email, Role role, String courses, String password) {
+        String[] nameParts = splitName(name);
+        return addUser(nameParts[0], nameParts[1], email, role, courses, password);
+    }
+
+    public Admin addUser(String firstName, String lastName, String email, Role role, String courses,
+            String password) {
         Admin user = password == null
-                ? adminDao.insert(name, email, role, courses)
-                : adminDao.insert(name, email, role, courses, password);
+                ? adminDao.insert(firstName, lastName, email, role, courses)
+                : adminDao.insert(firstName, lastName, email, role, courses, password);
         users.add(user);
         nextId = Math.max(nextId, user.getId() + 1);
         return user;
@@ -84,16 +90,31 @@ public class AdminController {
     }
 
     public void updateUser(Admin user, String name, String email, Role role, String courses, String password) {
+        String[] nameParts = splitName(name);
+        updateUser(user, nameParts[0], nameParts[1], email, role, courses, password);
+    }
+
+    public void updateUser(Admin user, String firstName, String lastName, String email, Role role,
+            String courses, String password) {
         if (user == null || !users.contains(user)) {
             throw new IllegalArgumentException("Unknown user");
         }
+        String name = (firstName + " " + lastName).trim();
         if (password == null) {
-            adminDao.update(user, name, email, role, courses);
+            adminDao.update(user, firstName, lastName, email, role, courses);
         }
         else {
-            adminDao.update(user, name, email, role, courses, password);
+            adminDao.update(user, firstName, lastName, email, role, courses, password);
         }
         user.update(name, email, role, courses);
+    }
+
+    private static String[] splitName(String name) {
+        String trimmed = name == null ? "" : name.trim();
+        int separator = trimmed.indexOf(' ');
+        return separator < 0
+                ? new String[]{trimmed, ""}
+                : new String[]{trimmed.substring(0, separator), trimmed.substring(separator + 1).trim()};
     }
 
     public void deleteUser(Admin user) {

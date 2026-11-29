@@ -4,7 +4,10 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import com.example.app.Model.LoginComponents.Role;
 import com.example.app.Model.LoginComponents.User;
+import com.example.app.Model.StudentComponents.AttendanceRecord;
 import com.example.app.Model.StudentComponents.Course;
+import java.time.LocalDateTime;
+import java.util.Map;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -295,6 +298,37 @@ class StudentStartPageTest extends ApplicationTest {
     }
 
     // Interaction
+    @Test
+    @DisplayName("Empty attendance map does not increase course card height")
+    void testNoAttendanceSummaryForEmptyMap() {
+        interact(() -> view = new StudentStartPage(testUser, testCourses, Map.of(),
+                selectedCourse::set, () -> loggedOut.set(true), () -> { }));
+
+        for (VBox card : findCourseCards()) {
+            assertEquals(90, card.getPrefHeight(), 0.01);
+        }
+    }
+
+    @Test
+    @DisplayName("Right-button card event does not select a course")
+    void testSecondaryMouseButtonDoesNotSelectCourse() {
+        VBox card = findCourseCards().get(0);
+        interact(() -> {
+            MouseEvent event = new MouseEvent(MouseEvent.MOUSE_CLICKED, 0, 0, 0, 0, MouseButton.SECONDARY,
+                    1, false, false, false, false, true, false, false, false, false, false, null);
+            card.fireEvent(event);
+        });
+        assertNull(selectedCourse.get());
+    }
+
+    @Test
+    @DisplayName("Profile update callback is accepted without firing during construction")
+    void testProfileUpdateCallbackIsNotPremature() {
+        AtomicBoolean profileUpdated = new AtomicBoolean(false);
+        interact(() -> view = new StudentStartPage(testUser, testCourses, selectedCourse::set,
+                () -> loggedOut.set(true), () -> profileUpdated.set(true)));
+        assertFalse(profileUpdated.get());
+    }
 
     @Test
     @DisplayName("Clicking a course card triggers onCourseSelected with that course")

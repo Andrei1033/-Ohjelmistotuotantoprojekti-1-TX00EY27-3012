@@ -73,8 +73,9 @@ class AdminTest extends ViewTestSupport {
         return (ComboBox<String>) nodes(root, ComboBox.class).get(index);
     }
     private void fillNewUser(Parent root) {
-        profileFields(root).get(0).setText("Uusi User");
-        profileFields(root).get(1).setText("uusi@example.com");
+        profileFields(root).get(0).setText("Uusi");
+        profileFields(root).get(1).setText("User");
+        profileFields(root).get(2).setText("uusi@example.com");
         nodes(root, PasswordField.class).forEach(p -> p.setText("password123"));
     }
     private void expectErrorOnSave(Parent root, String expected) {
@@ -216,7 +217,7 @@ class AdminTest extends ViewTestSupport {
                 option(root, 2).setValue("SQL");
                 button(root, i18n.t("app.save")).fire();
             });
-            verify(controller).addUser("Uusi User", "uusi@example.com", Role.TEACHER, "Java, SQL", "password123");
+            verify(controller).addUser("Uusi", "User", "uusi@example.com", Role.TEACHER, "Java, SQL", "password123");
         });
     }
     @Test
@@ -227,7 +228,7 @@ class AdminTest extends ViewTestSupport {
                 fillNewUser(root);
                 button(root, i18n.t("app.save")).fire();
             });
-            verify(controller).addUser("Uusi User", "uusi@example.com", Role.STUDENT, "—", "password123");
+            verify(controller).addUser("Uusi", "User", "uusi@example.com", Role.STUDENT, "—", "password123");
         });
     }
     @Test
@@ -260,7 +261,7 @@ class AdminTest extends ViewTestSupport {
                 fillNewUser(root);
                 expectErrorOnSave(root, "Email already exists");
             });
-            verify(controller).addUser("Uusi User", "uusi@example.com", Role.STUDENT, "—", "password123");
+            verify(controller).addUser("Uusi", "User", "uusi@example.com", Role.STUDENT, "—", "password123");
         });
     }
     @Test
@@ -268,12 +269,14 @@ class AdminTest extends ViewTestSupport {
         interact(() -> {
             show();
             editDialog(root -> {
-                assertEquals("Liisa Virtanen", profileFields(root).get(0).getText());
-                profileFields(root).get(0).setText("Liisa Uusi");
+                assertEquals("Liisa", profileFields(root).get(0).getText());
+                assertEquals("Virtanen", profileFields(root).get(1).getText());
+                profileFields(root).get(0).setText("Liisa");
+                profileFields(root).get(1).setText("Uusi");
                 button(root, i18n.t("app.save")).fire();
             });
-            verify(controller).updateUser(users.getFirst(), "Liisa Uusi", "liisa@example.com", Role.STUDENT, "Java",
-                    null);
+            verify(controller).updateUser(users.getFirst(), "Liisa", "Uusi", "liisa@example.com", Role.STUDENT,
+                    "Java", null);
         });
     }
     @Test

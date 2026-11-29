@@ -211,7 +211,7 @@ class TeacherControllerTest {
 
     // =============================================================
     // getAllStudents
-    // =============================================================
+    // ======//==========////=============================================
 
     @Test
     void getAllStudents_delegatesToDao() {
@@ -222,17 +222,17 @@ class TeacherControllerTest {
         List<User> result = controller.getAllStudents(1);
 
         assertEquals(expected, result);
-        verify(courseDao).getAllStudents();
+        verify(courseDao).getAvailableStudentsForCourse(1);
     }
 
     @Test
     void getAllStudentsUsesDaoResultForAnyCourseId() {
         TeacherController controller = createController(teacher);
         List<User> expected = List.of(new User(4, "A", "Student", "a@test.fi", Role.STUDENT));
-        when(courseDao.getAllStudents()).thenReturn(expected);
+        when(courseDao.getAvailableStudentsForCourse(-1)).thenReturn(expected);
 
         assertSame(expected, controller.getAllStudents(-1));
-        verify(courseDao).getAllStudents();
+        verify(courseDao).getAvailableStudentsForCourse(-1);
     }
 
     // =============================================================
