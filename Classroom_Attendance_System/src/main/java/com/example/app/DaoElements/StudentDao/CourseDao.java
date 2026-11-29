@@ -192,7 +192,7 @@ public class CourseDao {
         }
 
         return students;
-    }
+    }//
     public List<User> getAvailableStudentsForCourse(int courseId) {
         if (courseId <= 0) {
             return Collections.emptyList();
