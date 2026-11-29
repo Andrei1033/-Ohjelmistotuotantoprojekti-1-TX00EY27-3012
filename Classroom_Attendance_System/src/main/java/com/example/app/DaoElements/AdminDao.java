@@ -67,6 +67,15 @@ public class AdminDao {
 
     public Admin insert(String name, String email, Role role, String courses, String password) {
         String[] nameParts = splitName(name);
+        return insert(nameParts[0], nameParts[1], email, role, courses, password);
+    }
+
+    public Admin insert(String firstName, String lastName, String email, Role role, String courses) {
+        return insert(firstName, lastName, email, role, courses, getDefaultPasswordHash());
+    }
+
+    public Admin insert(String firstName, String lastName, String email, Role role, String courses,
+            String password) {
         String insertUser = """
                 INSERT INTO users (first_name, last_name, email, password, role)
                 VALUES (?, ?, ?, ?, ?)
@@ -76,8 +85,8 @@ public class AdminDao {
             connection.setAutoCommit(false);
             try (PreparedStatement statement = connection.prepareStatement(insertUser,
                     java.sql.Statement.RETURN_GENERATED_KEYS)) {
-                statement.setString(1, nameParts[0]);
-                statement.setString(2, nameParts[1]);
+                statement.setString(1, firstName);
+                statement.setString(2, lastName);
                 statement.setString(3, email);
                 statement.setString(4, password);
                 statement.setString(5, role.name().toLowerCase());
@@ -90,7 +99,7 @@ public class AdminDao {
                     int userId = keys.getInt(1);
                     syncCourses(connection, userId, role, courses);
                     connection.commit();
-                    return new Admin(userId, name, email, role, courses);
+                    return new Admin(userId, (firstName + " " + lastName).trim(), email, role, courses);
                 }
             }
             catch (SQLException exception) {
@@ -109,6 +118,16 @@ public class AdminDao {
 
     public void update(Admin user, String name, String email, Role role, String courses, String password) {
         String[] nameParts = splitName(name);
+        update(user, nameParts[0], nameParts[1], email, role, courses, password);
+    }
+
+    public void update(Admin user, String firstName, String lastName, String email, Role role,
+            String courses) {
+        update(user, firstName, lastName, email, role, courses, null);
+    }
+
+    public void update(Admin user, String firstName, String lastName, String email, Role role,
+            String courses, String password) {
         String updateUser = password == null || password.isBlank() ? """
                 UPDATE users
                 SET first_name = ?, last_name = ?, email = ?, role = ?
@@ -122,8 +141,8 @@ public class AdminDao {
         try (Connection connection = DatabaseConnection.getConnection()) {
             connection.setAutoCommit(false);
             try (PreparedStatement statement = connection.prepareStatement(updateUser)) {
-                statement.setString(1, nameParts[0]);
-                statement.setString(2, nameParts[1]);
+                statement.setString(1, firstName);
+                statement.setString(2, lastName);
                 statement.setString(3, email);
                 statement.setString(4, role.name().toLowerCase());
                 if (password == null || password.isBlank()) {

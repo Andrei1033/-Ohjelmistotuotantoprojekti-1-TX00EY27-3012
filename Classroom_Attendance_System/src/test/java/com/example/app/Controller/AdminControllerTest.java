@@ -162,8 +162,21 @@ class AdminControllerTest {
         }
 
         @Override
+        public Admin insert(String firstName, String lastName, String email, Role role, String courses) {
+            insertCalls.add(firstName + " " + lastName + "|" + email + "|" + role + "|" + courses);
+            return insertedUser;
+        }
+
+        @Override
         public void update(Admin user, String name, String email, Role role, String courses) {
             updateCalls.add(user.getId() + "|" + name + "|" + email + "|" + role + "|" + courses);
+        }
+
+        @Override
+        public void update(Admin user, String firstName, String lastName, String email, Role role,
+                String courses) {
+            updateCalls.add(user.getId() + "|" + firstName + " " + lastName + "|" + email
+                    + "|" + role + "|" + courses);
         }
 
         @Override
