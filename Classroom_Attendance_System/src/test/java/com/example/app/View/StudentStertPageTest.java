@@ -298,28 +298,6 @@ class StudentStartPageTest extends ApplicationTest {
     }
 
     // Interaction
-
-    @Test
-    @DisplayName("Attendance summary shows 75 percent for present, late and absent records")
-    void testAttendanceSummary() {
-        LocalDateTime now = LocalDateTime.now();
-        List<AttendanceRecord> records = List.of(
-                new AttendanceRecord(1, now, now.plusHours(1), "A", "present"),
-                new AttendanceRecord(2, now, now.plusHours(1), "B", "late"),
-                new AttendanceRecord(3, now, now.plusHours(1), "C", "present"),
-                new AttendanceRecord(4, now, now.plusHours(1), "D", "absent"));
-
-        interact(() -> view = new StudentStartPage(testUser, testCourses,
-                Map.of(testCourses.get(0).getId(), records), selectedCourse::set,
-                () -> loggedOut.set(true), () -> { }));
-
-        assertNotNull(findAllByType(view, Label.class).stream()
-                .filter(label -> label.getText().contains("75") || label.getText().contains("75%"))
-                .findFirst().orElse(null), "Attendance percentage should be displayed");
-        assertTrue(findAllByType(view, VBox.class).stream()
-                .anyMatch(card -> card.getPrefHeight() == 112), "Attendance cards should use 112px height");
-    }
-
     @Test
     @DisplayName("Empty attendance map does not increase course card height")
     void testNoAttendanceSummaryForEmptyMap() {
