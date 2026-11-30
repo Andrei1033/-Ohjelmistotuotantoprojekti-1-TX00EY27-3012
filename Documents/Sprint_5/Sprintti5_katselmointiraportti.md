@@ -24,14 +24,16 @@ Sprint 5:n tavoitteena oli sovelluksen kansainvälistäminen ja käyttöliittym�
 - Kaikkien näkymien tekstien, päivämäärien, numeroiden ja taulukoiden kielikohtainen toiminta tulee varmistaa järjestelmällisillä testeillä.
 - Arabialaisen RTL-asettelun toimivuus tulee tarkistaa koko käyttöliittymässä.
 
-## Tiimin jäsenten sprinttiin käyttämä aika
 
-| Tiimin jäsen | Käytetty aika (h) |
-|---|---:|
-| Khaled Marai | 25 |
-| Andrei Tsizikov | 25 |
-| Aaro Haavisto  | 25 |
-| Sidiiq Mohamed | 25 |
+## Tiimin jäsenten sprinttiin käyttämä aika ja tehtävät
+
+| Tiimin jäsen | Tehdyt tehtävät | Käytetty aika | Tila |
+|---|---|---:|---|
+| Khaled Marai | Korjasi japaninkielisen fontin näkymisen sovelluksen eri näkymissä, valintaikkunoissa ja kielivalikoissa. Päivitti käyttöliittymätestit, rakensi Docker-imagen uudelleen sekä korjasi ja testasi lokalisointiongelmia. | 4 päivää | Palautettu |
+| Aaro Haavisto | Lokalisoi koko ylläpitäjän sivun. | 3 päivää | Palautettu |
+| Andrei Tsizikov | Toteutti sovelluksen laajan lokalisoinnin ja korjasi aiempia virheitä. | 5 päivää | Palautettu |
+| Sidiiq Mohamed | Lokalisoi opiskelijan sivun ja opiskelijoiden seurantasivun. | 2 päivää | Palautettu |
+
 
 
 ## Katselmoinnin yhteenveto
