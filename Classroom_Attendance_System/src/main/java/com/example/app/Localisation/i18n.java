@@ -1,6 +1,9 @@
 
 package com.example.app.Localisation;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.format.FormatStyle;
 import java.util.List;
 import java.util.Locale;
 import java.util.MissingResourceException;
@@ -101,5 +104,41 @@ public final class i18n {
     }
     public static Locale getLocale() {
         return bundle != null ? bundle.getLocale() : Locale.forLanguageTag("fi-FI");
+    }
+
+    /** Locale used for dates and other locale-sensitive display values. */
+    public static Locale getFormattingLocale() {
+        // Resource bundle filenames use project-specific tags (for example en_EN),
+        // so derive formatting locales from the selected language instead.
+        return switch (getCurrentLang().code()) {
+            case "fi" -> Locale.forLanguageTag("fi-FI");
+            case "en" -> Locale.forLanguageTag("en-GB");
+            case "ru" -> Locale.forLanguageTag("ru-RU");
+            case "ja" -> Locale.forLanguageTag("ja-JP");
+            case "ar" -> Locale.forLanguageTag("ar");
+            default -> Locale.forLanguageTag("fi-FI");
+        };
+    }
+
+    /** Formats dates according to the currently selected UI language. */
+    public static String formatDate(LocalDate date) {
+        if (date == null) {
+            return "";
+        }
+        String formatted = DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)
+                .withLocale(getFormattingLocale())
+                .format(date);
+        return getCurrentLang().code().equals("ar") ? toArabicIndicDigits(formatted) : formatted;
+    }
+
+    private static String toArabicIndicDigits(String value) {
+        StringBuilder result = new StringBuilder(value.length());
+        for (int i = 0; i < value.length(); i++) {
+            char character = value.charAt(i);
+            result.append(character >= '0' && character <= '9'
+                    ? (char) ('٠' + (character - '0'))
+                    : character);
+        }
+        return result.toString();
     }
 }
