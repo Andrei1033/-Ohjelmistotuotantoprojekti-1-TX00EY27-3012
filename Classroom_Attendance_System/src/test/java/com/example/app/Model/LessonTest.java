@@ -68,7 +68,14 @@ class LessonTest {
         void testGetDayOfTheWeek() {
             // 2026-10-05 on maanantai (Mon)
             var lesson = new Lesson(1, 101, "2026-10-05 10:00:00", "2026-10-05 11:00:00", "Topic", "pending");
-            assertEquals("Mon", lesson.getDayofTheWeek());
+            var originalLanguage = com.example.app.Localisation.i18n.getCurrentLang();
+            try {
+                com.example.app.Localisation.i18n.setLanguage(com.example.app.Localisation.i18n.EN);
+                assertEquals("Mon", lesson.getDayofTheWeek());
+            }
+            finally {
+                com.example.app.Localisation.i18n.setLanguage(originalLanguage);
+            }
         }
 
         @Test
