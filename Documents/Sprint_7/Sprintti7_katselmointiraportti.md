@@ -89,7 +89,7 @@ Seuraavaksi projektissa keskitytään sovelluksen ja dokumentaation viimeistelyy
 | Tiimin jäsen | Tehtävät | Käytetty aika (h) | Oppituntien tehtävät |
 |---|-------|------------------:|----------------------|
 | Khaled Marai |       |                   |                      |
-| Andrei Tsizikov | Tehty |               24h | Tehty oma Heuristic arviointi. Kaikki arviointi aikana löydetyt ongelmat on korjatu.|
+| Andrei Tsizikov | Tehty |               23h | Tehty oma Heuristic arviointi. Kaikki arviointi aikana löydetyt ongelmat on korjatu.|
 | Aaro Haavisto |       |                   |                      |
 | Sidiiq Mohamed |       |                   |                      |
 

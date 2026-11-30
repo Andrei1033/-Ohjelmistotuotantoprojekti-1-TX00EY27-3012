@@ -58,7 +58,7 @@ Sprintissä toteutettiin tietokannan lokalisointia, päivitettiin arkkitehtuurik
 | Tiimin jäsen | Käytetty aika | Assiginecd Tasks | In-class tasks
 |---|--------------:|---|---|
 | Khaled Marai |          25 h | Deploying an application in a Kubernetes environment, and README updates. | Tehty |
-| Andrei Tsizikov |          27 h | Db localisation + statistic rows added. Also, Sonarscanner + code refactoring to A qality class. | Tehty |
+| Andrei Tsizikov |          26 h | Db localisation + statistic rows added. Also, Sonarscanner + code refactoring to A qality class. | Tehty |
 | Aaro Haavisto |      4-5 days | Updated the class diagram to reflect the current state of the project. Statistical data documentation, and bug fixes | Tehty |
 | Sidiiq Mohamed |        4 days | User acceptance plan test and localization excel update | Tehty |
 

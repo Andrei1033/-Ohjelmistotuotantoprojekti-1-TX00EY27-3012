@@ -27,12 +27,12 @@ Sprint 5:n tavoitteena oli sovelluksen kansainvälistäminen ja käyttöliittym�
 
 ## Tiimin jäsenten sprinttiin käyttämä aika ja tehtävät
 
-| Tiimin jäsen | Tehdyt tehtävät | Käytetty aika | Tila |
-|---|---|---:|---|
-| Khaled Marai | Korjasi japaninkielisen fontin näkymisen sovelluksen eri näkymissä, valintaikkunoissa ja kielivalikoissa. Päivitti käyttöliittymätestit, rakensi Docker-imagen uudelleen sekä korjasi ja testasi lokalisointiongelmia. | 4 päivää | Palautettu |
-| Aaro Haavisto | Lokalisoi koko ylläpitäjän sivun. | 3 päivää | Palautettu |
-| Andrei Tsizikov | Toteutti sovelluksen laajan lokalisoinnin ja korjasi aiempia virheitä. | 5 päivää | Palautettu |
-| Sidiiq Mohamed | Lokalisoi opiskelijan sivun ja opiskelijoiden seurantasivun. | 2 päivää | Palautettu |
+| Tiimin jäsen | Tehdyt tehtävät                                                                                                                                                                                             | Käytetty aika | Tila |
+|---|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------:|---|
+| Khaled Marai | Korjasi japaninkielisen fontin näkymisen sovelluksen eri näkymissä, valintaikkunoissa ja kielivalikoissa. Päivitti käyttöliittymätestit, rakensi Docker-imagen uudelleen sekä korjasi ja testasi lokalisointiongelmia. |      4 päivää | Palautettu |
+| Aaro Haavisto | Lokalisoi koko ylläpitäjän sivun.                                                                                                                                                                           |      3 päivää | Palautettu |
+| Andrei Tsizikov | Toteutti sovelluksen laajan lokalisoinnin ja korjasi aiempia virheitä.                                                                                                                                      |           27h | Palautettu |
+| Sidiiq Mohamed | Lokalisoi opiskelijan sivun ja opiskelijoiden seurantasivun.                                                                                                                                                |      2 päivää | Palautettu |
 
 
 

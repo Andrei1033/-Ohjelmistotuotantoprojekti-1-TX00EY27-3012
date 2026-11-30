@@ -7,8 +7,9 @@
     <option name="selectedModelId" value="auto" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="f31bb096-3bbe-40b0-8ac5-86f65a3fc9f4" name="Changes" comment="fast fix2">
+    <list default="true" id="f31bb096-3bbe-40b0-8ac5-86f65a3fc9f4" name="Changes" comment="added work hours to sprint tables">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Documents/Sprint_5/Sprintti5_katselmointiraportti.md" beforeDir="false" afterPath="$PROJECT_DIR$/Documents/Sprint_5/Sprintti5_katselmointiraportti.md" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Documents/Sprint_6/Sprintti6_katselmointiraportti.md" beforeDir="false" afterPath="$PROJECT_DIR$/Documents/Sprint_6/Sprintti6_katselmointiraportti.md" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Documents/Sprint_7/Sprintti7_katselmointiraportti.md" beforeDir="false" afterPath="$PROJECT_DIR$/Documents/Sprint_7/Sprintti7_katselmointiraportti.md" afterDir="false" />
     </list>
@@ -300,15 +301,7 @@
       <workItem from="1795801323276" duration="22000" />
       <workItem from="1795883274928" duration="5443000" />
       <workItem from="1795955346055" duration="7398000" />
-      <workItem from="1796070415725" duration="1177000" />
-    </task>
-    <task id="LOCAL-00016" summary="jenkins test">
-      <option name="closed" value="true" />
-      <created>1790340857560</created>
-      <option name="number" value="00016" />
-      <option name="presentableId" value="LOCAL-00016" />
-      <option name="project" value="LOCAL" />
-      <updated>1790340857560</updated>
+      <workItem from="1796070415725" duration="2437000" />
     </task>
     <task id="LOCAL-00017" summary="d">
       <option name="closed" value="true" />
@@ -694,7 +687,15 @@
       <option name="project" value="LOCAL" />
       <updated>1795966485120</updated>
     </task>
-    <option name="localTasksCounter" value="65" />
+    <task id="LOCAL-00065" summary="added work hours to sprint tables">
+      <option name="closed" value="true" />
+      <created>1796071831488</created>
+      <option name="number" value="00065" />
+      <option name="presentableId" value="LOCAL-00065" />
+      <option name="project" value="LOCAL" />
+      <updated>1796071831488</updated>
+    </task>
+    <option name="localTasksCounter" value="66" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -738,7 +739,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="maby some pom problem" />
     <MESSAGE value="aaaa vittu" />
     <MESSAGE value="korjaus" />
     <MESSAGE value="database.properties" />
@@ -763,7 +763,8 @@
     <MESSAGE value="updated tests LoginTest.java, MainTest.java, StudentStertPageTest.java" />
     <MESSAGE value="fast fix" />
     <MESSAGE value="fast fix2" />
-    <option name="LAST_COMMIT_MESSAGE" value="fast fix2" />
+    <MESSAGE value="added work hours to sprint tables" />
+    <option name="LAST_COMMIT_MESSAGE" value="added work hours to sprint tables" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
