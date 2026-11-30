@@ -7,8 +7,10 @@ import com.example.app.Model.LoginComponents.User;
 import com.example.app.Model.Teacher;
 import com.example.app.Model.TeacherCourse;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import javafx.geometry.Insets;
 import javafx.geometry.NodeOrientation;
@@ -18,6 +20,7 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
+import javafx.scene.control.TextField;
 import javafx.scene.effect.DropShadow;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
@@ -59,6 +62,10 @@ public class TeacherAttendanceTracking {
 
     private final Map<Integer, String> attendanceStatuses = new HashMap<>();
     private final VBox studentList = new VBox();
+    private final List<StudentRow> studentRows = new ArrayList<>();
+
+    private TextField studentSearchField;
+    private Label noMatchingStudentsLabel;
 
     private Label presentCount;
     private Label lateCount;
@@ -290,13 +297,59 @@ public class TeacherAttendanceTracking {
         headerLine.setMaxHeight(1);
         headerLine.setStyle("-fx-background-color: " + BORDER + ";");
 
-        card.getChildren().addAll(header, headerLine, studentList);
+        createStudentFilters();
+        card.getChildren().addAll(header, headerLine, createStudentFilterBar(), studentList);
         return card;
+    }
+
+    private void createStudentFilters() {
+        studentSearchField = new TextField();
+        studentSearchField.setPromptText(i18n.t("app.searchStudents"));
+        studentSearchField.setPrefHeight(34);
+        studentSearchField.setFont(FontSupport.font(11, FontWeight.NORMAL));
+        studentSearchField.textProperty().addListener((observable, oldValue, newValue) -> filterStudents());
+
+        noMatchingStudentsLabel = new Label(i18n.t("attendance.noMatchingStudents"));
+        noMatchingStudentsLabel.setTextFill(Color.web("#777777"));
+        noMatchingStudentsLabel.setFont(FontSupport.font(11, FontWeight.NORMAL));
+        noMatchingStudentsLabel.setPadding(new Insets(20, 18, 20, 18));
+        noMatchingStudentsLabel.setVisible(false);
+        noMatchingStudentsLabel.setManaged(false);
+    }
+
+    private HBox createStudentFilterBar() {
+        HBox filterBar = new HBox(studentSearchField);
+        filterBar.setAlignment(Pos.CENTER_LEFT);
+        filterBar.setPadding(new Insets(12, 18, 12, 18));
+        HBox.setHgrow(studentSearchField, Priority.ALWAYS);
+        return filterBar;
+    }
+
+    private void filterStudents() {
+        if (studentSearchField == null) {
+            return;
+        }
+
+        String query = studentSearchField.getText() == null ? ""
+                : studentSearchField.getText().trim().toLowerCase(Locale.ROOT);
+        boolean anyVisible = false;
+
+        for (StudentRow studentRow : studentRows) {
+            boolean visible = studentRow.name().toLowerCase(Locale.ROOT).contains(query);
+            studentRow.node().setVisible(visible);
+            studentRow.node().setManaged(visible);
+            anyVisible |= visible;
+        }
+
+        boolean showNoMatches = !studentRows.isEmpty() && !anyVisible;
+        noMatchingStudentsLabel.setVisible(showNoMatches);
+        noMatchingStudentsLabel.setManaged(showNoMatches);
     }
 
     // LOAD STUDENTS
     private void loadStudents() {
         studentList.getChildren().clear();
+        studentRows.clear();
         attendanceStatuses.clear();
 
         List<User> students = attendanceDao.getStudentsForCourse(course.getCourseid());
@@ -313,6 +366,8 @@ public class TeacherAttendanceTracking {
             createStudentRow(student);
         }
 
+        studentList.getChildren().add(noMatchingStudentsLabel);
+        filterStudents();
         updateCounters();
     }
 
@@ -324,6 +379,9 @@ public class TeacherAttendanceTracking {
         attendanceStatuses.putIfAbsent(studentId, ABSENT);
 
         String studentName = student.getFullName();
+        if (studentName == null) {
+            studentName = "";
+        }
 
         // AVATAR
         Circle avatarCircle = new Circle(17, Color.web(LIGHT_BLUE));
@@ -402,6 +460,7 @@ public class TeacherAttendanceTracking {
         // Default: ABSENT
         updateButtonStyles(presentButton, lateButton, absentButton, attendanceStatuses.get(studentId));
 
+        studentRows.add(new StudentRow(studentId, studentName, row));
         studentList.getChildren().add(row);
     }
 
@@ -540,5 +599,8 @@ public class TeacherAttendanceTracking {
     // DATE
     private String getCurrentDate() {
         return i18n.formatDate(LocalDate.now());
+    }
+
+    private record StudentRow(int studentId, String name, HBox node) {
     }
 }
