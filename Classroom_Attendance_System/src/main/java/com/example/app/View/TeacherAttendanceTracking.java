@@ -539,7 +539,6 @@ public class TeacherAttendanceTracking {
 
     // DATE
     private String getCurrentDate() {
-        LocalDate date = LocalDate.now();
-        return date.getDayOfMonth() + "." + date.getMonthValue() + "." + date.getYear();
+        return i18n.formatDate(LocalDate.now());
     }
 }
