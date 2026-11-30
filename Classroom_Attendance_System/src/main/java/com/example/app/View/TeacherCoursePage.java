@@ -229,6 +229,11 @@ public class TeacherCoursePage extends BorderPane {
         Dialog<ButtonType> dialog = new Dialog<>();
         dialog.setTitle(i18n.t("course.editDialogTitle"));
         dialog.setHeaderText(i18n.t("course.editDialogHeader"));
+        dialog.getDialogPane().getStyleClass().add("admin-dialog");
+        dialog.getDialogPane().getStylesheets().add(getClass().getResource("/style.css").toExternalForm());
+        dialog.getDialogPane().setNodeOrientation(FontSupport.isRtl()
+                ? NodeOrientation.RIGHT_TO_LEFT
+                : NodeOrientation.LEFT_TO_RIGHT);
 
         ButtonType saveButtonType = new ButtonType(i18n.t("course.save"), ButtonBar.ButtonData.OK_DONE);
 
@@ -245,9 +250,9 @@ public class TeacherCoursePage extends BorderPane {
         codeField.setStyle("-fx-font-size: 11px;");
 
         GridPane grid = new GridPane();
+        grid.getStyleClass().add("admin-dialog-fields");
         grid.setHgap(10);
         grid.setVgap(10);
-        grid.setPadding(new Insets(20, 10, 10, 10));
 
         grid.add(new Label(i18n.t("teacher.courseNameLabel")), 0, 0);
         grid.add(nameField, 1, 0);
@@ -255,6 +260,8 @@ public class TeacherCoursePage extends BorderPane {
         grid.add(codeField, 1, 1);
 
         dialog.getDialogPane().setContent(grid);
+        dialog.getDialogPane().lookupButton(saveButtonType).getStyleClass().add("dialog-save-button");
+        dialog.getDialogPane().lookupButton(cancelButtonType).getStyleClass().add("dialog-cancel-button");
 
         javafx.scene.Node saveButton = dialog.getDialogPane().lookupButton(saveButtonType);
         saveButton.setDisable(currentName == null || currentName.trim().isEmpty());
@@ -400,6 +407,11 @@ public class TeacherCoursePage extends BorderPane {
 
         Dialog<ButtonType> dialog = new Dialog<>();
         dialog.setTitle(i18n.t("course.addStudentsDialogTitle"));
+        dialog.getDialogPane().getStyleClass().add("admin-dialog");
+        dialog.getDialogPane().getStylesheets().add(getClass().getResource("/style.css").toExternalForm());
+        dialog.getDialogPane().setNodeOrientation(FontSupport.isRtl()
+                ? NodeOrientation.RIGHT_TO_LEFT
+                : NodeOrientation.LEFT_TO_RIGHT);
 
         List<User> allStudents = teacherController.getAllStudents(courseId);
         Map<User, CheckBox> selectedMap = new HashMap<>();
@@ -436,7 +448,7 @@ public class TeacherCoursePage extends BorderPane {
 
         VBox layout = new VBox(10, text(i18n.t("course.addStudentHeader"), 14, FontWeight.BOLD, "#111827"), searchField,
                 listView);
-        layout.setPadding(new Insets(15));
+        layout.getStyleClass().add("admin-dialog-fields");
         layout.setPrefWidth(350);
 
         ButtonType saveBtn = new ButtonType(i18n.t("course.save"), ButtonBar.ButtonData.OK_DONE);
@@ -444,6 +456,8 @@ public class TeacherCoursePage extends BorderPane {
 
         dialog.getDialogPane().setContent(layout);
         dialog.getDialogPane().getButtonTypes().addAll(cancelBtn, saveBtn);
+        dialog.getDialogPane().lookupButton(saveBtn).getStyleClass().add("dialog-save-button");
+        dialog.getDialogPane().lookupButton(cancelBtn).getStyleClass().add("dialog-cancel-button");
 
         com.example.app.Localisation.FontSupport.applyTo(dialog.getDialogPane());
         dialog.showAndWait().ifPresent(btn -> {

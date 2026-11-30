@@ -16,6 +16,7 @@ import javafx.scene.control.*;
 import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.FlowPane;
+import javafx.scene.layout.GridPane;
 import javafx.stage.Stage;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -147,7 +148,14 @@ class TeacherStartPageTest extends ViewTestSupport {
             show();
             inModal(() -> button(view, i18n.t("teacher.newCourse")).fire(), stage -> {
                 var root = stage.getScene().getRoot();
+                assertTrue(root.getStyleClass().contains("admin-dialog"));
+                assertTrue(root.getStylesheets().stream().anyMatch(stylesheet -> stylesheet.endsWith("/style.css")));
+                assertTrue(nodes(root, GridPane.class).stream()
+                        .anyMatch(grid -> grid.getStyleClass().contains("admin-dialog-fields")));
                 Button save = button(root, i18n.t("app.save"));
+                Button cancel = button(root, i18n.t("app.cancel"));
+                assertTrue(save.getStyleClass().contains("dialog-save-button"));
+                assertTrue(cancel.getStyleClass().contains("dialog-cancel-button"));
                 assertTrue(save.isDisabled());
                 var fields = nodes(root, TextField.class);
                 fields.get(0).setText("   ");

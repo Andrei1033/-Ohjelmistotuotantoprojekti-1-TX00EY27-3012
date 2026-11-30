@@ -151,6 +151,11 @@ public class TeacherStartPage extends BorderPane {
         Dialog<ButtonType> dialog = new Dialog<>();
         dialog.setTitle(i18n.t("teacher.newCourseDialogTitle"));
         dialog.setHeaderText(i18n.t("teacher.newCourseDialogHeader"));
+        dialog.getDialogPane().getStyleClass().add("admin-dialog");
+        dialog.getDialogPane().getStylesheets().add(getClass().getResource("/style.css").toExternalForm());
+        dialog.getDialogPane().setNodeOrientation(FontSupport.isRtl()
+                ? javafx.geometry.NodeOrientation.RIGHT_TO_LEFT
+                : javafx.geometry.NodeOrientation.LEFT_TO_RIGHT);
 
         ButtonType createButtonType = new ButtonType(i18n.t("app.save"), ButtonBar.ButtonData.OK_DONE);
 
@@ -167,9 +172,9 @@ public class TeacherStartPage extends BorderPane {
         codeField.setStyle("-fx-font-size: 11px;");
 
         GridPane grid = new GridPane();
+        grid.getStyleClass().add("admin-dialog-fields");
         grid.setHgap(10);
         grid.setVgap(10);
-        grid.setPadding(new Insets(20, 10, 10, 10));
 
         grid.add(new Label(i18n.t("teacher.courseName") + ":"), 0, 0);
         grid.add(nameField, 1, 0);
@@ -177,6 +182,8 @@ public class TeacherStartPage extends BorderPane {
         grid.add(codeField, 1, 1);
 
         dialog.getDialogPane().setContent(grid);
+        dialog.getDialogPane().lookupButton(createButtonType).getStyleClass().add("dialog-save-button");
+        dialog.getDialogPane().lookupButton(cancelButtonType).getStyleClass().add("dialog-cancel-button");
 
         javafx.scene.Node createButton = dialog.getDialogPane().lookupButton(createButtonType);
         createButton.setDisable(true);
