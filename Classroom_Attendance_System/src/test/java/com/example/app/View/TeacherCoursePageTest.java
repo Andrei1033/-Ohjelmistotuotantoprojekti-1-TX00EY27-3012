@@ -14,6 +14,8 @@ import java.util.concurrent.atomic.AtomicInteger;
 import javafx.geometry.NodeOrientation;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
+import javafx.scene.layout.GridPane;
+import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -118,6 +120,12 @@ class TeacherCoursePageTest extends ViewTestSupport {
             show();
             inModal(() -> button(view, i18n.t("teacher.editCourse")).fire(), stage -> {
                 var root = stage.getScene().getRoot();
+                assertTrue(root.getStyleClass().contains("admin-dialog"));
+                assertTrue(root.getStylesheets().stream().anyMatch(stylesheet -> stylesheet.endsWith("/style.css")));
+                assertTrue(nodes(root, GridPane.class).stream()
+                        .anyMatch(grid -> grid.getStyleClass().contains("admin-dialog-fields")));
+                assertTrue(button(root, i18n.t("course.save")).getStyleClass().contains("dialog-save-button"));
+                assertTrue(button(root, i18n.t("app.cancel")).getStyleClass().contains("dialog-cancel-button"));
                 var fields = nodes(root, TextField.class);
                 assertEquals("Java", fields.get(0).getText());
                 fields.get(0).setText("   ");
@@ -150,6 +158,12 @@ class TeacherCoursePageTest extends ViewTestSupport {
             show();
             inModal(() -> button(view, i18n.t("teacher.addStudent")).fire(), stage -> {
                 var root = stage.getScene().getRoot();
+                assertTrue(root.getStyleClass().contains("admin-dialog"));
+                assertTrue(root.getStylesheets().stream().anyMatch(stylesheet -> stylesheet.endsWith("/style.css")));
+                assertTrue(nodes(root, VBox.class).stream()
+                        .anyMatch(box -> box.getStyleClass().contains("admin-dialog-fields")));
+                assertTrue(button(root, i18n.t("course.save")).getStyleClass().contains("dialog-save-button"));
+                assertTrue(button(root, i18n.t("app.cancel")).getStyleClass().contains("dialog-cancel-button"));
                 nodes(root, TextField.class).getFirst().setText(" liisa ");
                 ListView<?> list = nodes(root, ListView.class).getFirst();
                 assertEquals(1, list.getItems().size());
