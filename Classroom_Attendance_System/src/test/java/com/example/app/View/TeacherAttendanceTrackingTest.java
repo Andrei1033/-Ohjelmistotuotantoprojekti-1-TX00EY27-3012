@@ -65,6 +65,26 @@ class TeacherAttendanceTrackingTest extends ViewTestSupport {
             assertEquals(0, finished.get());
         });
     }
+
+    @Test
+    void searchShowsOnlyNamesMatchingTheEnteredText() {
+        interact(() -> {
+            show(List.of(student, new User(8, "Pekka", "Testi", "pekka@example.com", Role.STUDENT)));
+
+            var searchField = nodes(root, javafx.scene.control.TextField.class).getFirst();
+            searchField.setText("pEk");
+
+            assertTrue(studentRow("Pekka Testi").isVisible());
+            assertFalse(studentRow("Liisa Virtanen").isVisible());
+        });
+    }
+
+    private javafx.scene.Node studentRow(String fullName) {
+        var nameLabel = nodes(root, javafx.scene.control.Label.class).stream()
+                .filter(label -> fullName.equals(label.getText())).findFirst().orElseThrow();
+        return nameLabel.getParent().getParent().getParent();
+    }
+
     @Test
     void statusButtonsUpdateCountersWithoutDoubleCounting() {
         interact(() -> {
