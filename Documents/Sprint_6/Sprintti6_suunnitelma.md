@@ -29,7 +29,7 @@ Lisäksi päivitetään järjestelmän arkkitehtuuridokumentaatio.
 |---|---|---|
 | Tietokannan lokalisointi | Suunnitellaan monikielisen sisällön tallennustapa, päivitetään tietokantarakenne ja ER-kaavio sekä tarkistetaan UTF-8-merkistön toiminta. Testataan tiedon haku ja näyttäminen tuetuilla kielillä. | Andrei Tsizikov |
 | Tilastollinen koodikatselmointi | Suoritetaan staattinen analyysi SonarQubella ja SonarScannerilla tai muulla hyväksytyllä työkalulla. Tarkastellaan koodin monimutkaisuutta, metodien kokoa, päällekkäistä tai saavuttamatonta koodia ja mahdollisia virheitä. | Aaro Haavisto |
-| Katselmointitulosten raportointi | Kootaan analyysin mittarit, tärkeimmät löydökset ja korjausehdotukset raporttiin. Lisätään tarvittaessa taulukoita, kuvaajia tai kuvakaappauksia. | Koodikatselmoinnista vastaavat tiimin jäsenet |
+| Katselmointitulosten raportointi | Kootaan analyysin mittarit, tärkeimmät löydökset ja korjausehdotukset raporttiin. Lisätään tarvittaessa taulukoita, kuvaajia tai kuvakaappauksia. |  |
 | Koodin siistiminen ja refaktorointi | Jaetaan monimutkaisia metodeja pienempiin osiin, poistetaan tarpeetonta tai toistuvaa koodia ja yhtenäistetään nimeämistä sekä muotoilua. | Andrei Tsizikov Ja Aaro Haavisto |
 | Toiminnan varmistaminen | Suoritetaan yksikkötestit refaktoroinnin jälkeen ja dokumentoidaan tulokset. | Andrei Tsizikov , Aaro Haavisto, Khaled Marai, Sidiiq Mohamed |
 | Hyväksymistestien suunnittelu | Määritellään hyväksymiskriteerit ja suunnitellaan toiminnalliset, käytettävyys-, suorituskyky- ja luotettavuustestit. Testit yhdistetään vaatimuksiin tai käyttäjätarinoihin. Testien suorittaminen ei kuulu tähän sprinttiin. | Sidiiq Mohamed |
