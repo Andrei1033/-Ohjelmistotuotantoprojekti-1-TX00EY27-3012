@@ -7,9 +7,10 @@
     <option name="selectedModelId" value="auto" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="f31bb096-3bbe-40b0-8ac5-86f65a3fc9f4" name="Changes" comment="fast fix">
+    <list default="true" id="f31bb096-3bbe-40b0-8ac5-86f65a3fc9f4" name="Changes" comment="fast fix2">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Classroom_Attendance_System/src/test/java/com/example/app/View/StudentStertPageTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/Classroom_Attendance_System/src/test/java/com/example/app/View/StudentStertPageTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Documents/Sprint_6/Sprintti6_katselmointiraportti.md" beforeDir="false" afterPath="$PROJECT_DIR$/Documents/Sprint_6/Sprintti6_katselmointiraportti.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Documents/Sprint_7/Sprintti7_katselmointiraportti.md" beforeDir="false" afterPath="$PROJECT_DIR$/Documents/Sprint_7/Sprintti7_katselmointiraportti.md" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -22,7 +23,7 @@
     </persistenceIdMap>
   </component>
   <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="85" />
+    <option name="cachedIndexableFilesCount" value="87" />
   </component>
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
@@ -298,15 +299,8 @@
       <workItem from="1794745991083" duration="7151000" />
       <workItem from="1795801323276" duration="22000" />
       <workItem from="1795883274928" duration="5443000" />
-      <workItem from="1795955346055" duration="6880000" />
-    </task>
-    <task id="LOCAL-00015" summary="ohjelma ei enä palauta error">
-      <option name="closed" value="true" />
-      <created>1790340715673</created>
-      <option name="number" value="00015" />
-      <option name="presentableId" value="LOCAL-00015" />
-      <option name="project" value="LOCAL" />
-      <updated>1790340715673</updated>
+      <workItem from="1795955346055" duration="7398000" />
+      <workItem from="1796070415725" duration="1177000" />
     </task>
     <task id="LOCAL-00016" summary="jenkins test">
       <option name="closed" value="true" />
@@ -692,7 +686,15 @@
       <option name="project" value="LOCAL" />
       <updated>1795965626681</updated>
     </task>
-    <option name="localTasksCounter" value="64" />
+    <task id="LOCAL-00064" summary="fast fix2">
+      <option name="closed" value="true" />
+      <created>1795966485120</created>
+      <option name="number" value="00064" />
+      <option name="presentableId" value="LOCAL-00064" />
+      <option name="project" value="LOCAL" />
+      <updated>1795966485120</updated>
+    </task>
+    <option name="localTasksCounter" value="65" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -736,7 +738,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="AttendanceRecordTest + CourseTest + ProfileEditWindowTest" />
     <MESSAGE value="maby some pom problem" />
     <MESSAGE value="aaaa vittu" />
     <MESSAGE value="korjaus" />
@@ -761,7 +762,8 @@
     <MESSAGE value="added to warning to login page if email or password are wrong + warning if no internet" />
     <MESSAGE value="updated tests LoginTest.java, MainTest.java, StudentStertPageTest.java" />
     <MESSAGE value="fast fix" />
-    <option name="LAST_COMMIT_MESSAGE" value="fast fix" />
+    <MESSAGE value="fast fix2" />
+    <option name="LAST_COMMIT_MESSAGE" value="fast fix2" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
