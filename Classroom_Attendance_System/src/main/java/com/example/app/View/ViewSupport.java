@@ -44,6 +44,7 @@ public final class ViewSupport {
     public static ComboBox<i18n.Lang> createLanguageSelector(Runnable onLanguageChanged) {
         ComboBox<i18n.Lang> langCombo = new ComboBox<>();
         langCombo.getItems().addAll(i18n.SUPPORTED);
+        langCombo.setVisibleRowCount(3);
         langCombo.setValue(i18n.getCurrentLang());
         langCombo.setMaxWidth(Double.MAX_VALUE);
         langCombo.setFocusTraversable(false);

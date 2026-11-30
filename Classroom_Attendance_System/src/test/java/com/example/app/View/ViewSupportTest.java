@@ -203,6 +203,7 @@ class ViewSupportTest {
         ComboBox<i18n.Lang> combo = onFx(() -> ViewSupport.createLanguageSelector(null));
         assertNotNull(combo);
         assertEquals(i18n.SUPPORTED.size(), combo.getItems().size());
+        assertEquals(3, combo.getVisibleRowCount());
         assertEquals(i18n.getCurrentLang(), combo.getValue());
         assertEquals(Cursor.HAND, combo.getCursor());
         assertFalse(combo.isFocusTraversable());
