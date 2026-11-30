@@ -1,14 +1,11 @@
 package com.example.app.Model;
 
+import com.example.app.Localisation.i18n;
+
 import java.time.LocalDateTime;
-
 import java.time.format.DateTimeFormatter;
-
 import java.time.format.DateTimeParseException;
-
 import java.time.format.TextStyle;
-
-import java.util.Locale;
 
 public class Lesson {
 
@@ -126,7 +123,7 @@ public class Lesson {
         if (date == null)
             return null;
 
-        return date.getDayOfWeek().getDisplayName(TextStyle.SHORT, Locale.US);
+        return date.getDayOfWeek().getDisplayName(TextStyle.SHORT, i18n.getFormattingLocale());
 
     }
 
@@ -140,7 +137,7 @@ public class Lesson {
 
         }
 
-        return date.format(DateTimeFormatter.ofPattern("d.M.yyyy"));
+        return i18n.formatDate(date.toLocalDate());
 
     }
 }
