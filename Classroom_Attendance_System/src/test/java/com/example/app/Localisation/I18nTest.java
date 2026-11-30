@@ -91,6 +91,16 @@ class I18nTest {
     }
 
     @Test
+    void arabicDatesUseArabicIndicDigits() {
+        i18n.setLanguage(i18n.AR);
+
+        String formattedDate = i18n.formatDate(java.time.LocalDate.of(2026, 11, 30));
+
+        assertTrue(formattedDate.matches(".*[٠-٩].*"));
+        assertFalse(formattedDate.matches(".*[0-9].*"));
+    }
+
+    @Test
     void unsupportedLanguageThrowsWithoutChangingState() {
         assertThrows(IllegalArgumentException.class, () -> i18n.setLanguage(new i18n.Lang("de", "Deutsch")));
         assertEquals(i18n.FI, i18n.getCurrentLang());
