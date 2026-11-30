@@ -35,7 +35,6 @@ Sprint 6:n tavoitteena oli laajentaa lokalisointia tietokantatasolle, päivittä
 
 Koodia siistittiin ja refaktoroitiin seuraavasti:
 
-- DAO-luokille ja LanguageManagerille lisättiin private-instanssit.
 - Terminaaliin tulostamista korvattiin lokituksella ja virheenkäsittelyä parannettiin.
 - Useissa kohdissa toistuville viesteille luotiin staattiset merkkijonovakiot.
 - Vanhentuneita TODO-kommentteja, import-lauseita ja metodeja poistettiin.
