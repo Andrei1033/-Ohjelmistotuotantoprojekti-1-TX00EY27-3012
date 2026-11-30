@@ -28,6 +28,7 @@ public class AdminController {
         catch (RuntimeException exception) {
             databaseError = exception.getMessage();
         }
+        sortUsersByRole();
         nextId = users.stream().mapToInt(Admin::getId).max().orElse(0) + 1;
     }
 
@@ -81,6 +82,7 @@ public class AdminController {
                 ? adminDao.insert(firstName, lastName, email, role, courses)
                 : adminDao.insert(firstName, lastName, email, role, courses, password);
         users.add(user);
+        sortUsersByRole();
         nextId = Math.max(nextId, user.getId() + 1);
         return user;
     }
@@ -107,6 +109,7 @@ public class AdminController {
             adminDao.update(user, firstName, lastName, email, role, courses, password);
         }
         user.update(name, email, role, courses);
+        sortUsersByRole();
     }
 
     private static String[] splitName(String name) {
@@ -123,5 +126,17 @@ public class AdminController {
         }
         adminDao.delete(user);
         users.remove(user);
+    }
+
+    private void sortUsersByRole() {
+        users.sort((first, second) -> Integer.compare(roleOrder(first.getRole()), roleOrder(second.getRole())));
+    }
+
+    private int roleOrder(Role role) {
+        return switch (role) {
+            case ADMIN -> 0;
+            case TEACHER -> 1;
+            case STUDENT -> 2;
+        };
     }
 }

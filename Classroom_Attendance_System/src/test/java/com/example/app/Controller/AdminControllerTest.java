@@ -14,10 +14,12 @@ class AdminControllerTest {
     void loadsUsersAndCalculatesNextIdFromDao() {
         Admin student = student();
         Admin teacher = teacher();
-        AdminController controller = new AdminController(new StubAdminDao(List.of(student, teacher)));
+        Admin admin = new Admin(10, "Grace Admin", "grace@example.com", Role.ADMIN, "—");
+        AdminController controller = new AdminController(new StubAdminDao(List.of(student, teacher, admin)));
 
-        assertSame(student, controller.getUsers().get(0));
+        assertSame(admin, controller.getUsers().get(0));
         assertSame(teacher, controller.getUsers().get(1));
+        assertSame(student, controller.getUsers().get(2));
         assertNull(controller.getDatabaseError());
     }
 
@@ -60,6 +62,21 @@ class AdminControllerTest {
         assertSame(added, controller.addUser("Katherine Johnson", "katherine@example.com", Role.STUDENT, "Physics"));
         assertEquals(List.of("Katherine Johnson|katherine@example.com|STUDENT|Physics"), dao.insertCalls);
         assertTrue(controller.getUsers().contains(added));
+        assertEquals(List.of(Role.TEACHER, Role.STUDENT, Role.STUDENT),
+                controller.getUsers().stream().map(Admin::getRole).toList());
+    }
+
+    @Test
+    void addingAdminPlacesUserBeforeTeachersAndStudents() {
+        StubAdminDao dao = new StubAdminDao(List.of(student(), teacher()));
+        Admin addedAdmin = new Admin(20, "Grace Admin", "grace@example.com", Role.ADMIN, "—");
+        dao.insertedUser = addedAdmin;
+        AdminController controller = new AdminController(dao);
+
+        controller.addUser("Grace Admin", "grace@example.com", Role.ADMIN, "—");
+
+        assertEquals(List.of(Role.ADMIN, Role.TEACHER, Role.STUDENT),
+                controller.getUsers().stream().map(Admin::getRole).toList());
     }
 
     @Test
@@ -75,6 +92,7 @@ class AdminControllerTest {
         assertEquals(Role.TEACHER, user.getRole());
         assertEquals("Programming", user.getCourses());
         assertEquals(List.of("4|Ada Byron|byron@example.com|TEACHER|Programming"), dao.updateCalls);
+        assertEquals(Role.TEACHER, controller.getUsers().getLast().getRole());
     }
 
     @Test

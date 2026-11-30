@@ -18,7 +18,6 @@ RUN mvn -B clean package -DskipTests
 FROM eclipse-temurin:21-jre
 WORKDIR /app
 
-# JavaFX в headless-контейнере требует виртуальный дисплей и GTK
 RUN apt-get update && apt-get install -y --no-install-recommends \
         xvfb \
         xauth \
