@@ -39,7 +39,7 @@ class AdminControllerTest {
         AdminController controller = new AdminController(new StubAdminDao(List.of(student, teacher)));
 
         assertSingleMatch(student, controller.filterUsers(Role.STUDENT, "  ADA  ", "Kaikki"));
-        assertSingleMatch(student, controller.filterUsers(null, "EXAMPLE.COM", "Physics"));
+        assertSingleMatch(student, controller.filterUsers(null, "LOVELACE", "Physics"));
         assertSingleMatch(teacher, controller.filterUsers(Role.TEACHER, null, "Programming"));
     }
 
