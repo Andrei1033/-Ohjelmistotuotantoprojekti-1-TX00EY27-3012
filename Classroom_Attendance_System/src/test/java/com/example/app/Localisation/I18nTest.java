@@ -5,6 +5,8 @@ import static org.junit.jupiter.api.Assertions.*;
 import java.util.Locale;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
+import java.util.regex.Pattern;
+
 import javafx.beans.value.ChangeListener;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -96,7 +98,7 @@ class I18nTest {
 
         String formattedDate = i18n.formatDate(java.time.LocalDate.of(2026, 11, 30));
 
-        assertTrue(formattedDate.matches(".*[٠-٩].*"));
+        assertTrue(Pattern.compile("[٠-٩]").matcher(formattedDate).find());
         assertFalse(formattedDate.matches(".*[0-9].*"));
     }
 

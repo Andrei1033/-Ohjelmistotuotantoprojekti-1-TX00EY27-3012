@@ -7,12 +7,7 @@
     <option name="selectedModelId" value="auto" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="f31bb096-3bbe-40b0-8ac5-86f65a3fc9f4" name="Changes" comment="added work hours to sprint tables">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Documents/Sprint_5/Sprintti5_katselmointiraportti.md" beforeDir="false" afterPath="$PROJECT_DIR$/Documents/Sprint_5/Sprintti5_katselmointiraportti.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Documents/Sprint_6/Sprintti6_katselmointiraportti.md" beforeDir="false" afterPath="$PROJECT_DIR$/Documents/Sprint_6/Sprintti6_katselmointiraportti.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Documents/Sprint_7/Sprintti7_katselmointiraportti.md" beforeDir="false" afterPath="$PROJECT_DIR$/Documents/Sprint_7/Sprintti7_katselmointiraportti.md" afterDir="false" />
-    </list>
+    <list default="true" id="f31bb096-3bbe-40b0-8ac5-86f65a3fc9f4" name="Changes" comment="a" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -175,7 +170,7 @@
       <command value="mvn install" />
     </option>
   </component>
-  <component name="RunManager" selected="Application.Main">
+  <component name="RunManager">
     <configuration name="Main" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="com.example.app.Main" />
       <module name="Classroom_Attendance_System" />
@@ -301,15 +296,7 @@
       <workItem from="1795801323276" duration="22000" />
       <workItem from="1795883274928" duration="5443000" />
       <workItem from="1795955346055" duration="7398000" />
-      <workItem from="1796070415725" duration="2437000" />
-    </task>
-    <task id="LOCAL-00017" summary="d">
-      <option name="closed" value="true" />
-      <created>1790342187114</created>
-      <option name="number" value="00017" />
-      <option name="presentableId" value="LOCAL-00017" />
-      <option name="project" value="LOCAL" />
-      <updated>1790342187114</updated>
+      <workItem from="1796070415725" duration="3095000" />
     </task>
     <task id="LOCAL-00018" summary="nyt ohjelma taas toimi ja ei anna erroreita">
       <option name="closed" value="true" />
@@ -695,7 +682,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796071831488</updated>
     </task>
-    <option name="localTasksCounter" value="66" />
+    <task id="LOCAL-00066" summary="a">
+      <option name="closed" value="true" />
+      <created>1796073711926</created>
+      <option name="number" value="00066" />
+      <option name="presentableId" value="LOCAL-00066" />
+      <option name="project" value="LOCAL" />
+      <updated>1796073711926</updated>
+    </task>
+    <option name="localTasksCounter" value="67" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -739,7 +734,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="aaaa vittu" />
     <MESSAGE value="korjaus" />
     <MESSAGE value="database.properties" />
     <MESSAGE value="teacher can now add a new courses" />
@@ -764,7 +758,8 @@
     <MESSAGE value="fast fix" />
     <MESSAGE value="fast fix2" />
     <MESSAGE value="added work hours to sprint tables" />
-    <option name="LAST_COMMIT_MESSAGE" value="added work hours to sprint tables" />
+    <MESSAGE value="a" />
+    <option name="LAST_COMMIT_MESSAGE" value="a" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
