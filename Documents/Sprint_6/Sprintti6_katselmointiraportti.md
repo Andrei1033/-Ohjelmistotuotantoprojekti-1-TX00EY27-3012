@@ -40,6 +40,9 @@ Koodia siistittiin ja refaktoroitiin seuraavasti:
 - Vanhentuneita TODO-kommentteja, import-lauseita ja metodeja poistettiin.
 - Ominaisuuksien ja private-instanssien nimiä selkeytettiin.
 
+  <img width="1280" height="1133" alt="image" src="https://github.com/user-attachments/assets/6c42d5e9-6cb3-416b-8b7b-cd4317ac7e03" />
+
+
 
 ## Mikä sujui hyvin
 
