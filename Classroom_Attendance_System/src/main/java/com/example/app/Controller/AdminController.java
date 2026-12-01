@@ -40,10 +40,25 @@ public class AdminController {
         String query = search == null ? "" : search.trim().toLowerCase(Locale.ROOT);
         String selectedCourse = isAllCoursesOption(course) ? "" : course.trim();
 
-        return users.filtered(user -> (role == null || user.getRole() == role)
-                && (query.isEmpty() || user.getName().toLowerCase(Locale.ROOT).contains(query)
-                        || user.getEmail().toLowerCase(Locale.ROOT).contains(query))
-                && (selectedCourse.isEmpty() || user.getCourses().contains(selectedCourse)));
+        return users.filtered(user -> {
+            boolean matchesRole = role == null || user.getRole() == role;
+            boolean matchesCourse = selectedCourse.isEmpty() || user.getCourses().contains(selectedCourse);
+
+            if (query.isEmpty()) {
+                return matchesRole && matchesCourse;
+            }
+
+            String lowerName = user.getName().toLowerCase(Locale.ROOT);
+            boolean matchesName = lowerName.startsWith(query);
+            for (String part : lowerName.split("\\s+")) {
+                if (part.startsWith(query)) {
+                    matchesName = true;
+                    break;
+                }
+            }
+
+            return matchesRole && matchesName && matchesCourse;
+        });
     }
 
     private boolean isAllCoursesOption(String course) {
