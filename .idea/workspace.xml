@@ -7,11 +7,8 @@
     <option name="selectedModelId" value="auto" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="f31bb096-3bbe-40b0-8ac5-86f65a3fc9f4" name="Changes" comment="added work hours to sprint tables">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Documents/Sprint_5/Sprintti5_katselmointiraportti.md" beforeDir="false" afterPath="$PROJECT_DIR$/Documents/Sprint_5/Sprintti5_katselmointiraportti.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Documents/Sprint_6/Sprintti6_katselmointiraportti.md" beforeDir="false" afterPath="$PROJECT_DIR$/Documents/Sprint_6/Sprintti6_katselmointiraportti.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Documents/Sprint_7/Sprintti7_katselmointiraportti.md" beforeDir="false" afterPath="$PROJECT_DIR$/Documents/Sprint_7/Sprintti7_katselmointiraportti.md" afterDir="false" />
+    <list default="true" id="f31bb096-3bbe-40b0-8ac5-86f65a3fc9f4" name="Changes" comment="samll hot fix 2">
+      <change beforePath="$PROJECT_DIR$/Classroom_Attendance_System/src/test/java/com/example/app/Localisation/I18nTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/Classroom_Attendance_System/src/test/java/com/example/app/Localisation/I18nTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -86,67 +83,68 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;ASKED_SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
-    &quot;Application.App.executor&quot;: &quot;Run&quot;,
-    &quot;Application.HelloWorldApplication.executor&quot;: &quot;Run&quot;,
-    &quot;Application.Main.executor&quot;: &quot;Run&quot;,
-    &quot;Application.PageShow.executor&quot;: &quot;Run&quot;,
-    &quot;Application.UserDao.executor&quot;: &quot;Run&quot;,
-    &quot;Application.main.executor&quot;: &quot;Run&quot;,
-    &quot;Docker.Classroom_Attendance_System/Dockerfile.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AdminTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AttendanceDaoTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.AttendanceRecordTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.CourseDaoTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.CourseTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.DatabaseConnectionTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.LoginControllerTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.LoginTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.ProfileEditWindowTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.StudentAttendanceTrackingTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.StudentControllerTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.StudentStartPageTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.TeacherAttendanceTrackingTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.TeacherControllerTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.TeacherCoursePageTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.TeacherStartPageTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.UserDaoTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.UserTest.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.ViewSupportTest.executor&quot;: &quot;Run&quot;,
-    &quot;Maven.Classroom_Attendance_System [clean].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.Classroom_Attendance_System [install].executor&quot;: &quot;Run&quot;,
-    &quot;Maven.Classroom_Attendance_System [javafx:run].executor&quot;: &quot;Run&quot;,
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
-    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
-    &quot;com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrary&quot;: &quot;JUnit5&quot;,
-    &quot;com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit5&quot;: &quot;&quot;,
-    &quot;copilot.chat.legacySessionMetadata.migrated&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/andre/Documents/metropolia_tehtavat/-Ohjelmistotuotantoprojekti-1-TX00EY27-3012/Documents/SQLKaaviot&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;onboarding.tips.debug.path&quot;: &quot;C:/Users/andre/Documents/metropolia_tehtavat/-Ohjelmistotuotantoprojekti-1-TX00EY27-3012/Classroom_Attendance_System/src/main/java/org/example/Main.java&quot;,
-    &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
-    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
-    &quot;project.structure.side.proportion&quot;: &quot;0.0&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;File.Encoding&quot;,
-    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ASKED_SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "Application.App.executor": "Run",
+    "Application.HelloWorldApplication.executor": "Run",
+    "Application.Main.executor": "Run",
+    "Application.PageShow.executor": "Run",
+    "Application.UserDao.executor": "Run",
+    "Application.main.executor": "Run",
+    "Docker.Classroom_Attendance_System/Dockerfile.executor": "Run",
+    "JUnit.AdminTest.executor": "Run",
+    "JUnit.AttendanceDaoTest.executor": "Run",
+    "JUnit.AttendanceRecordTest.executor": "Run",
+    "JUnit.CourseDaoTest.executor": "Run",
+    "JUnit.CourseTest.executor": "Run",
+    "JUnit.DatabaseConnectionTest.executor": "Run",
+    "JUnit.I18nTest.executor": "Run",
+    "JUnit.LoginControllerTest.executor": "Run",
+    "JUnit.LoginTest.executor": "Run",
+    "JUnit.ProfileEditWindowTest.executor": "Run",
+    "JUnit.StudentAttendanceTrackingTest.executor": "Run",
+    "JUnit.StudentControllerTest.executor": "Run",
+    "JUnit.StudentStartPageTest.executor": "Run",
+    "JUnit.TeacherAttendanceTrackingTest.executor": "Run",
+    "JUnit.TeacherControllerTest.executor": "Run",
+    "JUnit.TeacherCoursePageTest.executor": "Run",
+    "JUnit.TeacherStartPageTest.executor": "Run",
+    "JUnit.UserDaoTest.executor": "Run",
+    "JUnit.UserTest.executor": "Run",
+    "JUnit.ViewSupportTest.executor": "Run",
+    "Maven.Classroom_Attendance_System [clean].executor": "Run",
+    "Maven.Classroom_Attendance_System [install].executor": "Run",
+    "Maven.Classroom_Attendance_System [javafx:run].executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
+    "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrary": "JUnit5",
+    "com.intellij.testIntegration.createTest.CreateTestDialog.defaultLibrarySuperClass.JUnit5": "",
+    "copilot.chat.legacySessionMetadata.migrated": "true",
+    "git-widget-placeholder": "main",
+    "junie.onboarding.icon.badge.shown": "true",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "C:/Users/andre/Documents/metropolia_tehtavat/-Ohjelmistotuotantoprojekti-1-TX00EY27-3012/Documents/SQLKaaviot",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "onboarding.tips.debug.path": "C:/Users/andre/Documents/metropolia_tehtavat/-Ohjelmistotuotantoprojekti-1-TX00EY27-3012/Classroom_Attendance_System/src/main/java/org/example/Main.java",
+    "project.structure.last.edited": "Modules",
+    "project.structure.proportion": "0.0",
+    "project.structure.side.proportion": "0.0",
+    "settings.editor.selected.configurable": "File.Encoding",
+    "to.speed.mode.migration.done": "true",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="C:\Users\andre\Documents\metropolia_tehtavat\-Ohjelmistotuotantoprojekti-1-TX00EY27-3012\Documents\SQLKaaviot" />
@@ -175,7 +173,7 @@
       <command value="mvn install" />
     </option>
   </component>
-  <component name="RunManager" selected="Application.Main">
+  <component name="RunManager">
     <configuration name="Main" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="com.example.app.Main" />
       <module name="Classroom_Attendance_System" />
@@ -301,31 +299,8 @@
       <workItem from="1795801323276" duration="22000" />
       <workItem from="1795883274928" duration="5443000" />
       <workItem from="1795955346055" duration="7398000" />
-      <workItem from="1796070415725" duration="2437000" />
-    </task>
-    <task id="LOCAL-00017" summary="d">
-      <option name="closed" value="true" />
-      <created>1790342187114</created>
-      <option name="number" value="00017" />
-      <option name="presentableId" value="LOCAL-00017" />
-      <option name="project" value="LOCAL" />
-      <updated>1790342187114</updated>
-    </task>
-    <task id="LOCAL-00018" summary="nyt ohjelma taas toimi ja ei anna erroreita">
-      <option name="closed" value="true" />
-      <created>1790354987488</created>
-      <option name="number" value="00018" />
-      <option name="presentableId" value="LOCAL-00018" />
-      <option name="project" value="LOCAL" />
-      <updated>1790354987488</updated>
-    </task>
-    <task id="LOCAL-00019" summary="todenäköisesti jenkins pitä toimia">
-      <option name="closed" value="true" />
-      <created>1790355338441</created>
-      <option name="number" value="00019" />
-      <option name="presentableId" value="LOCAL-00019" />
-      <option name="project" value="LOCAL" />
-      <updated>1790355338441</updated>
+      <workItem from="1796070415725" duration="3095000" />
+      <workItem from="1796109531955" duration="964000" />
     </task>
     <task id="LOCAL-00020" summary="fixing+updating start">
       <option name="closed" value="true" />
@@ -695,7 +670,31 @@
       <option name="project" value="LOCAL" />
       <updated>1796071831488</updated>
     </task>
-    <option name="localTasksCounter" value="66" />
+    <task id="LOCAL-00066" summary="a">
+      <option name="closed" value="true" />
+      <created>1796073711926</created>
+      <option name="number" value="00066" />
+      <option name="presentableId" value="LOCAL-00066" />
+      <option name="project" value="LOCAL" />
+      <updated>1796073711926</updated>
+    </task>
+    <task id="LOCAL-00067" summary="samll hot fix">
+      <option name="closed" value="true" />
+      <created>1796109792158</created>
+      <option name="number" value="00067" />
+      <option name="presentableId" value="LOCAL-00067" />
+      <option name="project" value="LOCAL" />
+      <updated>1796109792158</updated>
+    </task>
+    <task id="LOCAL-00068" summary="samll hot fix 2">
+      <option name="closed" value="true" />
+      <created>1796110236804</created>
+      <option name="number" value="00068" />
+      <option name="presentableId" value="LOCAL-00068" />
+      <option name="project" value="LOCAL" />
+      <updated>1796110236805</updated>
+    </task>
+    <option name="localTasksCounter" value="69" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -739,9 +738,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="aaaa vittu" />
-    <MESSAGE value="korjaus" />
-    <MESSAGE value="database.properties" />
     <MESSAGE value="teacher can now add a new courses" />
     <MESSAGE value="kursi koodi indikaatori näytä kursikodi eikä sen id" />
     <MESSAGE value="ope voi muoka kursin nimi ja koodi" />
@@ -764,7 +760,10 @@
     <MESSAGE value="fast fix" />
     <MESSAGE value="fast fix2" />
     <MESSAGE value="added work hours to sprint tables" />
-    <option name="LAST_COMMIT_MESSAGE" value="added work hours to sprint tables" />
+    <MESSAGE value="a" />
+    <MESSAGE value="samll hot fix" />
+    <MESSAGE value="samll hot fix 2" />
+    <option name="LAST_COMMIT_MESSAGE" value="samll hot fix 2" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
