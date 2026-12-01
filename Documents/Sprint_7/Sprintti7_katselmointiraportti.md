@@ -88,7 +88,7 @@ Seuraavaksi projektissa keskitytään sovelluksen ja dokumentaation viimeistelyy
 
 | Tiimin jäsen | Tehtävät | Käytetty aika (h) | Oppituntien tehtävät |
 |---|-------|------------------:|----------------------|
-| Khaled Marai |       |                   |                      |
+| Khaled Marai |  Tehty     |         20h              |   ehty oma Heuristic arviointi. Kaikki arviointi aikana löydetyt ongelmat on korjatu.                   |
 | Andrei Tsizikov | Tehty |               23h | Tehty oma Heuristic arviointi. Kaikki arviointi aikana löydetyt ongelmat on korjatu.|
 | Aaro Haavisto | Tehty |               26h    |     Laadin ja päivitin testaussuunnitelman. Tarkistin PMD-, SpotBugs- ja SonarQube-analyysien tuloksia. Osallistui virheiden ja ongelmien tunnistamiseen sekä korjaamiseen. Tein Heuristic Evaluation -arvioinnin ja dokumentoin koko tiimin löytämät käytettävyysongelmat. Osallistuin sovelluksen testaukseen ja dokumentointiin.                 |
 | Sidiiq Mohamed |   Tehty    | 25h                  |  Korjasin heuristic evaluation löydettyjä ongelmia ja korjasin testejä arvioinnin korjauksien perusteella                    |
