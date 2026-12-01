@@ -99,7 +99,7 @@ class I18nTest {
         String formattedDate = i18n.formatDate(java.time.LocalDate.of(2026, 11, 30));
 
         assertTrue(Pattern.compile("[٠-٩]").matcher(formattedDate).find());
-        assertFalse(formattedDate.matches(".*[0-9].*"));
+        assertFalse(Pattern.compile(".*[0-9].*").matcher(formattedDate).find());
     }
 
     @Test
