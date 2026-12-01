@@ -400,7 +400,7 @@ Additional project material is available in [`Documents`](Documents),
 including the project plan, UI and data-model designs, use-case diagram and
 SQL verification results.
 
-## Fixing and reporting issues
+## Fixing and reporting Sonarqube founded issues
 
 - Hard-coded default password hash removed. Value is now injected via DEFAULT_PASSWORD_HASH environment variable. SonarQube issue S2068 resolved.
 
@@ -412,9 +412,40 @@ SQL verification results.
 
 - Code duplication was reduced from 8.8% to 2.4% (below the 3.0% quality gate)
 
+# Sprint 7 – Testing and Documentation
+
+## 1. Testing Results and Identified Issues
+
+During Sprint 7, all team members conducted usability evaluations and functional testing of the Classroom Attendance System. Several usability and functional issues were identified across the login, administrator and teacher interfaces.
+
+The following table summarizes all issues identified during testing, including improvements implemented by team members and issues selected for further correction.
 
 
-## Team
+| No. | Page / Component | Issue Identified | Improvement / Proposed Fix | Status |
+|---|---|---|---|---|
+| 1 | Login Page (H1-5, H1-8) | No error message is displayed when incorrect email or password is entered. | Implement clear error messages to inform users when login credentials are incorrect. | Identified – Fix pending |
+| 2 | Admin Page – Add New User (H1-3) | The form clears all previously entered information when an already registered email address is submitted. | Preserve entered information and highlight the email field when a duplicate email is detected. | Identified – Fix pending |
+| 3 | Admin Page – Add New User | The user creation form does not contain a Last Name field. | Investigate the project requirements and add a Last Name field if required. | Identified – Requirements to be checked |
+| 4 | TeacherCoursePage (H1-9) | Students who are already enrolled in a course are still displayed when the teacher adds students. | Filter out already enrolled students and prevent duplicate course enrollment. | Identified – Fix pending |
+| 5 | Logout Button (H1-4) | The Logout button has a smaller font size compared to other buttons. | Increase the font size to improve readability and maintain visual consistency. | Identified – Fix pending |
+| 6 | Language Selection | Language options were not fully visible when the application was displayed in fullscreen mode. | Improved the language selection menu to support scrolling, allowing users to access all available language options. | Fixed |
+| 7 | Admin Page – User List | Newly created users appeared in an incorrect position in the user list. | Corrected the user list ordering so newly created users appear in the intended position. | Fixed |
+| 8 | Teacher Page | Some parts of the teacher interface had inconsistent or insufficient styling. | Improved the styling of relevant teacher interface components to provide a more consistent appearance. | Fixed |
+| No. | Page / Component | Issue Identified | Improvement / Proposed Fix | Status |
+
+## Summary of all fixes and improvements
+
+The Sprint 7 evaluation resulted in five usability and functional findings from the individual evaluation and three additional improvements implemented by team members.
+
+The completed improvements addressed language selection, administrator user list ordering and teacher interface styling.
+
+The remaining identified issues were documented for further correction and verification. Their status will be updated after implementation and retesting.
+
+## 3. Specification and Architecture Changes
+
+The improvements implemented during this sprint mainly concerned user interface behaviour, usability and existing application functionality.
+
+# Team
 
 **SEP1 Team 3**
 
