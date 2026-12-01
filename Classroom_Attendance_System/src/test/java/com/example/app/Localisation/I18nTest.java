@@ -98,8 +98,13 @@ class I18nTest {
 
         String formattedDate = i18n.formatDate(java.time.LocalDate.of(2026, 11, 30));
 
-        assertTrue(Pattern.compile("[٠-٩]").matcher(formattedDate).find());
-        assertFalse(Pattern.compile(".*[0-9].*").matcher(formattedDate).find());
+        Pattern arabicIndic = Pattern.compile("[٠-٩]");
+        Pattern asciiDigit   = Pattern.compile("[0-9]");
+
+        assertTrue(arabicIndic.matcher(formattedDate).find(),
+                "Expected Arabic-Indic digits in: " + formattedDate);
+        assertFalse(asciiDigit.matcher(formattedDate).find(),
+                "Expected no ASCII digits in: " + formattedDate);
     }
 
     @Test

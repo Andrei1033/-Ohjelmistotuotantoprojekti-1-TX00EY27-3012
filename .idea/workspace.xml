@@ -7,7 +7,9 @@
     <option name="selectedModelId" value="auto" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="f31bb096-3bbe-40b0-8ac5-86f65a3fc9f4" name="Changes" comment="samll hot fix" />
+    <list default="true" id="f31bb096-3bbe-40b0-8ac5-86f65a3fc9f4" name="Changes" comment="samll hot fix 2">
+      <change beforePath="$PROJECT_DIR$/Classroom_Attendance_System/src/test/java/com/example/app/Localisation/I18nTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/Classroom_Attendance_System/src/test/java/com/example/app/Localisation/I18nTest.java" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -298,15 +300,7 @@
       <workItem from="1795883274928" duration="5443000" />
       <workItem from="1795955346055" duration="7398000" />
       <workItem from="1796070415725" duration="3095000" />
-      <workItem from="1796109531955" duration="634000" />
-    </task>
-    <task id="LOCAL-00019" summary="todenäköisesti jenkins pitä toimia">
-      <option name="closed" value="true" />
-      <created>1790355338441</created>
-      <option name="number" value="00019" />
-      <option name="presentableId" value="LOCAL-00019" />
-      <option name="project" value="LOCAL" />
-      <updated>1790355338441</updated>
+      <workItem from="1796109531955" duration="964000" />
     </task>
     <task id="LOCAL-00020" summary="fixing+updating start">
       <option name="closed" value="true" />
@@ -692,7 +686,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796109792158</updated>
     </task>
-    <option name="localTasksCounter" value="68" />
+    <task id="LOCAL-00068" summary="samll hot fix 2">
+      <option name="closed" value="true" />
+      <created>1796110236804</created>
+      <option name="number" value="00068" />
+      <option name="presentableId" value="LOCAL-00068" />
+      <option name="project" value="LOCAL" />
+      <updated>1796110236805</updated>
+    </task>
+    <option name="localTasksCounter" value="69" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -736,7 +738,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="database.properties" />
     <MESSAGE value="teacher can now add a new courses" />
     <MESSAGE value="kursi koodi indikaatori näytä kursikodi eikä sen id" />
     <MESSAGE value="ope voi muoka kursin nimi ja koodi" />
@@ -761,7 +762,8 @@
     <MESSAGE value="added work hours to sprint tables" />
     <MESSAGE value="a" />
     <MESSAGE value="samll hot fix" />
-    <option name="LAST_COMMIT_MESSAGE" value="samll hot fix" />
+    <MESSAGE value="samll hot fix 2" />
+    <option name="LAST_COMMIT_MESSAGE" value="samll hot fix 2" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
