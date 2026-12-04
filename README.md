@@ -1,455 +1,661 @@
 # Classroom Attendance System
 
-Classroom Attendance System is a JavaFX desktop application for recording and
-monitoring attendance in lessons. The system is intended for students,
-teachers and administrators in an educational organisation. Students can log
-in, mark their attendance and review their attendance history and percentage.
-Teachers can manage courses and lessons, view student attendance and edit
-attendance records. Administrators can manage the system's user data.
+## 1. Project Overview
 
-The main objective is to replace manual attendance handling with a shared,
-structured system. This reduces recording errors, makes attendance information
-available to the appropriate users and gives teachers a more efficient way to
-manage lessons.
+Classroom Attendance System is a JavaFX desktop application for recording and monitoring attendance in lessons. It is designed for students, teachers and administrators in an educational organisation.
 
-## Setup and execution
+Students can sign in, view their courses, mark attendance where the application permits it, and review their attendance history and attendance percentage. Teachers can manage courses and lessons, enrol students, view attendance and edit attendance records. Administrators can manage user accounts and roles.
 
-### Prerequisites
+The project uses Java 21, JavaFX, Maven and MariaDB. It also includes automated tests, Jenkins-based continuous integration, Docker packaging and Kubernetes deployment manifests.
 
-Install the following before running the project locally:
+The project is organised into eight sprints, each lasting two weeks, for a total planned duration of 16 weeks.
 
-1. JDK 21 and Maven 3.9 or newer
-2. Git
-3. Access to the MariaDB instance, including the required Metropolia VPN
-   connection, when using the shared database
-4. JavaFX desktop support supplied by the Maven dependencies
+## 2. Product Vision
 
-### Clone and configure
+### Vision statement
 
-```bash
-git clone https://github.com/Andrei1033/-Ohjelmistotuotantoprojekti-1-TX00EY27-3012.git
-cd -Ohjelmistotuotantoprojekti-1-TX00EY27-3012/Classroom_Attendance_System
-```
+The goal of Classroom Attendance System is to provide a user-friendly and efficient attendance-management application that reduces the manual work involved in recording attendance and makes attendance information easier for students and teachers to access.
 
-Review `src/main/resources/database.properties` and configure the database URL,
-username and password for the environment. Do not publish real credentials.
-The SQL schema and sample data can be loaded into a suitable MariaDB database
-using [`Classroom_Attendance_System_2.sql`](Documents/SQLKaaviot/Classroom_Attendance_System_2.sql)
-from the repository root.
+### Problem being addressed
 
-### Build and test
+Recording and tracking attendance manually can be time-consuming and may lead to errors, especially when there are many students and lessons. The application stores attendance information in a database so that it can be reviewed and managed later.
+
+### Target users
+
+- **Students:** view their own courses and attendance information.
+- **Teachers:** create and manage courses and lessons, enrol students, record and review attendance, and edit attendance records.
+- **Administrators:** create, edit and manage user accounts and roles.
+
+### Main goals and features
+
+- Role-based login for students, teachers and administrators.
+- Course and lesson management.
+- Student enrolment in courses.
+- Attendance statuses: present, absent, late and excused.
+- Student attendance history and attendance percentage.
+- Teacher attendance review and editing.
+- User account management.
+- A multilingual JavaFX user interface, including right-to-left layout support for Arabic.
+- Persistent storage in MariaDB.
+
+### Definition of success
+
+The project is considered successful when the main role-specific workflows work, attendance information is stored and retrieved correctly, users can access the functions permitted for their roles, and the application can be built, tested and run using the documented instructions.
+
+### Project scope
+
+The original project plan includes attendance recording, course and lesson management, attendance history and reporting, a JavaFX user interface and MariaDB persistence.
+
+The original plan lists the following items as outside the project scope:
+
+- A mobile application.
+- Automatic identification, for example facial recognition.
+- Email or SMS notifications.
+- Integration with existing school systems.
+- Automatic attendance recording without student input.
+- Advanced analytics and prediction.
+- Publishing the system as a commercial service.
+
+## 3. Project Plan and Sprint Structure
+
+### Development methodology
+
+The project followed an Agile/Scrum-inspired approach. Work was organised into user stories and tasks in Trello, divided into sprints, and tracked through planning, implementation, testing and review activities. GitHub was used for source control and project documentation. Figma was used for interface planning.
+
+The course README instructions specify eight sprints, each two weeks long. The project plan PDF contains an earlier eight-week MVP schedule and a four-sprint outline. The sprint documentation available in this repository covers Sprints 5–8. The summaries below distinguish documented work from early project-plan information.
+
+| Sprint | Main focus | Planning | Review |
+|---|---|---|---|
+| Sprint 1 | Project planning, product vision, scope, risks and backlog | To be added | To be added |
+| Sprint 2 | Requirements, use cases, database design and testing strategy | To be added | To be added |
+| Sprint 3 | JavaFX UI implementation, automated testing, code coverage and Jenkins CI | To be added | To be added |
+| Sprint 4 | Docker containerisation and container-based development/testing | To be added | To be added |
+| Sprint 5 | UI localisation, language selection and Arabic right-to-left support. Database-localisation work was planned during this sprint, with implementation treated as Sprint 6 work. | [Sprint 5 plan](Documents/Sprint_5/Sprintti5_suunnitelma.md) | [Sprint 5 review](Documents/Sprint_5/Sprintti5_katselmointiraportti.md) |
+| Sprint 6 | Database localisation, translation data, statistics, architecture documentation, SonarScanner analysis and code refactoring | [Sprint 6 plan](Documents/Sprint_6/Sprintti6_suunnitelma.md) | [Sprint 6 review](Documents/Sprint_6/Sprintti6_katselmointiraportti.md) |
+| Sprint 7 | Functional and non-functional testing, UAT, heuristic evaluation, static analysis and bug fixing | [Sprint 7 plan](Documents/Sprint_7/Sprintti7_suunnitelma.md) | [Sprint 7 review](Documents/Sprint_7/Sprintti7_katselmointiraportti.md) |
+| Sprint 8 | Documentation, final verification and project finalisation (current sprint) | [Sprint 8 plan](Documents/Sprint_8/Sprintti8_suunnitelma.md) | [Sprint 8 review](Documents/Sprint_8/Sprintti8_katselmointiraportti.md) |
+
+The course schedule is eight sprints × two weeks = **16 weeks**. Separate Sprint 1–4 planning and review reports have not yet been prepared and must be added to the `Documents` folder when completed.
+
+**Sprint 5/Sprint 6 documentation note:** The Sprint 5 plan describes database localisation, while its review describes UI localisation. The Sprint 6 plan and review also describe database localisation. The sprint reports should be checked and their scope descriptions aligned with the work actually completed.
+## 4. Sprint 1 – Project Planning and Vision
+
+The initial project planning material defines the problem, target users, goals, scope, deliverables, risks, tools and development approach.
+
+The project plan identifies the following planning activities:
+
+- Define the project vision and objectives.
+- Identify students, teachers and administrators as target users.
+- Define user stories and requirements.
+- Establish the project scope and expected deliverables.
+- Plan the development timeline and milestones.
+- Use Trello to organise tasks and track progress.
+- Identify risks such as schedule delays, technical problems, unclear requirements, communication issues and scope growth.
+
+The product vision document describes a local Java/JavaFX prototype for attendance management.
+
+**Available planning material:**
+- [Project plan (PDF)](Documents/Projekti%20Suunitelma.pdf)
+- [Product vision (PDF)](Documents/Visio.pdf)
+
+**Sprint-specific planning and review reports:** The separate Sprint 1 planning and review reports still need to be created and added under `Documents/Sprint_1/`.
+
+## 5. Sprint 2 – Requirements and Database
+
+The project requirements describe role-specific attendance workflows and persistent storage.
+
+### Functional requirements summary
+
+- Students can log in, view their courses and review their own attendance records and attendance percentage.
+- Teachers can create courses and lessons, enrol students, record attendance, view attendance information and edit attendance records.
+- Administrators can create and manage users and assign user roles.
+- The system stores users, courses, lessons, enrolments and attendance records in MariaDB.
+
+### Use-case and data-model documentation
+
+- [Use-case diagram (PDF)](Documents/docs/K%23U00e4ytt%23U00f6tapauskaavio.pdf)
+- [ER diagram (PNG)](Documents/Kaaviot/ERkaavio.PNG)
+- [Relational database diagram (PNG)](Documents/Kaaviot/Reaatiotietokanta.PNG)
+- [Data modelling document](Documents/docs/Classroom%20Attendance%20System%20Datamallinnus.pdf)
+- [SQL schema and sample data](Documents/docs/Classroom_Attendance_System.sql)
+
+### Database technology and implementation
+
+The application uses MariaDB through JDBC. The SQL schema defines these main entities:
+
+- `users`: user accounts, names, email addresses, password values and roles (`student`, `teacher`, `admin`).
+- `courses`: courses and their assigned teacher.
+- `course_students`: the many-to-many relationship between courses and students.
+- `lessons`: lesson start/end times, topic and associated course.
+- `attendance`: attendance status linked to a student and a lesson.
+
+The schema uses primary keys, foreign keys, unique constraints and check constraints. For example, it prevents duplicate attendance records for the same student and lesson and requires a lesson's end time to be later than its start time.
+
+The supplied SQL schema uses MariaDB `utf8mb4` character encoding.
+
+### Unit testing strategy and tools
+
+The project uses JUnit 5 for automated tests, Mockito for mocked dependencies, TestFX for JavaFX UI testing and H2 as an in-memory test database. Maven Surefire runs the test suite. JaCoCo generates code-coverage reports.
+
+**Sprint-specific planning and review reports:** The separate Sprint 2 planning and review reports still need to be created and added under `Documents/Sprint_2/`.
+
+## 6. Sprint 3 – UI Implementation and Continuous Integration
+
+### User interface
+
+The application is a JavaFX desktop application. The source code separates views, controllers, models and database-access classes. The main role-specific interfaces are for students, teachers and administrators.
+
+The project plan and source tree indicate that the interface and core application workflows were implemented incrementally.
+
+### Automated testing and code coverage
+
+The Maven project includes:
+
+- JUnit Jupiter 5.11.4.
+- Mockito 5.23.0.
+- TestFX 4.0.18.
+- JaCoCo 0.8.14.
+
+Run tests from the application directory:
 
 ```bash
 mvn clean test
-mvn clean package
 ```
 
-The package command produces
-`target/Classroom_Attendance_System.jar`, an executable fat JAR containing the
-application dependencies.
+The JaCoCo HTML report is generated at:
 
-### Run locally
-
-From the `Classroom_Attendance_System` directory:
-
-```bash
-mvn javafx:run
+```text
+target/site/jacoco/index.html
 ```
 
-Alternatively, run the packaged application:
+### Jenkins pipeline
 
-```bash
-java -jar target/Classroom_Attendance_System.jar
-```
+The `Classroom_Attendance_System/Jenkinsfile` defines stages for:
 
-The application opens a JavaFX login window. A working database connection is
-required for login and database-backed operations.
+1. Checking out the source code.
+2. Building and installing the Maven project.
+3. Running tests.
+4. Generating and publishing JaCoCo coverage.
+5. Running SonarQube analysis.
+6. Building a Docker image.
+7. Pushing the Docker image to Docker Hub.
 
-## Localization
+The pipeline uses Jenkins configuration and credentials for SonarQube and Docker Hub. A successful pipeline run depends on those services and credentials being configured in the Jenkins environment.
 
-The application currently supports five languages:
+**Sprint-specific planning and review reports:** Separate Sprint 3 planning and review files were not present in the supplied repository archive.
 
-| Language | Locale resource |
-| --- | --- |
-| Finnish | `fi-FI` |
-| English | `en-EN` |
-| Russian | `ru-RU` |
-| Japanese | `ja-JP` |
-| Arabic | `ar-AR` |
+**Sprint-specific planning and review reports:** The separate Sprint 3 planning and review reports still need to be created and added under `Documents/Sprint_3/`.
 
-Language selection is available in the login window and in the navigation
-sidebar of the teacher and administrator views. Select a language from the
-language dropdown before logging in, or change it while using a supported
-role-specific view. The selected language is applied immediately to the
-current view. Arabic also changes the user interface layout to
-right-to-left (RTL), including the administrator's add and edit user
-dialogs.
+## 7. Sprint 4 – Docker Containerisation
 
-To run a localized version:
+Docker packages the Java application and its runtime dependencies into a container image. This helps make the build and runtime environment more consistent.
 
-1. Start the application with `mvn javafx:run` or with the packaged JAR as
-   described above.
-2. Select the required language from the dropdown in the login window.
-3. Log in to open the localized student, teacher or administrator view.
+### Docker implementation
 
-Localization is implemented with Java `ResourceBundle` property files. The
-translation resources are stored in
-`Classroom_Attendance_System/src/main/resources/`:
+The project includes a multi-stage `Dockerfile`:
 
-- `MessagesBundle_fi_FI.properties`
-- `MessagesBundle_en_EN.properties`
-- `MessagesBundle_ru_RU.properties`
-- `MessagesBundle_ja_JP.properties`
-- `MessagesBundle_ar_AR.properties`
+- The build stage uses Maven 3.9.6 with Eclipse Temurin Java 21 to package the application.
+- The runtime stage uses Eclipse Temurin Java 21 JRE.
+- The runtime image installs Xvfb and supporting Linux libraries required to launch JavaFX in a headless container.
+- Tini is used as the container entrypoint helper.
+- The application is started from the packaged JAR.
 
-The shared localization service is
-`src/main/java/com/example/app/Localisation/i18n.java`. It defines the
-supported languages, loads the matching resource bundle and provides
-translated strings to the JavaFX views. `FontSupport.java` selects
-script-compatible fonts and enables RTL layout for Arabic. When adding or
-changing UI text, add the same translation key to every
-`MessagesBundle_*.properties` file and use `i18n.t("key")` in the view.
+The application is a desktop JavaFX program. Xvfb provides a virtual display inside the container; it does not turn the application into a web application.
 
-### Localization resources and responsibilities
+### Build and run with Docker
 
-- **Translators:** Finnish, English, Russian, Japanese and Arabic language
-  reviewers maintain the corresponding message-bundle values and verify
-  wording in the running application.
-- **Localization tools:** Java `ResourceBundle`, UTF-8 `.properties` files,
-  the shared `i18n` service and `FontSupport` are the localization tools used
-  by the project. No external translation platform is required.
-- **CMS:** No CMS is applicable. This is a desktop application, so
-  translations are version-controlled with the source code rather than
-  managed through a web content management system.
-
-Keep message keys consistent across all bundles. Test language changes with
-`mvn clean test`, and manually check Arabic screens and dialogs for RTL
-alignment after changing layout or translated text.
-
-### Database Localization Strategy
-
-The application supports multiple languages, including English, Finnish, Russian, Arabic and Japanese.
-
-The database already supports UTF-8 (utf8mb4) encoding, allowing it to store and retrieve characters from all supported languages correctly.
-
-As an additional localization improvement, we introduced a `preferred_language` column in the `users` table.
-
-This allows the application to:
-
-- Store each user's preferred interface language.
-- Provide statistics showing the distribution of language preferences among users.
-
-Language preferences are stored using standard language codes (e.g. `en`, `fi`, `ru`, `ar`, `ja`).
-
-Existing user information and application data are preserved during the database schema update.
-
-### Run with Docker
-
-The included multi-stage [`Dockerfile`](Classroom_Attendance_System/Dockerfile)
-builds the application with Java 21, installs the libraries required by
-JavaFX and starts it with Xvfb. From `Classroom_Attendance_System`:
+Run these commands from `Classroom_Attendance_System`:
 
 ```bash
 docker build -t classroom-attendance-system .
-docker run --rm --mount type=bind,source="${PWD}/src/main/resources/database.properties",target=/config/database.properties,readonly -e DATABASE_CONFIG_FILE=/config/database.properties classroom-attendance-system
 ```
 
-For the published image:
+The application needs database configuration. The Dockerfile itself does not include database credentials. Provide the configuration file at runtime, for example:
 
 ```bash
-docker pull andrei1033/classroom_attendance_system:latest
-docker run --rm andrei1033/classroom_attendance_system:latest
+docker run --rm \
+  --mount type=bind,source="${PWD}/src/main/resources/database.properties",target=/config/database.properties,readonly \
+  -e DATABASE_CONFIG_FILE=/config/database.properties \
+  classroom-attendance-system
 ```
 
-Published images may predate the fixes here; build locally for the Kubernetes
-workflow below. The local image excludes database credentials, so supply the
-configuration mount shown above. Docker runs the window on an invisible display.
+Do not commit real database credentials or include them in a public image.
 
-### Run with Kubernetes (local Minikube)
+**Sprint-specific planning and review reports:** The separate Sprint 4 planning and review reports still need to be created and added under `Documents/Sprint_4/`.
 
-Install Docker Desktop, Minikube and kubectl, and start Docker Desktop with
-Linux containers. Run these commands from `Classroom_Attendance_System`.
-The dedicated `classroom-local` cluster keeps this deployment separate from
-other Kubernetes environments.
+## 8. Sprint 5 – UI Localisation
 
-```bash
-minikube start -p classroom-local --driver=docker
-docker build -t classroom-attendance-system:k8s-v1 .
-minikube -p classroom-local image load classroom-attendance-system:k8s-v1
-kubectl --context=classroom-local apply -f k8s/namespace.yaml
+The Sprint 5 review records the implementation of UI localisation. The team added language selection, Java `ResourceBundle` resources, Arabic right-to-left (RTL) layout support and font support. The Sprint 5 plan also began planning database localisation, but the team identifies database-localisation implementation as an official Sprint 6 deliverable.
+
+### Supported UI languages
+
+The README and resource files in the application identify five languages:
+
+| Language | Resource file |
+|---|---|
+| Finnish | `MessagesBundle_fi_FI.properties` |
+| English | `MessagesBundle_en_EN.properties` |
+| Russian | `MessagesBundle_ru_RU.properties` |
+| Japanese | `MessagesBundle_ja_JP.properties` |
+| Arabic | `MessagesBundle_ar_AR.properties` |
+
+Language selection is available on the login screen and in the navigation areas of the teacher and administrator views. The selected language is applied to the current view. Arabic requires right-to-left layout handling and script-compatible fonts.
+
+### Localisation implementation
+
+Localisation uses Java `ResourceBundle` and `.properties` files. The shared localisation service is located at:
+
+```text
+src/main/java/com/example/app/Localisation/i18n.java
 ```
 
-Copy `k8s/database.properties.example` to `k8s/database.properties.local`
-and enter the MariaDB URL, username and password. This local file is ignored
-by Git. The database must be reachable from inside the cluster (including
-VPN routing if needed); `localhost` refers to the pod, not your computer.
-Initialize the database with the SQL schema linked above if necessary.
+`FontSupport.java` provides font and right-to-left support. When adding or changing interface text, the corresponding translation key should be maintained in each language bundle.
 
-```bash
-kubectl --context=classroom-local -n classroom create secret generic classroom-db --from-file=database.properties=k8s/database.properties.local
-kubectl kustomize k8s
-kubectl --context=classroom-local apply -k k8s
-kubectl --context=classroom-local -n classroom set image deployment/classroom-attendance classroom-attendance=classroom-attendance-system:k8s-v1
-kubectl --context=classroom-local -n classroom rollout status deployment/classroom-attendance --timeout=180s
-kubectl --context=classroom-local -n classroom get pods
-kubectl --context=classroom-local -n classroom logs deployment/classroom-attendance
-```
+### Kubernetes deployment
 
-The manifest retains the published `khaledmarai/classroom_system:latest`
-image; the `set image` command selects the freshly built local version with
-the container and external configuration fixes. Reapply that command after
-`apply -k`. For a shared cluster, publish the corrected image with a versioned
-tag and update the deployment's image before applying it. For subsequent local
-builds, use a new tag (for example `k8s-v2`) in the build, image-load and set-image
-commands to avoid reusing a cached image.
+The repository includes Kubernetes manifests under `Classroom_Attendance_System/k8s/`:
 
-The Secret is mounted at `/config/database.properties`, and
-`DATABASE_CONFIG_FILE` tells the application to read it instead of the bundled
-configuration. Never commit credentials. After changing the Secret, restart
-the application:
+- `namespace.yaml`
+- `deployment.yaml`
+- `kustomization.yaml`
+- `database.properties.example`
 
-```bash
-kubectl --context=classroom-local -n classroom rollout restart deployment/classroom-attendance
-kubectl --context=classroom-local -n classroom rollout status deployment/classroom-attendance --timeout=180s
-```
+The deployment defines one replica and reads database configuration from a Kubernetes Secret mounted at `/config/database.properties`. The `DATABASE_CONFIG_FILE` environment variable points the application to that file.
 
-This is a **JavaFX desktop application**. Xvfb provides an invisible display
-inside the container; Kubernetes does not expose an interactive window or web
-page. There is no HTTP server, so no Service or Ingress is needed. Use the local
-desktop launch instructions for interactive use. Startup and readiness probes
-check that the Java process exists; they do not verify database connectivity or
-successful login. Tini starts the virtual-display launcher as a child process so
-Xvfb can signal that its display is ready.
+The manifest includes resource requests and limits, a non-root security context, dropped Linux capabilities and startup/readiness process checks.
 
-For startup errors, use `kubectl --context=classroom-local -n classroom describe
-pods` and the logs command above. To remove the application, run
-`kubectl --context=classroom-local delete namespace classroom` (this also deletes
-its Secret). To remove the entire dedicated local cluster, run
-`minikube delete -p classroom-local`.
+Kubernetes is used here to run the desktop application in a container environment. Because the application has no HTTP server and no browser interface, the manifests do not define a web Service or Ingress. A running pod does not provide an interactive desktop window to a remote user.
 
-## Features
+See the [Kubernetes deployment image](Documents/Kubernestes.png) and the manifests in [`Classroom_Attendance_System/k8s`](Classroom_Attendance_System/k8s/).
 
-- Role-based login for students, teachers and administrators
-- Student attendance marking and attendance history
-- Attendance percentage calculation
-- Teacher course and lesson management
-- Teacher attendance review and editing
-- User profile management
-- Persistent storage of users, courses, lessons and attendance records
+### Sprint 5 documents
 
-## Technology stack and dependencies
+- [Sprint 5 plan](Documents/Sprint_5/Sprintti5_suunnitelma.md)
+- [Sprint 5 review](Documents/Sprint_5/Sprintti5_katselmointiraportti.md)
+- [Translation sheet](Documents/classroom_attendance_app_translation_sheet.pdf)
 
-| Area | Technology |
-| --- | --- |
-| Language and runtime | Java 21 |
-| Build tool | Apache Maven; the CI/Docker build uses Maven 3.9.6 |
-| User interface | JavaFX 21.0.4 (`javafx-controls`) |
-| Production database | MariaDB, accessed through MariaDB Java Client 3.5.6 |
-| Additional JDBC driver | MySQL Connector/J 8.4.0 |
-| Test database | H2 2.2.224 in MySQL compatibility mode |
-| Unit and integration testing | JUnit Jupiter 5.11.4, Mockito 5.23.0 |
-| JavaFX UI testing | TestFX 4.0.18 |
-| Coverage | JaCoCo 0.8.12 |
-| Configuration and localization | Java properties files, Java `ResourceBundle` and dotenv-java 3.0.0 |
-| Packaging | Maven Shade Plugin 3.5.1 creates an executable fat JAR |
-| Containerisation | Docker with Eclipse Temurin 21 JRE and Xvfb |
-| Continuous integration | Jenkins (`Jenkinsfile`) |
-| Collaboration and design | GitHub, Trello and Figma |
+## 9. Sprint 6 – Database Localisation and Architecture Documentation
 
-The application source is in
-[`Classroom_Attendance_System`](Classroom_Attendance_System). Runtime database
-configuration is read from
-`Classroom_Attendance_System/src/main/resources/database.properties`. The
-test configuration in `src/test/resources/database.properties` points to an
-in-memory H2 database, so the automated tests do not require the shared
-MariaDB server. Database credentials must be supplied through the local
-configuration and must not be committed to the repository.
+Sprint 6 focused on extending localisation to the database layer, updating architecture documentation, carrying out static code analysis and refactoring code. The sprint review also states that an acceptance-test plan was prepared; execution of those acceptance tests was not part of the Sprint 6 task.
 
-Localized UI text is stored in the `MessagesBundle_*.properties` files in
-`Classroom_Attendance_System/src/main/resources`. The JavaFX views retrieve
-translations through `Localisation.i18n`, while shared styling is defined in
-[`style.css`](Classroom_Attendance_System/src/main/resources/style.css).
+### Database localisation
 
-## Design and development methodology
+The database localisation work supports multilingual data and user language preferences.
 
-### Architecture
+The database uses UTF-8 `utf8mb4` character encoding, which supports text in all five application languages: English, Finnish, Russian, Arabic and Japanese.
 
-The application uses a layered architecture with MVC responsibilities:
+A `preferred_language` column was introduced in the `users` table. It stores each user's preferred interface language and can also be used to produce statistics about language preferences.
 
-- **View:** JavaFX screens in `src/main/java/com/example/app/View` render the
-  login, student, teacher and administrator interfaces.
-- **Controller:** Classes in `.../Controller` handle user actions, validate
-  input and coordinate views and data access.
-- **Model:** Classes in `.../Model` represent users, roles, courses, lessons
-  and attendance records.
-- **DAO/data-access layer:** Classes in `.../DaoElements` contain SQL
-  operations for users, courses, lessons, teachers and attendance.
-- **Database layer:** `DatabaseConnection` centralises JDBC connection
-  creation from `database.properties`.
+Language preferences use standard short language codes:
 
-The application starts in `Main`, which launches the JavaFX `App`. After a
-successful login, `LoginController` selects the start page according to the
-user's role. DAOs use prepared statements and try-with-resources for database
-operations. This separation keeps UI code independent from SQL and makes
-controllers and models testable with stubs, H2 and Mockito.
+- `en` – English
+- `fi` – Finnish
+- `ru` – Russian
+- `ar` – Arabic
+- `ja` – Japanese
 
-Core functionality was implemented incrementally. The login flow validates
-input, loads a user through `UserDao` and routes the user to the correct
-role-specific view. Controllers pass user actions to DAOs, which execute
-prepared SQL statements and map result sets to model objects. JavaFX views
-provide the screens and controls for each role, while CSS provides shared
-visual styling. The database design uses foreign keys and constraints so that
-attendance cannot reference a non-existent student or lesson and duplicate
-student/lesson records are prevented.
+The Sprint 6 review also records that a translation table was added to support localised database content. Existing user information and application data are intended to be preserved during the database schema update.
 
-### Data model
+The Sprint 6 team-work table additionally records database-localisation work and the addition of statistics rows, alongside SonarScanner work and code refactoring. The exact class referred to in the task note as a “quality class” is not named in the report, so this README does not guess its class name.
 
-The MariaDB schema is defined in
-[`Classroom_Attendance_System_2.sql`](Documents/SQLKaaviot/Classroom_Attendance_System_2.sql).
-Its central entities are:
 
-- `users`, with a unique email and a `student`, `teacher` or `admin` role
-- `courses`, owned by a teacher
-- `course_students`, the many-to-many relationship between courses and students
-- `lessons`, belonging to a course and constrained to a valid time interval
-- `attendance`, linking a student to a lesson with `present`, `absent`, `late`
-  or `excused` status
+### Architecture documentation
 
-Foreign keys, unique constraints and check constraints protect the data model.
-The ER and relational database designs are available in
-[`ER_Kaavio.png`](Documents/Kaaviot/ER_Kaavio.png) and
-[`Relaatiotietokantakaavio.png`](Documents/SQLKaaviot/Relaatiotietokantakaavio.png).
-The use-case design is available in
-[`Käyttötapauskaavio.pdf`](Documents/Kaaviot/Käyttötapauskaavio.pdf).
-The project's UML/class and other visual design material is collected in
-[`Visio.pdf`](Documents/Visio.pdf) and the data-modelling document
-[`Classroom Attendance System Datamallinnus (1).pdf`](Documents/Kaaviot/Classroom%20Attendance%20System%20Datamallinnus%20(1).pdf).
+The repository contains diagrams and design documents, including:
 
-### Development process
+- [Class diagram](Documents/Kaaviot/LuokkaKaavio.png)
+- [Use-case diagram](Documents/Kaaviot/K%C3%A4ytt%C3%B6tapausKaavio.PNG)
+- [Sequence diagram](Documents/Kaaviot/Sekvenssikaavio.png)
+- [Deployment diagram](Documents/Kaaviot/Sijoittelukaavio.png)
+- [Teacher activity diagram](Documents/Kaaviot/OpettajaAktiviteetiKaavio.png)
+- [Data modelling document](Documents/docs/Classroom%20Attendance%20System%20Datamallinnus.pdf)
+- [Package and interface documentation](Documents/docs/Pakkaukset%20ja%20rajapinnat.pdf)
 
-Development followed an Agile/Scrum-inspired process. Work was organised in
-user stories in a Trello Product Backlog and delivered in sprints. The team
-used sprint planning, implementation, review and testing activities to
-incrementally develop the UI, database operations and role-specific
-functionality. Figma was used for UI planning and the project documentation
-and design artefacts are stored in the `Documents` directory.
+### Static analysis and refactoring
 
-## Functional testing
+The project used SonarQube and SonarScanner for static analysis. The Sprint 6 review reports code cleanup and refactoring, including:
 
-Verification combines automated Java tests, database CRUD verification and
-CI automation.
-Jenkins automates the build and test process, while JaCoCo generates test coverage 
-reports to help evaluate the extent of the automated tests.
+- Replacing some terminal output with logging.
+- Improving error handling.
+- Extracting repeated messages into constants.
+- Removing obsolete TODO comments, imports and methods.
+- Clarifying names of properties and private instances.
 
-### Automated tests
+The separate [statistical code-analysis report](Documents/Tilastotietojen%20dokumentaatio.pdf) records an earlier analysis snapshot. Its figures should not be treated as the final/current SonarQube results without a newer report.
 
-The test source tree contains tests for:
+### Acceptance-test planning
 
-- controllers and role-based navigation
-- DAOs and database connection behaviour
-- model classes and validation
-- JavaFX views using TestFX
-- mocked collaborators using Mockito
+The repository includes an [acceptance-test plan](Documents/docs/Hyv%C3%A4ksymistestisuunnitelma%20%281%29.pdf). It defines acceptance criteria and test cases for localisation, UTF-8 data handling, date/time and percentage formatting, JavaFX layout, language selection, performance and automated test coverage.
 
-Run the complete automated suite with:
+The acceptance-test plan contains an outdated reference to Russian. Russian is not one of the application's supported languages; the correct language is Russian. Update the acceptance-test plan so that it consistently lists Finnish, English, Russian, Japanese and Arabic.
 
-```bash
-cd Classroom_Attendance_System
-mvn clean test
-```
+### Sprint 6 documents
 
-The Maven build creates Surefire reports under `target/surefire-reports` and a
-JaCoCo HTML report under `target/site/jacoco`. The Jenkins pipeline also runs
-the tests and publishes JaCoCo coverage after the build. The generated report
-is available at `target/site/jacoco`, and the execution data is stored in
-`target/jacoco.exec`.
+- [Sprint 6 plan](Documents/Sprint_6/Sprintti6_suunnitelma.md)
+- [Sprint 6 review](Documents/Sprint_6/Sprintti6_katselmointiraportti.md)
+- [Statistical code-analysis report](Documents/Tilastotietojen%20dokumentaatio.pdf)
+- [Acceptance-test plan](Documents/docs/Hyv%C3%A4ksymistestisuunnitelma%20%281%29.pdf)
 
-### Database verification
+## 10. Sprint 7 – Quality Assurance
 
-The SQL test results in
-[`crud db test result.txt`](Documents/SQLKaaviot/crud%20db%20test%20result.txt)
-document successful checks for:
+Sprint 7 focused on verifying the application against acceptance criteria, identifying and fixing defects, performing functional and non-functional testing, and improving project documentation.
 
-- Create, read, update and delete operations
-- Foreign-key relationships
-- Unique email and student/lesson constraints
-- Attendance-status and lesson-time check constraints
+### Testing activities
 
-The SQL script includes representative sample data for users, courses,
-lessons and attendance records. When testing against MariaDB, use a test
-database or a disposable dataset rather than modifying shared production
-data.
+The Sprint 7 review reports the following activities:
 
-## Continuous integration
+- Unit and integration testing.
+- Bug tracking and retesting.
+- Review of Trello user stories and acceptance criteria.
+- Static analysis with SonarQube, PMD and SpotBugs.
+- Nielsen heuristic evaluation.
+- User acceptance testing (UAT).
+- Updates to the test plan and technical documentation.
 
-`Jenkinsfile` defines the following pipeline:
+### Functional testing and UAT
 
-1. Check out the `main` branch.
-2. Build and install with Maven.
-3. Run the test suite.
-4. Generate and publish JaCoCo coverage.
-5. Build the Docker image.
-6. Push the image to Docker Hub.
+The [Sprint 7 UAT results](Documents/docs/UAT_Testing_Sprint7.pdf) show that all four team members marked the ten listed test cases as passed. The cases cover login, invalid credentials, profile editing, administrator user management, teacher course creation and enrolment, student attendance review, language display and acceptable response time.
 
-The Jenkins agent therefore verifies compilation, tests and packaging before
-publishing a new container image.
+The [test plan](Documents/docs/Testaussuunnitelma.pdf) describes the scope, resources, environment and functional test cases for the application.
 
-## Project documentation
+### Heuristic evaluation
 
-Additional project material is available in [`Documents`](Documents),
-including the project plan, UI and data-model designs, use-case diagram and
-SQL verification results.
+The team carried out an evaluation based on Nielsen's ten usability heuristics. The evaluation findings and proposed improvements are recorded in [Heuristic Evaluation Sprint 7](Documents/docs/Heuristic_Evaluation_sprint7.xlsx).
 
-## Fixing and reporting Sonarqube founded issues
+### Defects and improvements
 
-- Hard-coded default password hash removed. Value is now injected via DEFAULT_PASSWORD_HASH environment variable. SonarQube issue S2068 resolved.
+The Sprint 7 review describes fixes and improvements including:
 
-- Issue: SonarQube flagged `e.printStackTrace()` and `System.err.println(...)` in the DAO layer (rule S4507). These write raw exception details to the console, may leak internal information in production, and cannot be centrally controlled.
+- Adding a missing last-name field to administrator user creation.
+- Preventing duplicate student enrolment in a course.
+- Adjusting the administrator logout button.
+- Improving automatic attendance-percentage updates.
+- Changing the language-switch button colour.
+- Improving the warning shown for invalid login credentials.
 
-- Fix Applied: Replaced all `printStackTrace()` and `System.err.println(...)` calls with `java.util.logging.Logger` in `LessonDao`, `AttendanceDao`, and `CourseDao`. Each class now has a `private static final Logger` field, and exceptions are logged at `Level.SEVERE` with the full exception object.
+The review also describes updates to the product backlog and documentation.
 
-- SonarQube detected a potentially unsafe regular expression in EMAIL_PATTERN that could cause excessive backtracking and potentially lead to a stack overflow with large or malicious inputs. To resolve this issue, possessive quantifiers (++) were introduced to prevent unnecessary backtracking during email validation. This improves the regex performance and protects against potential Regular Expression Denial of Service (ReDoS) attacks. The existing email validation functionality remains unchanged.
+### SonarQube and code quality
 
-- Code duplication was reduced from 8.8% to 2.4% (below the 3.0% quality gate)
+The project used SonarQube and SonarScanner for static code analysis. The initial code-duplication result was **8.8%**. After code-quality improvements, duplication was reduced to **2.4%**, which is below the project's 3.0% target.
 
-# Sprint 7 – Testing and Documentation
+The project also addressed several findings recorded in the existing README:
 
-## 1. Testing Results and Identified Issues
+- A hard-coded default password hash was removed and is now supplied through the `DEFAULT_PASSWORD_HASH` environment variable (SonarQube issue S2068).
+- `printStackTrace()` and `System.err.println(...)` calls in `LessonDao`, `AttendanceDao` and `CourseDao` were replaced with `java.util.logging.Logger`.
+- The email-validation regular expression was updated with possessive quantifiers to reduce unnecessary backtracking and the risk of regular-expression denial of service (ReDoS).
+
+The repository includes an earlier statistical analysis report. Its figures represent an earlier analysis snapshot; the **2.4% duplication figure is the current result confirmed by the project team**. If available, add an up-to-date SonarQube screenshot or exported report to the repository as evidence.
+### Performance testing
+
+JMeter performance testing was not carried out. It was optional and was not completed as part of the project. The team did perform the response-time check included in the UAT test cases; this should not be presented as a JMeter test.
+
+### Usability findings recorded by heuristic evaluation
 
 During Sprint 7, all team members conducted usability evaluations and functional testing of the Classroom Attendance System. Several usability and functional issues were identified across the login, administrator and teacher interfaces.
 
 The following table summarizes all issues identified during testing, including improvements implemented by team members and issues selected for further correction.
 
+| No. | Page / component | Issue identified | Proposed improvement | Status in earlier evaluation |
+|---:|---|---|---|---|
+| 1 | Login page (H1-5, H1-8) | No error message was displayed when an incorrect email or password was entered. | Display a clear message when login credentials are incorrect. | Fix pending |
+| 2 | Admin – Add New User (H1-3) | The form cleared previously entered information when an already registered email was submitted. | Preserve entered information and highlight the email field when a duplicate email is detected. | Fix pending |
+| 3 | Admin – Add New User | The form did not contain a Last Name field. | Check the requirements and add the field if required. | Requirements to be checked |
+| 4 | TeacherCoursePage (H1-9) | Students already enrolled in a course were still displayed when the teacher added students. | Filter out enrolled students and prevent duplicate enrolment. | Fix pending |
+| 5 | Logout button (H1-4) | The Logout button used a smaller font than other buttons. | Increase the font size for visual consistency. | Fix pending |
+| 6 | Language selection | Language options were not fully visible in fullscreen mode. | Add scrolling to the language selection menu. | Fixed |
+| 7 | Admin – User list | Newly created users appeared in an incorrect position. | Correct the ordering of the user list. | Fixed |
+| 8 | Teacher page | Some interface elements had inconsistent or insufficient styling. | Improve styling consistency. | Fixed |
 
-| No. | Page / Component | Issue Identified | Improvement / Proposed Fix | Status |
-|---|---|---|---|---|
-| 1 | Login Page (H1-5, H1-8) | No error message is displayed when incorrect email or password is entered. | Implement clear error messages to inform users when login credentials are incorrect. | Identified – Fix pending |
-| 2 | Admin Page – Add New User (H1-3) | The form clears all previously entered information when an already registered email address is submitted. | Preserve entered information and highlight the email field when a duplicate email is detected. | Identified – Fix pending |
-| 3 | Admin Page – Add New User | The user creation form does not contain a Last Name field. | Investigate the project requirements and add a Last Name field if required. | Identified – Requirements to be checked |
-| 4 | TeacherCoursePage (H1-9) | Students who are already enrolled in a course are still displayed when the teacher adds students. | Filter out already enrolled students and prevent duplicate course enrollment. | Identified – Fix pending |
-| 5 | Logout Button (H1-4) | The Logout button has a smaller font size compared to other buttons. | Increase the font size to improve readability and maintain visual consistency. | Identified – Fix pending |
-| 6 | Language Selection | Language options were not fully visible when the application was displayed in fullscreen mode. | Improved the language selection menu to support scrolling, allowing users to access all available language options. | Fixed |
-| 7 | Admin Page – User List | Newly created users appeared in an incorrect position in the user list. | Corrected the user list ordering so newly created users appear in the intended position. | Fixed |
-| 8 | Teacher Page | Some parts of the teacher interface had inconsistent or insufficient styling. | Improved the styling of relevant teacher interface components to provide a more consistent appearance. | Fixed |
-| No. | Page / Component | Issue Identified | Improvement / Proposed Fix | Status |
-
-## Summary of all fixes and improvements
-
+### Summary of sprint 7 fixes and improvements
 The Sprint 7 evaluation resulted in five usability and functional findings from the individual evaluation and three additional improvements implemented by team members.
 
 The completed improvements addressed language selection, administrator user list ordering and teacher interface styling.
 
 The remaining identified issues were documented for further correction and verification. Their status will be updated after implementation and retesting.
 
-## 3. Specification and Architecture Changes
+### Specification and architecture changes
 
-The improvements implemented during this sprint mainly concerned user interface behaviour, usability and existing application functionality.
+The Sprint 7 review describes the work as improvements to existing UI behaviour, usability and functionality. No major change to the overall application architecture is described in the supplied Sprint 7 report.
 
-# Team
+### Sprint 7 documents
+
+- [Sprint 7 plan](Documents/Sprint_7/Sprintti7_suunnitelma.md)
+- [Sprint 7 review](Documents/Sprint_7/Sprintti7_katselmointiraportti.md)
+- [Test plan](Documents/docs/Testaussuunnitelma.pdf)
+- [UAT results](Documents/docs/UAT_Testing_Sprint7.pdf)
+- [Heuristic evaluation workbook](Documents/docs/Heuristic_Evaluation_sprint7.xlsx)
+- [Statistical code-analysis report](Documents/Tilastotietojen%20dokumentaatio.pdf)
+
+## 11. Sprint 8 – Documentation and Finalisation
+
+Sprint 8 is the current sprint. Its purpose is to complete the project documentation, verify the final application and repository, and prepare the project for handover and submission. The course schedule defines this sprint as two weeks long.
+
+### Current documentation and finalisation work
+
+The repository already contains several technical and project documents:
+
+- Project plan and product vision.
+- Use-case, class, sequence, activity, database and deployment diagrams.
+- Database design and SQL documentation.
+- Test plan, UAT results and heuristic evaluation.
+- Sprint planning and review reports for Sprints 5–8.
+- Application setup, testing, Docker and Kubernetes instructions in this README.
+- Translation resources and localisation documentation.
+
+The README is being updated during Sprint 8 to bring the project overview, sprint history, setup instructions, testing information and repository documentation together.
+
+### Final checks to complete during Sprint 8
+
+- Review and complete the README and all internal document links.
+- Create and add the missing Sprint 1–4 planning and review reports.
+- Complete the Sprint 8 planning and review documents with the actual sprint work, decisions, results and remaining issues.
+- Replace the older SQL schema in the repository with the updated final schema.
+- Verify that the documented cloud-database and local-database setup instructions work.
+- Run the final automated test suite and record the results.
+- Verify the final Docker build and, if included in the handover, the Kubernetes deployment instructions.
+- Confirm the final architecture diagram and technical documentation.
+- Confirm whether a separate user manual exists or needs to be prepared.
+
+### API documentation
+
+API documentation is not applicable to the current application architecture. Classroom Attendance System is a JavaFX desktop application that connects directly to MariaDB; it does not expose an HTTP API.
+
+### Sprint 8 documents
+
+- [Sprint 8 plan](Documents/Sprint_8/Sprintti8_suunnitelma.md)
+- [Sprint 8 review](Documents/Sprint_8/Sprintti8_katselmointiraportti.md)
+
+The Sprint 8 planning and review files currently contain only limited information. Update them with the actual work completed during this sprint before submission. The review file currently records 25 hours for each team member (100 team hours in total), but does not yet describe the completed work or sprint results.
+
+## 12. How to Run the Project 
+
+### Prerequisites
+
+- JDK 21.
+- Maven 3.9 or newer.
+- Git.
+- Access to a MariaDB database.
+- Metropolia VPN access if the configured shared database requires it.
+- A desktop environment capable of running JavaFX.
+
+### Clone the repository
+
+```bash
+git clone https://github.com/Andrei1033/-Ohjelmistotuotantoprojekti-1-TX00EY27-3012.git
+cd -Ohjelmistotuotantoprojekti-1-TX00EY27-3012/Classroom_Attendance_System
+```
+
+### Choose a database connection
+
+The application can be run with either the shared Metropolia database or a local MariaDB database.
+
+#### Option 1 – Use the shared cloud database (default)
+
+This is the default and simplest option.
+
+1. Connect to the Metropolia VPN.
+2. Use the application's existing database configuration. No local database import or manual `.properties` configuration should be necessary when the supplied default configuration is valid.
+3. Start the application using the run instructions below.
+
+The shared database can be accessed through [Metropolia phpMyAdmin](https://users.metropolia.fi/phpMyAdmin/index.php?route=/database/export&db=andreits). Access requires the appropriate Metropolia account, VPN connection and database permissions.
+
+#### Option 2 – Use a local MariaDB database
+
+1. Install and start MariaDB locally.
+2. Create a local database and import the project's SQL schema and sample data:
+   [SQL schema](Documents/docs/Classroom_Attendance_System.sql).
+3. Edit `src/main/resources/database.properties` so that the database URL, username and password point to the local MariaDB instance.
+4. Save the configuration and run the application.
+
+The SQL file currently present in the supplied repository archive is an older version. Replace it with the updated schema before relying on it for a fresh local installation. Back up any existing database before importing a schema, and inspect SQL statements before execution because a database dump may drop and recreate a database.
+
+**Security:** Never commit real database passwords or other credentials to Git. Use a local configuration file and keep secrets out of the repository.
+### Build and test
+
+From `Classroom_Attendance_System`:
+
+```bash
+mvn clean test
+mvn clean package
+```
+
+The Maven Shade Plugin creates an executable JAR:
+
+```text
+target/Classroom_Attendance_System.jar
+```
+
+### Run the desktop application
+
+```bash
+mvn javafx:run
+```
+
+Alternatively:
+
+```bash
+java -jar target/Classroom_Attendance_System.jar
+```
+
+The application opens a JavaFX login window. A working database connection is required for login and database-backed features.
+
+## 13. Run with published Docker image
+
+```bash
+docker pull andrei1033/classroom_attendance_system:latest
+
+docker run --rm andrei1033/classroom_attendance_system:latest
+or
+docker run --rm -e DISPLAY=host.docker.internal:0 --entrypoint java andrei1033/classroom_attendance_system:latest -jar /app/app.jar
+```
+
+Published images may predate the fixes here; build locally for the Kubernetes
+workflow below. The local image excludes database credentials, so supply the
+configuration mount shown above. Docker runs the window on an invisible display.
+
+## 14. Testing Instructions
+
+### Run automated tests
+
+From `Classroom_Attendance_System`:
+
+```bash
+mvn clean test
+```
+
+The project uses JUnit 5, Mockito, TestFX and H2. The test database configuration is intended to use an in-memory H2 database, so the automated tests should not require the shared MariaDB server when configured as described in the project.
+
+### View test results and coverage
+
+Maven Surefire test reports:
+
+```text
+target/surefire-reports/
+```
+
+JaCoCo HTML coverage report:
+
+```text
+target/site/jacoco/index.html
+```
+
+JaCoCo execution data:
+
+```text
+target/jacoco.exec
+```
+
+### Database verification
+
+A MariaDB CRUD verification transcript is available at [CRUD database test results](Documents/SQLKaaviot/crud%20db%20test%20result.txt). It records create, read and update checks for users, courses, course enrolments and lessons, along with related database constraints. Review the transcript for the full set of operations and outcomes.
+
+Run database tests against a dedicated test database or disposable dataset, not a shared production database.
+
+### Performance testing
+
+The test plan discusses performance goals, but no JMeter test plan or result report was found in the supplied repository archive. Add instructions here if JMeter tests were actually created and run.
+
+## 15. Repository Structure
+
+The main repository structure is:
+
+```text
+repository-root/
+├── README.md
+├── Documents/
+│   ├── Kaaviot/                  # Architecture and UML diagrams
+│   ├── Sprint_5/                 # Sprint 5 plan and review
+│   ├── Sprint_6/                 # Sprint 6 plan and review
+│   ├── Sprint_7/                 # Sprint 7 plan and review
+│   ├── Sprint_8/                 # Sprint 8 plan and review
+│   ├── SQLKaaviot/               # Database test transcript
+│   ├── docs/                     # Test plans, SQL and design documents
+│   ├── Projekti Suunitelma.pdf   # Project plan
+│   ├── Visio.pdf                 # Product vision
+│   └── Tilastotietojen dokumentaatio.pdf
+└── Classroom_Attendance_System/
+    ├── src/
+    │   ├── main/
+    │   │   ├── java/             # Application source code
+    │   │   └── resources/        # Properties, styles and configuration
+    │   └── test/                 # Automated tests and test resources
+    ├── k8s/                      # Kubernetes manifests and config example
+    ├── Dockerfile                # Container build instructions
+    ├── Jenkinsfile               # Jenkins CI pipeline
+    ├── pom.xml                   # Maven project and dependencies
+    └── sonar-project.properties  # SonarQube project configuration
+```
+
+The main Java packages include:
+
+- `View`: JavaFX screens.
+- `Controller`: UI event handling and application flow.
+- `Model`: application data models.
+- `DaoElements`: database access operations.
+- `Database`: database connection support.
+- `Localisation`: language and translation support.
+
+## 15. Authors
 
 **SEP1 Team 3**
 
-- Khaled Marai
-- Aaro Haavisto
-- Andrei Tsizikov
-- Sidiiq Mohamed
+| Team member | Project role |
+|---|---|
+| Khaled Marai | Project team member; individual responsibility varied by sprint |
+| Aaro Haavisto | Project team member; individual responsibility varied by sprint |
+| Andrei Tsizikov | Project team member; individual responsibility varied by sprint |
+| Sidiiq Mohamed | Project team member; individual responsibility varied by sprint |
+
+**Course:** TX00EY27 – Software Production Project 1  
+**Semester:** Spring 2026
+
+---
+
+## Additional Project Documentation
+
+- [Project plan](Documents/Projekti%20Suunitelma.pdf)
+- [Product vision](Documents/Visio.pdf)
+- [Architecture and design documents](Documents/docs/)
+- [Sprint reports](Documents/)
+- [Translation sheet](Documents/classroom_attendance_app_translation_sheet.pdf)

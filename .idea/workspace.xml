@@ -7,8 +7,10 @@
     <option name="selectedModelId" value="auto" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="f31bb096-3bbe-40b0-8ac5-86f65a3fc9f4" name="Changes" comment="samll hot fix 3">
+    <list default="true" id="f31bb096-3bbe-40b0-8ac5-86f65a3fc9f4" name="Changes" comment="updated db">
+      <change afterPath="$PROJECT_DIR$/Documents/User_Manual.md" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Documents/docs/Hyväksymistestisuunnitelma (1).pdf" beforeDir="false" afterPath="$PROJECT_DIR$/Documents/docs/Hyväksymistestisuunnitelma.pdf" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -131,7 +133,7 @@
     "git-widget-placeholder": "main",
     "junie.onboarding.icon.badge.shown": "true",
     "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "C:/Users/andre/Documents/metropolia_tehtavat/-Ohjelmistotuotantoprojekti-1-TX00EY27-3012/Documents/SQLKaaviot",
+    "last_opened_file_path": "C:/Users/andre/Documents/metropolia_tehtavat/-Ohjelmistotuotantoprojekti-1-TX00EY27-3012/Documents",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
@@ -148,6 +150,8 @@
 }]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\andre\Documents\metropolia_tehtavat\-Ohjelmistotuotantoprojekti-1-TX00EY27-3012\Documents" />
+      <recent name="C:\Users\andre\Documents\metropolia_tehtavat\-Ohjelmistotuotantoprojekti-1-TX00EY27-3012" />
       <recent name="C:\Users\andre\Documents\metropolia_tehtavat\-Ohjelmistotuotantoprojekti-1-TX00EY27-3012\Documents\SQLKaaviot" />
       <recent name="C:\Users\andre\Documents\metropolia_tehtavat\-Ohjelmistotuotantoprojekti-1-TX00EY27-3012\Classroom_Attendance_System\src\main\java" />
     </key>
@@ -301,23 +305,12 @@
       <workItem from="1795883274928" duration="5443000" />
       <workItem from="1795955346055" duration="7398000" />
       <workItem from="1796070415725" duration="3095000" />
-      <workItem from="1796109531955" duration="3726000" />
-    </task>
-    <task id="LOCAL-00021" summary="these focking text now are visible">
-      <option name="closed" value="true" />
-      <created>1790403677197</created>
-      <option name="number" value="00021" />
-      <option name="presentableId" value="LOCAL-00021" />
-      <option name="project" value="LOCAL" />
-      <updated>1790403677197</updated>
-    </task>
-    <task id="LOCAL-00022" summary="added new. student user can change own gmail name and pswd">
-      <option name="closed" value="true" />
-      <created>1790416536307</created>
-      <option name="number" value="00022" />
-      <option name="presentableId" value="LOCAL-00022" />
-      <option name="project" value="LOCAL" />
-      <updated>1790416536307</updated>
+      <workItem from="1796109531955" duration="5617000" />
+      <workItem from="1796120072011" duration="27000" />
+      <workItem from="1796149141262" duration="4000" />
+      <workItem from="1796379962159" duration="276000" />
+      <workItem from="1796386281276" duration="9011000" />
+      <workItem from="1796422405017" duration="1565000" />
     </task>
     <task id="LOCAL-00023" summary="student pages ui compleately done">
       <option name="closed" value="true" />
@@ -695,7 +688,23 @@
       <option name="project" value="LOCAL" />
       <updated>1796110535186</updated>
     </task>
-    <option name="localTasksCounter" value="70" />
+    <task id="LOCAL-00070" summary="added sumary of alll fixes &#10;&#10;Technical &amp; Project Documentation (1 pt): Record specification and architecture changes &#10;resulting from test outcomes, and update Trello and GitHub documentation to reflect all changes &#10;made during the sprint.">
+      <option name="closed" value="true" />
+      <created>1796113415591</created>
+      <option name="number" value="00070" />
+      <option name="presentableId" value="LOCAL-00070" />
+      <option name="project" value="LOCAL" />
+      <updated>1796113415591</updated>
+    </task>
+    <task id="LOCAL-00071" summary="updated db">
+      <option name="closed" value="true" />
+      <created>1796391728179</created>
+      <option name="number" value="00071" />
+      <option name="presentableId" value="LOCAL-00071" />
+      <option name="project" value="LOCAL" />
+      <updated>1796391728179</updated>
+    </task>
+    <option name="localTasksCounter" value="72" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -739,8 +748,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="kursi koodi indikaatori näytä kursikodi eikä sen id" />
-    <MESSAGE value="ope voi muoka kursin nimi ja koodi" />
     <MESSAGE value="ope sivujen ui korjauksia" />
     <MESSAGE value="tein puutuva TeacherControllerTest" />
     <MESSAGE value="MassageBundle_fi_Fi.properties" />
@@ -764,7 +771,9 @@
     <MESSAGE value="samll hot fix" />
     <MESSAGE value="samll hot fix 2" />
     <MESSAGE value="samll hot fix 3" />
-    <option name="LAST_COMMIT_MESSAGE" value="samll hot fix 3" />
+    <MESSAGE value="added sumary of alll fixes &#10;&#10;Technical &amp; Project Documentation (1 pt): Record specification and architecture changes &#10;resulting from test outcomes, and update Trello and GitHub documentation to reflect all changes &#10;made during the sprint." />
+    <MESSAGE value="updated db" />
+    <option name="LAST_COMMIT_MESSAGE" value="updated db" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
