@@ -1,9 +1,5 @@
 # Classroom Attendance System – User Manual
 
-> **Draft example user manual**
->
-> This manual is based on the application's source code and the project documentation available at the time it was written. Before submitting it as final user documentation, the team should compare every instruction with the final running application, update any changed labels or workflows, and add screenshots from the actual application.
-
 ## 1. Introduction
 
 Classroom Attendance System is a JavaFX desktop application for managing course attendance. It provides separate functions for students, teachers and administrators.
