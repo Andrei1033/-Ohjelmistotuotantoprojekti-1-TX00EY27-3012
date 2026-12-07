@@ -59,8 +59,6 @@ The available role interfaces are:
 
 If login fails, check that the email and password are correct and that the application can connect to the configured database. If the problem continues, contact the system administrator.
 
-> The project repository does not document default user credentials. Use an account created by the administrator or credentials supplied by the course/project team. Do not publish real passwords in this manual.
-
 ## 5. Student functions
 
 ### 5.1 Viewing courses
@@ -229,20 +227,3 @@ For setup and database configuration details, see the main [README](../README.md
 - Use only the account assigned to you.
 - Administrators should verify user details before creating, editing or deleting accounts.
 - Log out when using a shared computer.
-
-## 12. Known limitations and items to verify before final release
-
-The following points should be checked against the final application before this manual is approved:
-
-1. Add screenshots of the login window, student start page, student attendance view, teacher course page, teacher attendance screen and administrator page.
-2. Confirm the exact translated button labels in all five languages.
-3. Confirm whether the teacher can create an Excused attendance status in the final UI.
-4. Confirm the exact controls for editing historical attendance records.
-5. Confirm whether any profile fields or password rules have changed.
-6. Confirm the final behaviour of course filtering and student enrolment.
-7. Test all instructions with a student, teacher and administrator account.
-8. Add the date/version of the final user manual.
-
----
-
-**Document status:** Draft example – requires a final walkthrough of the running application and screenshots before submission.

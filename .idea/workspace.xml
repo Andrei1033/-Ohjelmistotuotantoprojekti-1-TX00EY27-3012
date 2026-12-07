@@ -7,9 +7,8 @@
     <option name="selectedModelId" value="auto" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="f31bb096-3bbe-40b0-8ac5-86f65a3fc9f4" name="Changes" comment="code style formating">
+    <list default="true" id="f31bb096-3bbe-40b0-8ac5-86f65a3fc9f4" name="Changes" comment="lisäty Sprintti8_katselmointiraportti.md">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Documents/Sprint_8/Sprintti8_katselmointiraportti.md" beforeDir="false" afterPath="$PROJECT_DIR$/Documents/Sprint_8/Sprintti8_katselmointiraportti.md" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Documents/User_Manual.md" beforeDir="false" afterPath="$PROJECT_DIR$/Documents/User_Manual.md" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -315,15 +314,7 @@
       <workItem from="1796386281276" duration="9011000" />
       <workItem from="1796422405017" duration="1687000" />
       <workItem from="1796497427974" duration="12000" />
-      <workItem from="1796663431359" duration="4600000" />
-    </task>
-    <task id="LOCAL-00026" summary="maby it work">
-      <option name="closed" value="true" />
-      <created>1790423987487</created>
-      <option name="number" value="00026" />
-      <option name="presentableId" value="LOCAL-00026" />
-      <option name="project" value="LOCAL" />
-      <updated>1790423987487</updated>
+      <workItem from="1796663431359" duration="5111000" />
     </task>
     <task id="LOCAL-00027" summary="aaaaaaaa">
       <option name="closed" value="true" />
@@ -709,7 +700,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796667008371</updated>
     </task>
-    <option name="localTasksCounter" value="75" />
+    <task id="LOCAL-00075" summary="lisäty Sprintti8_katselmointiraportti.md">
+      <option name="closed" value="true" />
+      <created>1796668146455</created>
+      <option name="number" value="00075" />
+      <option name="presentableId" value="LOCAL-00075" />
+      <option name="project" value="LOCAL" />
+      <updated>1796668146455</updated>
+    </task>
+    <option name="localTasksCounter" value="76" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -753,7 +752,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="russian + eanglish added" />
     <MESSAGE value="first step to localize" />
     <MESSAGE value="login page localized" />
     <MESSAGE value="all teacher pages localized" />
@@ -778,7 +776,8 @@
     <MESSAGE value="updated README.md + added User_Manual.md" />
     <MESSAGE value="lisäty sprint 1-4. myös korjatu juttuja md tiedostossa" />
     <MESSAGE value="code style formating" />
-    <option name="LAST_COMMIT_MESSAGE" value="code style formating" />
+    <MESSAGE value="lisäty Sprintti8_katselmointiraportti.md" />
+    <option name="LAST_COMMIT_MESSAGE" value="lisäty Sprintti8_katselmointiraportti.md" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
