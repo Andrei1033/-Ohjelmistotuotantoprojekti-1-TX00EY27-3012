@@ -7,10 +7,17 @@
     <option name="selectedModelId" value="auto" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="f31bb096-3bbe-40b0-8ac5-86f65a3fc9f4" name="Changes" comment="updated db">
-      <change afterPath="$PROJECT_DIR$/Documents/User_Manual.md" afterDir="false" />
+    <list default="true" id="f31bb096-3bbe-40b0-8ac5-86f65a3fc9f4" name="Changes" comment="updated README.md + added User_Manual.md">
+      <change afterPath="$PROJECT_DIR$/Documents/Sprint_1/Sprintti1_katselmointiraportti.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Documents/Sprint_1/Sprintti1_suunnitelma.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Documents/Sprint_2/Sprintti2_katselmointiraportti.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Documents/Sprint_2/Sprintti2_suunnitelma.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Documents/Sprint_3/Sprintti3_katselmointiraportti.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Documents/Sprint_3/Sprintti3_suunnitelma.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Documents/Sprint_4/Sprintti4_katselmointiraportti.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Documents/Sprint_4/Sprintti4_suunnitelma.md" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Documents/docs/Hyväksymistestisuunnitelma (1).pdf" beforeDir="false" afterPath="$PROJECT_DIR$/Documents/docs/Hyväksymistestisuunnitelma.pdf" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Documents/Sprint_6/Sprintti6_suunnitelma.md" beforeDir="false" afterPath="$PROJECT_DIR$/Documents/Sprint_6/Sprintti6_suunnitelma.md" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -133,7 +140,7 @@
     "git-widget-placeholder": "main",
     "junie.onboarding.icon.badge.shown": "true",
     "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "C:/Users/andre/Documents/metropolia_tehtavat/-Ohjelmistotuotantoprojekti-1-TX00EY27-3012/Documents",
+    "last_opened_file_path": "C:/Users/andre/Documents/metropolia_tehtavat/-Ohjelmistotuotantoprojekti-1-TX00EY27-3012/Documents/Sprint_4",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
@@ -150,10 +157,11 @@
 }]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\andre\Documents\metropolia_tehtavat\-Ohjelmistotuotantoprojekti-1-TX00EY27-3012\Documents\Sprint_4" />
+      <recent name="C:\Users\andre\Documents\metropolia_tehtavat\-Ohjelmistotuotantoprojekti-1-TX00EY27-3012\Documents\Sprint_3" />
+      <recent name="C:\Users\andre\Documents\metropolia_tehtavat\-Ohjelmistotuotantoprojekti-1-TX00EY27-3012\Documents\Sprint_2" />
+      <recent name="C:\Users\andre\Documents\metropolia_tehtavat\-Ohjelmistotuotantoprojekti-1-TX00EY27-3012\Documents\Sprint_1" />
       <recent name="C:\Users\andre\Documents\metropolia_tehtavat\-Ohjelmistotuotantoprojekti-1-TX00EY27-3012\Documents" />
-      <recent name="C:\Users\andre\Documents\metropolia_tehtavat\-Ohjelmistotuotantoprojekti-1-TX00EY27-3012" />
-      <recent name="C:\Users\andre\Documents\metropolia_tehtavat\-Ohjelmistotuotantoprojekti-1-TX00EY27-3012\Documents\SQLKaaviot" />
-      <recent name="C:\Users\andre\Documents\metropolia_tehtavat\-Ohjelmistotuotantoprojekti-1-TX00EY27-3012\Classroom_Attendance_System\src\main\java" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
       <recent name="C:\Users\andre\Documents\metropolia_tehtavat\-Ohjelmistotuotantoprojekti-1-TX00EY27-3012\Documents\SQLKaaviot" />
@@ -310,15 +318,9 @@
       <workItem from="1796149141262" duration="4000" />
       <workItem from="1796379962159" duration="276000" />
       <workItem from="1796386281276" duration="9011000" />
-      <workItem from="1796422405017" duration="1565000" />
-    </task>
-    <task id="LOCAL-00023" summary="student pages ui compleately done">
-      <option name="closed" value="true" />
-      <created>1790418199362</created>
-      <option name="number" value="00023" />
-      <option name="presentableId" value="LOCAL-00023" />
-      <option name="project" value="LOCAL" />
-      <updated>1790418199362</updated>
+      <workItem from="1796422405017" duration="1687000" />
+      <workItem from="1796497427974" duration="12000" />
+      <workItem from="1796663431359" duration="3103000" />
     </task>
     <task id="LOCAL-00024" summary="fixed tests">
       <option name="closed" value="true" />
@@ -704,7 +706,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796391728179</updated>
     </task>
-    <option name="localTasksCounter" value="72" />
+    <task id="LOCAL-00072" summary="updated README.md + added User_Manual.md">
+      <option name="closed" value="true" />
+      <created>1796424067863</created>
+      <option name="number" value="00072" />
+      <option name="presentableId" value="LOCAL-00072" />
+      <option name="project" value="LOCAL" />
+      <updated>1796424067864</updated>
+    </task>
+    <option name="localTasksCounter" value="73" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -748,7 +758,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="ope sivujen ui korjauksia" />
     <MESSAGE value="tein puutuva TeacherControllerTest" />
     <MESSAGE value="MassageBundle_fi_Fi.properties" />
     <MESSAGE value="russian + eanglish added" />
@@ -773,7 +782,8 @@
     <MESSAGE value="samll hot fix 3" />
     <MESSAGE value="added sumary of alll fixes &#10;&#10;Technical &amp; Project Documentation (1 pt): Record specification and architecture changes &#10;resulting from test outcomes, and update Trello and GitHub documentation to reflect all changes &#10;made during the sprint." />
     <MESSAGE value="updated db" />
-    <option name="LAST_COMMIT_MESSAGE" value="updated db" />
+    <MESSAGE value="updated README.md + added User_Manual.md" />
+    <option name="LAST_COMMIT_MESSAGE" value="updated README.md + added User_Manual.md" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

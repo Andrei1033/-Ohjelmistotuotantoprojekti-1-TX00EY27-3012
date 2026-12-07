@@ -188,7 +188,7 @@ The pipeline uses Jenkins configuration and credentials for SonarQube and Docker
 
 ## 7. Sprint 4 – Docker Containerisation
 
-Docker packages the Java application and its runtime dependencies into a container image. This helps make the build and runtime environment more consistent.
+Docker is used to package the Java application and its runtime dependencies into a container image. This helps provide a more consistent build and runtime environment.
 
 ### Docker implementation
 
@@ -200,28 +200,19 @@ The project includes a multi-stage `Dockerfile`:
 - Tini is used as the container entrypoint helper.
 - The application is started from the packaged JAR.
 
+The Docker image is built through the Jenkins pipeline rather than by manually running Docker build commands.
+
 The application is a desktop JavaFX program. Xvfb provides a virtual display inside the container; it does not turn the application into a web application.
 
-### Build and run with Docker
+### Database connection
 
-Run these commands from `Classroom_Attendance_System`:
+The application uses a MariaDB database hosted in the Metropolia environment. Access to the shared database requires a connection to the Metropolia VPN.
 
-```bash
-docker build -t classroom-attendance-system .
-```
+The database connection is configured through the application's database properties. The Docker image does not contain database credentials. Database access depends on the appropriate configuration and network connection being available.
 
-The application needs database configuration. The Dockerfile itself does not include database credentials. Provide the configuration file at runtime, for example:
+### Docker and Jenkins workflow
 
-```bash
-docker run --rm \
-  --mount type=bind,source="${PWD}/src/main/resources/database.properties",target=/config/database.properties,readonly \
-  -e DATABASE_CONFIG_FILE=/config/database.properties \
-  classroom-attendance-system
-```
-
-Do not commit real database credentials or include them in a public image.
-
-**Sprint-specific planning and review reports:** The separate Sprint 4 planning and review reports still need to be created and added under `Documents/Sprint_4/`.
+Jenkins handles the automated build process, including building the application and creating the Docker image. Docker is therefore integrated into the CI/CD pipeline instead of being used as a separate manual deployment procedure.
 
 ## 8. Sprint 5 – UI Localisation
 
@@ -388,7 +379,7 @@ The project also addressed several findings recorded in the existing README:
 The repository includes an earlier statistical analysis report. Its figures represent an earlier analysis snapshot; the **2.4% duplication figure is the current result confirmed by the project team**. If available, add an up-to-date SonarQube screenshot or exported report to the repository as evidence.
 ### Performance testing
 
-JMeter performance testing was not carried out. It was optional and was not completed as part of the project. The team did perform the response-time check included in the UAT test cases; this should not be presented as a JMeter test.
+JMeter performance testing was not carried out. It was optional and was not completed as part of the project.
 
 ### Usability findings recorded by heuristic evaluation
 

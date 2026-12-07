@@ -38,7 +38,6 @@ Lisäksi päivitetään järjestelmän arkkitehtuuridokumentaatio.
 | Sovelluksen käyttöönotto Kubernetes-ympäristössä | Valmistellaan sovellus Kubernetes-ympäristöön, otetaan se käyttöön ja tarkistetaan, että sovellus käynnistyy ja on käytettävissä. | Khaled Marai |
 
 ## Tiimin kapasiteetti ja oletukset
-- Tiimin kapasiteetti on sama kuin Sprint 5:ssä. 
 - Henkilökohtaiset vastuut sovitaan sprintin suunnittelussa.
 
 Oletukset ja riskit
