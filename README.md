@@ -596,6 +596,10 @@ repository-root/
 ├── README.md
 ├── Documents/
 │   ├── Kaaviot/                  # Architecture and UML diagrams
+│   ├── Sprint_1/                 # Sprint 1 plan and review
+│   ├── Sprint_2/                 # Sprint 2 plan and review
+│   ├── Sprint_3/                 # Sprint 3 plan and review
+│   ├── Sprint_4/                 # Sprint 4 plan and review
 │   ├── Sprint_5/                 # Sprint 5 plan and review
 │   ├── Sprint_6/                 # Sprint 6 plan and review
 │   ├── Sprint_7/                 # Sprint 7 plan and review
