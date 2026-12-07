@@ -45,7 +45,7 @@ Sovellus, dokumentaatio ja projektirepository ovat sprintin lopputarkastuksen pe
 |---|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------:|
 | Khaled Marai | ---                                                                                                                                                                                      |                 - |
 | Andrei Tsizikov | Olen lisäny readme.md tiedoston puutuvia osija. Olen tehny puutuva User_Manual.md. myös lisäny projekti githubin puutuvia sprint 1-4 suunnitelma ja katselmointiraportti .md tiedostoja. |               12h |
-| Aaro Haavisto | ---                                                                                                                                                                                      |                 - |
+| Aaro Haavisto | Olen ollut mukana powerpoint-esityksen suunnittelussa sekä tekemisessä                                                                                                                                                                                     |   4h   |
 | Sidiiq Mohamed | ---                                                                                                                                                                                      |                 - |
 
 ## 7. Katselmoinnin yhteenveto
