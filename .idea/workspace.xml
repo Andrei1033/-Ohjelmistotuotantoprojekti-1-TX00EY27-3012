@@ -7,7 +7,7 @@
     <option name="selectedModelId" value="auto" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="f31bb096-3bbe-40b0-8ac5-86f65a3fc9f4" name="Changes" comment="vittu viel puutui yksi paskka">
+    <list default="true" id="f31bb096-3bbe-40b0-8ac5-86f65a3fc9f4" name="Changes" comment="voi ei viel lisäny puutuva juttu md tiedoston">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
     </list>
@@ -314,15 +314,7 @@
       <workItem from="1796386281276" duration="9011000" />
       <workItem from="1796422405017" duration="1687000" />
       <workItem from="1796497427974" duration="12000" />
-      <workItem from="1796663431359" duration="6621000" />
-    </task>
-    <task id="LOCAL-00029" summary="ccc">
-      <option name="closed" value="true" />
-      <created>1790443199770</created>
-      <option name="number" value="00029" />
-      <option name="presentableId" value="LOCAL-00029" />
-      <option name="project" value="LOCAL" />
-      <updated>1790443199770</updated>
+      <workItem from="1796663431359" duration="7953000" />
     </task>
     <task id="LOCAL-00030" summary="xui">
       <option name="closed" value="true" />
@@ -708,7 +700,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796668878340</updated>
     </task>
-    <option name="localTasksCounter" value="78" />
+    <task id="LOCAL-00078" summary="voi ei viel lisäny puutuva juttu md tiedoston">
+      <option name="closed" value="true" />
+      <created>1796670180477</created>
+      <option name="number" value="00078" />
+      <option name="presentableId" value="LOCAL-00078" />
+      <option name="project" value="LOCAL" />
+      <updated>1796670180477</updated>
+    </task>
+    <option name="localTasksCounter" value="79" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -752,7 +752,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="all teacher pages localized" />
     <MESSAGE value="added a thing that colecting a language sttatistics" />
     <MESSAGE value="&quot;Hard-coded default password hash removed. Value is now injected via DEFAULT_PASSWORD_HASH environment variable. SonarQube issue S2068 resolved.&quot;" />
     <MESSAGE value="added and runed custom spotless formater." />
@@ -777,7 +776,8 @@
     <MESSAGE value="lisäty Sprintti8_katselmointiraportti.md" />
     <MESSAGE value="pieniä muutoksia User_Manual.md" />
     <MESSAGE value="vittu viel puutui yksi paskka" />
-    <option name="LAST_COMMIT_MESSAGE" value="vittu viel puutui yksi paskka" />
+    <MESSAGE value="voi ei viel lisäny puutuva juttu md tiedoston" />
+    <option name="LAST_COMMIT_MESSAGE" value="voi ei viel lisäny puutuva juttu md tiedoston" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

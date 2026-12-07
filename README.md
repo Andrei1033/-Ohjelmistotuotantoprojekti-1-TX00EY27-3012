@@ -420,33 +420,22 @@ The Sprint 7 review describes the work as improvements to existing UI behaviour,
 
 ## 11. Sprint 8 – Documentation and Finalisation
 
-Sprint 8 is the current sprint. Its purpose is to complete the project documentation, verify the final application and repository, and prepare the project for handover and submission. The course schedule defines this sprint as two weeks long.
+Sprint 8 focused on completing the Classroom Attendance System project documentation and preparing the repository for final submission.
 
-### Current documentation and finalisation work
+The main tasks included:
+- Updating and finalising the main README file.
+- Documenting all eight sprints, including planning and review reports.
+- Completing the technical documentation and system architecture description.
+- Creating the `User_Manual.md`.
+- Documenting application setup, startup, and testing instructions.
+- Reviewing the GitHub repository structure and documentation links.
+- Preparing the project PowerPoint presentation.
 
-The repository already contains several technical and project documents:
+### Sprint 8 Results
 
-- Project plan and product vision.
-- Use-case, class, sequence, activity, database and deployment diagrams.
-- Database design and SQL documentation.
-- Test plan, UAT results and heuristic evaluation.
-- Sprint planning and review reports for Sprints 5–8.
-- Application setup, testing, Docker and Kubernetes instructions in this README.
-- Translation resources and localisation documentation.
+The README was updated with missing project information and documentation links. The missing Sprint 1–4 planning and review files were added to the repository, and the user manual was created. Technical documentation and application instructions were also completed.
 
-The README is being updated during Sprint 8 to bring the project overview, sprint history, setup instructions, testing information and repository documentation together.
-
-### Final checks to complete during Sprint 8
-
-- Review and complete the README and all internal document links.
-- Create and add the missing Sprint 1–4 planning and review reports.
-- Complete the Sprint 8 planning and review documents with the actual sprint work, decisions, results and remaining issues.
-- Replace the older SQL schema in the repository with the updated final schema.
-- Verify that the documented cloud-database and local-database setup instructions work.
-- Run the final automated test suite and record the results.
-- Verify the final Docker build and, if included in the handover, the Kubernetes deployment instructions.
-- Confirm the final architecture diagram and technical documentation.
-- Confirm whether a separate user manual exists or needs to be prepared.
+The team also worked on preparing a PowerPoint presentation introducing the project.
 
 ### API documentation
 
