@@ -61,4 +61,3 @@ class MainTest extends ApplicationTest {
         });
     }
 }
-

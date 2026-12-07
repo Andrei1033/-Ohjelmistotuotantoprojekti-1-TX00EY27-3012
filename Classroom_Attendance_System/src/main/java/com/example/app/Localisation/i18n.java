@@ -125,8 +125,7 @@ public final class i18n {
         if (date == null) {
             return "";
         }
-        String formatted = DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)
-                .withLocale(getFormattingLocale())
+        String formatted = DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(getFormattingLocale())
                 .format(date);
         return getCurrentLang().code().equals("ar") ? toArabicIndicDigits(formatted) : formatted;
     }
@@ -135,9 +134,7 @@ public final class i18n {
         StringBuilder result = new StringBuilder(value.length());
         for (int i = 0; i < value.length(); i++) {
             char character = value.charAt(i);
-            result.append(character >= '0' && character <= '9'
-                    ? (char) ('٠' + (character - '0'))
-                    : character);
+            result.append(character >= '0' && character <= '9' ? (char) ('٠' + (character - '0')) : character);
         }
         return result.toString();
     }

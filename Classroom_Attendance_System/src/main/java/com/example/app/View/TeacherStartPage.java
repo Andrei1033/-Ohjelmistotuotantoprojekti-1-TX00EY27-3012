@@ -153,9 +153,10 @@ public class TeacherStartPage extends BorderPane {
         dialog.setHeaderText(i18n.t("teacher.newCourseDialogHeader"));
         dialog.getDialogPane().getStyleClass().add("admin-dialog");
         dialog.getDialogPane().getStylesheets().add(getClass().getResource("/style.css").toExternalForm());
-        dialog.getDialogPane().setNodeOrientation(FontSupport.isRtl()
-                ? javafx.geometry.NodeOrientation.RIGHT_TO_LEFT
-                : javafx.geometry.NodeOrientation.LEFT_TO_RIGHT);
+        dialog.getDialogPane()
+                .setNodeOrientation(FontSupport.isRtl()
+                        ? javafx.geometry.NodeOrientation.RIGHT_TO_LEFT
+                        : javafx.geometry.NodeOrientation.LEFT_TO_RIGHT);
 
         ButtonType createButtonType = new ButtonType(i18n.t("app.save"), ButtonBar.ButtonData.OK_DONE);
 

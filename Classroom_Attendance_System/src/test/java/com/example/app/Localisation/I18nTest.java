@@ -6,7 +6,6 @@ import java.util.Locale;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.regex.Pattern;
-
 import javafx.beans.value.ChangeListener;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -99,12 +98,10 @@ class I18nTest {
         String formattedDate = i18n.formatDate(java.time.LocalDate.of(2026, 11, 30));
 
         Pattern arabicIndic = Pattern.compile("[٠-٩]");
-        Pattern asciiDigit   = Pattern.compile("[0-9]");
+        Pattern asciiDigit = Pattern.compile("[0-9]");
 
-        assertTrue(arabicIndic.matcher(formattedDate).find(),
-                "Expected Arabic-Indic digits in: " + formattedDate);
-        assertFalse(asciiDigit.matcher(formattedDate).find(),
-                "Expected no ASCII digits in: " + formattedDate);
+        assertTrue(arabicIndic.matcher(formattedDate).find(), "Expected Arabic-Indic digits in: " + formattedDate);
+        assertFalse(asciiDigit.matcher(formattedDate).find(), "Expected no ASCII digits in: " + formattedDate);
     }
 
     @Test

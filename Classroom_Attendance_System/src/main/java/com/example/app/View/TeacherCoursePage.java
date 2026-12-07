@@ -231,9 +231,8 @@ public class TeacherCoursePage extends BorderPane {
         dialog.setHeaderText(i18n.t("course.editDialogHeader"));
         dialog.getDialogPane().getStyleClass().add("admin-dialog");
         dialog.getDialogPane().getStylesheets().add(getClass().getResource("/style.css").toExternalForm());
-        dialog.getDialogPane().setNodeOrientation(FontSupport.isRtl()
-                ? NodeOrientation.RIGHT_TO_LEFT
-                : NodeOrientation.LEFT_TO_RIGHT);
+        dialog.getDialogPane().setNodeOrientation(
+                FontSupport.isRtl() ? NodeOrientation.RIGHT_TO_LEFT : NodeOrientation.LEFT_TO_RIGHT);
 
         ButtonType saveButtonType = new ButtonType(i18n.t("course.save"), ButtonBar.ButtonData.OK_DONE);
 
@@ -409,9 +408,8 @@ public class TeacherCoursePage extends BorderPane {
         dialog.setTitle(i18n.t("course.addStudentsDialogTitle"));
         dialog.getDialogPane().getStyleClass().add("admin-dialog");
         dialog.getDialogPane().getStylesheets().add(getClass().getResource("/style.css").toExternalForm());
-        dialog.getDialogPane().setNodeOrientation(FontSupport.isRtl()
-                ? NodeOrientation.RIGHT_TO_LEFT
-                : NodeOrientation.LEFT_TO_RIGHT);
+        dialog.getDialogPane().setNodeOrientation(
+                FontSupport.isRtl() ? NodeOrientation.RIGHT_TO_LEFT : NodeOrientation.LEFT_TO_RIGHT);
 
         List<User> allStudents = teacherController.getAllStudents(courseId);
         Map<User, CheckBox> selectedMap = new HashMap<>();

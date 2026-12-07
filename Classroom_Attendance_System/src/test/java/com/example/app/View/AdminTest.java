@@ -275,8 +275,8 @@ class AdminTest extends ViewTestSupport {
                 profileFields(root).get(1).setText("Uusi");
                 button(root, i18n.t("app.save")).fire();
             });
-            verify(controller).updateUser(users.getFirst(), "Liisa", "Uusi", "liisa@example.com", Role.STUDENT,
-                    "Java", null);
+            verify(controller).updateUser(users.getFirst(), "Liisa", "Uusi", "liisa@example.com", Role.STUDENT, "Java",
+                    null);
         });
     }
     @Test

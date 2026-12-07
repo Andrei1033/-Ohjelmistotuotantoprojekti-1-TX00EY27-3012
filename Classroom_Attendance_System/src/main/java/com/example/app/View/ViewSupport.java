@@ -49,9 +49,9 @@ public final class ViewSupport {
         langCombo.setMaxWidth(Double.MAX_VALUE);
         langCombo.setFocusTraversable(false);
         langCombo.setCursor(Cursor.HAND);
-        langCombo.setStyle("-fx-background-color: white; " + "-fx-border-color: #D1D5DB; "
-                + "-fx-border-radius: 4; " + "-fx-background-radius: 4; " + "-fx-font-family: '"
-                + FontSupport.pickFamily() + "'; " + "-fx-font-size: 11px; " + "-fx-text-fill: #171717;");
+        langCombo.setStyle("-fx-background-color: white; " + "-fx-border-color: #D1D5DB; " + "-fx-border-radius: 4; "
+                + "-fx-background-radius: 4; " + "-fx-font-family: '" + FontSupport.pickFamily() + "'; "
+                + "-fx-font-size: 11px; " + "-fx-text-fill: #171717;");
         langCombo.setConverter(new StringConverter<>() {
             @Override
             public String toString(i18n.Lang lang) {

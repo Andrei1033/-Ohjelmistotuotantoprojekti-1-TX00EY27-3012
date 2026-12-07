@@ -198,14 +198,11 @@ public class CourseDao {
             return Collections.emptyList();
         }
         List<User> students = new ArrayList<>();
-        String sql = "SELECT user_id, first_name, last_name, email "
-                + "FROM users "
-                + "WHERE role = 'STUDENT' "
+        String sql = "SELECT user_id, first_name, last_name, email " + "FROM users " + "WHERE role = 'STUDENT' "
                 + "AND user_id NOT IN (SELECT student_id FROM course_students WHERE course_id = ?) "
                 + "ORDER BY last_name, first_name";
 
-        try (Connection conn = DatabaseConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+        try (Connection conn = DatabaseConnection.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
 
             ps.setInt(1, courseId);
 

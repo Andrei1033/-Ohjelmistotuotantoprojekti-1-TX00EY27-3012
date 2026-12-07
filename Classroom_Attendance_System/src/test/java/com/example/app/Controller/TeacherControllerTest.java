@@ -274,8 +274,8 @@ class TeacherControllerTest {
         when(lessonDao.startLesson(12)).thenReturn(34);
         when(courseDao.getCoursesByTeacherId(1)).thenReturn(List.of(course));
 
-        try (MockedConstruction<com.example.app.View.TeacherAttendanceTracking> tracking =
-                     mockConstruction(com.example.app.View.TeacherAttendanceTracking.class)) {
+        try (MockedConstruction<com.example.app.View.TeacherAttendanceTracking> tracking = mockConstruction(
+                com.example.app.View.TeacherAttendanceTracking.class)) {
             controller.startLesson(12);
 
             assertEquals(1, tracking.constructed().size());
@@ -289,8 +289,8 @@ class TeacherControllerTest {
         TeacherCourse course = new TeacherCourse(12, "Java", "CS101", 1);
         when(courseDao.getCoursesByTeacherId(1)).thenReturn(List.of(course));
 
-        try (MockedConstruction<com.example.app.View.TeacherAttendanceTracking> tracking =
-                     mockConstruction(com.example.app.View.TeacherAttendanceTracking.class)) {
+        try (MockedConstruction<com.example.app.View.TeacherAttendanceTracking> tracking = mockConstruction(
+                com.example.app.View.TeacherAttendanceTracking.class)) {
             controller.openExistingLesson(12, 34);
 
             assertEquals(1, tracking.constructed().size());

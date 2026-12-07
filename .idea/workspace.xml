@@ -7,18 +7,26 @@
     <option name="selectedModelId" value="auto" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="f31bb096-3bbe-40b0-8ac5-86f65a3fc9f4" name="Changes" comment="updated README.md + added User_Manual.md">
-      <change afterPath="$PROJECT_DIR$/Documents/Sprint_1/Sprintti1_katselmointiraportti.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Documents/Sprint_1/Sprintti1_suunnitelma.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Documents/Sprint_2/Sprintti2_katselmointiraportti.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Documents/Sprint_2/Sprintti2_suunnitelma.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Documents/Sprint_3/Sprintti3_katselmointiraportti.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Documents/Sprint_3/Sprintti3_suunnitelma.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Documents/Sprint_4/Sprintti4_katselmointiraportti.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Documents/Sprint_4/Sprintti4_suunnitelma.md" afterDir="false" />
+    <list default="true" id="f31bb096-3bbe-40b0-8ac5-86f65a3fc9f4" name="Changes" comment="lisäty sprint 1-4. myös korjatu juttuja md tiedostossa">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Documents/Sprint_6/Sprintti6_suunnitelma.md" beforeDir="false" afterPath="$PROJECT_DIR$/Documents/Sprint_6/Sprintti6_suunnitelma.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Classroom_Attendance_System/src/main/java/com/example/app/Controller/AdminController.java" beforeDir="false" afterPath="$PROJECT_DIR$/Classroom_Attendance_System/src/main/java/com/example/app/Controller/AdminController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Classroom_Attendance_System/src/main/java/com/example/app/DaoElements/AdminDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/Classroom_Attendance_System/src/main/java/com/example/app/DaoElements/AdminDao.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Classroom_Attendance_System/src/main/java/com/example/app/DaoElements/StudentDao/CourseDao.java" beforeDir="false" afterPath="$PROJECT_DIR$/Classroom_Attendance_System/src/main/java/com/example/app/DaoElements/StudentDao/CourseDao.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Classroom_Attendance_System/src/main/java/com/example/app/Localisation/i18n.java" beforeDir="false" afterPath="$PROJECT_DIR$/Classroom_Attendance_System/src/main/java/com/example/app/Localisation/i18n.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Classroom_Attendance_System/src/main/java/com/example/app/Model/LoginComponents/LoginResult.java" beforeDir="false" afterPath="$PROJECT_DIR$/Classroom_Attendance_System/src/main/java/com/example/app/Model/LoginComponents/LoginResult.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Classroom_Attendance_System/src/main/java/com/example/app/View/Admin.java" beforeDir="false" afterPath="$PROJECT_DIR$/Classroom_Attendance_System/src/main/java/com/example/app/View/Admin.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Classroom_Attendance_System/src/main/java/com/example/app/View/TeacherAttendanceTracking.java" beforeDir="false" afterPath="$PROJECT_DIR$/Classroom_Attendance_System/src/main/java/com/example/app/View/TeacherAttendanceTracking.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Classroom_Attendance_System/src/main/java/com/example/app/View/TeacherCoursePage.java" beforeDir="false" afterPath="$PROJECT_DIR$/Classroom_Attendance_System/src/main/java/com/example/app/View/TeacherCoursePage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Classroom_Attendance_System/src/main/java/com/example/app/View/TeacherStartPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/Classroom_Attendance_System/src/main/java/com/example/app/View/TeacherStartPage.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Classroom_Attendance_System/src/main/java/com/example/app/View/ViewSupport.java" beforeDir="false" afterPath="$PROJECT_DIR$/Classroom_Attendance_System/src/main/java/com/example/app/View/ViewSupport.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Classroom_Attendance_System/src/test/java/com/example/app/Controller/AdminControllerTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/Classroom_Attendance_System/src/test/java/com/example/app/Controller/AdminControllerTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Classroom_Attendance_System/src/test/java/com/example/app/Controller/TeacherControllerTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/Classroom_Attendance_System/src/test/java/com/example/app/Controller/TeacherControllerTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Classroom_Attendance_System/src/test/java/com/example/app/DaoElements/AdminDaoTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/Classroom_Attendance_System/src/test/java/com/example/app/DaoElements/AdminDaoTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Classroom_Attendance_System/src/test/java/com/example/app/Localisation/I18nTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/Classroom_Attendance_System/src/test/java/com/example/app/Localisation/I18nTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Classroom_Attendance_System/src/test/java/com/example/app/MainTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/Classroom_Attendance_System/src/test/java/com/example/app/MainTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Classroom_Attendance_System/src/test/java/com/example/app/View/AdminTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/Classroom_Attendance_System/src/test/java/com/example/app/View/AdminTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Classroom_Attendance_System/src/test/java/com/example/app/View/LoginTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/Classroom_Attendance_System/src/test/java/com/example/app/View/LoginTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Classroom_Attendance_System/src/test/java/com/example/app/View/StudentStertPageTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/Classroom_Attendance_System/src/test/java/com/example/app/View/StudentStertPageTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -186,7 +194,7 @@
       <command value="mvn install" />
     </option>
   </component>
-  <component name="RunManager" selected="Application.Main">
+  <component name="RunManager">
     <configuration name="Main" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="com.example.app.Main" />
       <module name="Classroom_Attendance_System" />
@@ -320,15 +328,7 @@
       <workItem from="1796386281276" duration="9011000" />
       <workItem from="1796422405017" duration="1687000" />
       <workItem from="1796497427974" duration="12000" />
-      <workItem from="1796663431359" duration="3103000" />
-    </task>
-    <task id="LOCAL-00024" summary="fixed tests">
-      <option name="closed" value="true" />
-      <created>1790418684617</created>
-      <option name="number" value="00024" />
-      <option name="presentableId" value="LOCAL-00024" />
-      <option name="project" value="LOCAL" />
-      <updated>1790418684617</updated>
+      <workItem from="1796663431359" duration="3402000" />
     </task>
     <task id="LOCAL-00025" summary="new docker ignore">
       <option name="closed" value="true" />
@@ -714,7 +714,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796424067864</updated>
     </task>
-    <option name="localTasksCounter" value="73" />
+    <task id="LOCAL-00073" summary="lisäty sprint 1-4. myös korjatu juttuja md tiedostossa">
+      <option name="closed" value="true" />
+      <created>1796666664888</created>
+      <option name="number" value="00073" />
+      <option name="presentableId" value="LOCAL-00073" />
+      <option name="project" value="LOCAL" />
+      <updated>1796666664888</updated>
+    </task>
+    <option name="localTasksCounter" value="74" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -758,7 +766,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="tein puutuva TeacherControllerTest" />
     <MESSAGE value="MassageBundle_fi_Fi.properties" />
     <MESSAGE value="russian + eanglish added" />
     <MESSAGE value="first step to localize" />
@@ -783,7 +790,8 @@
     <MESSAGE value="added sumary of alll fixes &#10;&#10;Technical &amp; Project Documentation (1 pt): Record specification and architecture changes &#10;resulting from test outcomes, and update Trello and GitHub documentation to reflect all changes &#10;made during the sprint." />
     <MESSAGE value="updated db" />
     <MESSAGE value="updated README.md + added User_Manual.md" />
-    <option name="LAST_COMMIT_MESSAGE" value="updated README.md + added User_Manual.md" />
+    <MESSAGE value="lisäty sprint 1-4. myös korjatu juttuja md tiedostossa" />
+    <option name="LAST_COMMIT_MESSAGE" value="lisäty sprint 1-4. myös korjatu juttuja md tiedostossa" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

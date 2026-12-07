@@ -330,7 +330,8 @@ public class TeacherAttendanceTracking {
             return;
         }
 
-        String query = studentSearchField.getText() == null ? ""
+        String query = studentSearchField.getText() == null
+                ? ""
                 : studentSearchField.getText().trim().toLowerCase(Locale.ROOT);
         boolean anyVisible = false;
 

@@ -230,14 +230,9 @@ class LoginTest extends ApplicationTest {
     @Test
     @DisplayName("All login error statuses are rendered and can be cleared")
     void testLoginErrorStatuses() {
-        LoginResult.Status[] statuses = {
-                LoginResult.Status.MISSING_EMAIL,
-                LoginResult.Status.MISSING_PASSWORD,
-                LoginResult.Status.INVALID_CREDENTIALS,
-                LoginResult.Status.NETWORK_ERROR,
-                LoginResult.Status.DATABASE_ERROR,
-                LoginResult.Status.SUCCESS
-        };
+        LoginResult.Status[] statuses = {LoginResult.Status.MISSING_EMAIL, LoginResult.Status.MISSING_PASSWORD,
+                LoginResult.Status.INVALID_CREDENTIALS, LoginResult.Status.NETWORK_ERROR,
+                LoginResult.Status.DATABASE_ERROR, LoginResult.Status.SUCCESS};
 
         interact(() -> {
             for (LoginResult.Status status : statuses) {
@@ -264,8 +259,8 @@ class LoginTest extends ApplicationTest {
     @Test
     @DisplayName("Language selector contains supported languages")
     void testLanguageSelector() {
-        javafx.scene.control.ComboBox<?> languages = findAllByType(loginView,
-                javafx.scene.control.ComboBox.class).get(0);
+        javafx.scene.control.ComboBox<?> languages = findAllByType(loginView, javafx.scene.control.ComboBox.class)
+                .get(0);
         assertFalse(languages.getItems().isEmpty());
         assertNotNull(languages.getValue());
     }

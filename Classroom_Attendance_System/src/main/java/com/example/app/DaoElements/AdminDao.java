@@ -74,8 +74,7 @@ public class AdminDao {
         return insert(firstName, lastName, email, role, courses, getDefaultPasswordHash());
     }
 
-    public Admin insert(String firstName, String lastName, String email, Role role, String courses,
-            String password) {
+    public Admin insert(String firstName, String lastName, String email, Role role, String courses, String password) {
         String insertUser = """
                 INSERT INTO users (first_name, last_name, email, password, role)
                 VALUES (?, ?, ?, ?, ?)
@@ -121,13 +120,12 @@ public class AdminDao {
         update(user, nameParts[0], nameParts[1], email, role, courses, password);
     }
 
-    public void update(Admin user, String firstName, String lastName, String email, Role role,
-            String courses) {
+    public void update(Admin user, String firstName, String lastName, String email, Role role, String courses) {
         update(user, firstName, lastName, email, role, courses, null);
     }
 
-    public void update(Admin user, String firstName, String lastName, String email, Role role,
-            String courses, String password) {
+    public void update(Admin user, String firstName, String lastName, String email, Role role, String courses,
+            String password) {
         String updateUser = password == null || password.isBlank() ? """
                 UPDATE users
                 SET first_name = ?, last_name = ?, email = ?, role = ?

@@ -191,10 +191,8 @@ class AdminControllerTest {
         }
 
         @Override
-        public void update(Admin user, String firstName, String lastName, String email, Role role,
-                String courses) {
-            updateCalls.add(user.getId() + "|" + firstName + " " + lastName + "|" + email
-                    + "|" + role + "|" + courses);
+        public void update(Admin user, String firstName, String lastName, String email, Role role, String courses) {
+            updateCalls.add(user.getId() + "|" + firstName + " " + lastName + "|" + email + "|" + role + "|" + courses);
         }
 
         @Override

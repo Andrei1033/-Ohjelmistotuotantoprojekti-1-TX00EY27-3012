@@ -11,13 +11,10 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
-import javafx.scene.Cursor;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
-import javafx.scene.shape.Circle;
 import javafx.scene.text.FontWeight;
-import javafx.util.StringConverter;
 
 public class Admin {
     private final AdminController controller;
@@ -445,8 +442,7 @@ public class Admin {
             dialog.getDialogPane().getButtonTypes().add(delete);
         }
 
-        String[] existingName = user == null ? new String[]{"", ""}
-                : user.getName().trim().split("\\s+", 2);
+        String[] existingName = user == null ? new String[]{"", ""} : user.getName().trim().split("\\s+", 2);
         TextField firstName = new TextField(existingName[0]);
         TextField lastName = new TextField(existingName.length > 1 ? existingName[1] : "");
         firstName.setId("firstNameField");

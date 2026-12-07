@@ -135,8 +135,7 @@ class AdminDaoTest {
         Admin user = dao.insert("Isaac Newton", "isaac@example.com", Role.TEACHER, "Physics", "temporary");
 
         assertEquals(Role.TEACHER, user.getRole());
-        assertEquals(1, count("SELECT COUNT(*) FROM courses WHERE name = 'Physics' AND teacher_id = "
-                + user.getId()));
+        assertEquals(1, count("SELECT COUNT(*) FROM courses WHERE name = 'Physics' AND teacher_id = " + user.getId()));
         assertEquals(0, count("SELECT COUNT(*) FROM course_students WHERE student_id = " + user.getId()));
     }
 
@@ -193,8 +192,7 @@ class AdminDaoTest {
 
         dao.update(user, "Alan Turing", "alan@example.com", Role.ADMIN, "—", " ");
 
-        assertEquals(1, count("SELECT COUNT(*) FROM users WHERE user_id = " + user.getId()
-                + " AND password = 'old'"));
+        assertEquals(1, count("SELECT COUNT(*) FROM users WHERE user_id = " + user.getId() + " AND password = 'old'"));
     }
 
     @Test

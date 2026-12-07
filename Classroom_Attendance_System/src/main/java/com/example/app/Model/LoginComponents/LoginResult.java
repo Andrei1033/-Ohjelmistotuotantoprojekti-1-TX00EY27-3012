@@ -4,12 +4,7 @@ import java.util.Optional;
 
 public record LoginResult(Optional<User> user, Status status) {
     public enum Status {
-        SUCCESS,
-        MISSING_EMAIL,
-        MISSING_PASSWORD,
-        INVALID_CREDENTIALS,
-        NETWORK_ERROR,
-        DATABASE_ERROR
+        SUCCESS, MISSING_EMAIL, MISSING_PASSWORD, INVALID_CREDENTIALS, NETWORK_ERROR, DATABASE_ERROR
     }
 
     public static LoginResult success(User user) {

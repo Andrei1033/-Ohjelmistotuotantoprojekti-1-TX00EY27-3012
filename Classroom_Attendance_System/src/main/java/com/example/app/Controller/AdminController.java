@@ -91,8 +91,7 @@ public class AdminController {
         return addUser(nameParts[0], nameParts[1], email, role, courses, password);
     }
 
-    public Admin addUser(String firstName, String lastName, String email, Role role, String courses,
-            String password) {
+    public Admin addUser(String firstName, String lastName, String email, Role role, String courses, String password) {
         Admin user = password == null
                 ? adminDao.insert(firstName, lastName, email, role, courses)
                 : adminDao.insert(firstName, lastName, email, role, courses, password);
@@ -111,8 +110,8 @@ public class AdminController {
         updateUser(user, nameParts[0], nameParts[1], email, role, courses, password);
     }
 
-    public void updateUser(Admin user, String firstName, String lastName, String email, Role role,
-            String courses, String password) {
+    public void updateUser(Admin user, String firstName, String lastName, String email, Role role, String courses,
+            String password) {
         if (user == null || !users.contains(user)) {
             throw new IllegalArgumentException("Unknown user");
         }
