@@ -533,17 +533,57 @@ The application opens a JavaFX login window. A working database connection is re
 
 ## 13. Run with published Docker image
 
-```bash
-docker pull andrei1033/classroom_attendance_system:latest
+Docker can run this JavaFX desktop application, but the container cannot open a window directly on the host desktop. An X11-compatible display server must be running on the host.
 
-docker run --rm andrei1033/classroom_attendance_system:latest
-or
+### Windows
+
+1. Install and start **VcXsrv** (or Xming).
+2. Start VcXsrv with **Disable access control** enabled, and allow it through Windows Defender Firewall for private networks.
+3. In PowerShell, find the host address and pull the image:
+
+```powershell
+docker pull andrei1033/classroom_attendance_system:latest
+```
+
+Docker Desktop commonly exposes the Windows host as `host.docker.internal`. Team members have reported both of these working, depending on the published image and Docker configuration:
+
+Default entrypoint:
+
+```powershell
+docker run --rm -e DISPLAY=host.docker.internal:0 andrei1033/classroom_attendance_system:latest
+```
+
+Or if default entrypoint fails, override it to run the JAR directly:
+
+```powershell
 docker run --rm -e DISPLAY=host.docker.internal:0 --entrypoint java andrei1033/classroom_attendance_system:latest -jar /app/app.jar
 ```
 
-Published images may predate the fixes here; build locally for the Kubernetes
-workflow below. The local image excludes database credentials, so supply the
-configuration mount shown above. Docker runs the window on an invisible display.
+If Docker cannot connect to VcXsrv/Xming, try `-e DISPLAY=127.0.0.1:0` or configure Docker Desktop networking for host access.
+
+### macOS "not tested" note
+
+Install and start XQuartz, enable **Allow connections from network clients** in XQuartz settings, restart it, and allow Docker to connect:
+
+```bash
+xhost +127.0.0.1
+IP=$(ipconfig getifaddr en0)
+xhost +"$IP"
+docker run --rm -e DISPLAY="$IP:0" andrei1033/classroom_attendance_system:latest
+```
+
+### Linux "not tested" note
+
+Use the host X11 socket and allow Docker to connect to the display:
+
+```bash
+xhost +local:docker
+docker run --rm -e DISPLAY=:0 -v /tmp/.X11-unix:/tmp/.X11-unix andrei1033/classroom_attendance_system:latest
+```
+
+### Database configuration
+
+Connect the host to the Metropolia VPN if using earlier mentioned public image.
 
 ## 14. Testing Instructions
 
