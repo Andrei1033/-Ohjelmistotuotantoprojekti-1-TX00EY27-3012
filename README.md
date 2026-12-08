@@ -480,6 +480,20 @@ This is the default and simplest option.
 2. Use the application's existing database configuration. No local database import or manual `.properties` configuration should be necessary when the supplied default configuration is valid.
 3. Start the application using the run instructions below.
 
+#### Test users
+
+email: AmirDirin@metropolia.fi
+password: aaa
+role: teacher
+
+email: AaroHaavisto@metropolia.fi
+password: 1234
+role: Student
+
+email: admin1@school.edu
+password: 1234567890
+role: admin
+
 The shared database can be accessed through [Metropolia phpMyAdmin](https://users.metropolia.fi/phpMyAdmin/index.php?route=/database/export&db=andreits). Access requires the appropriate Metropolia account, VPN connection and database permissions.
 
 #### Option 2 – Use a local MariaDB database
@@ -633,6 +647,20 @@ docker run --rm -e DISPLAY=:0 -v /tmp/.X11-unix:/tmp/.X11-unix andrei1033/classr
 
 Connect the host to the Metropolia VPN if using earlier mentioned public image.
 
+### Database test users
+
+email: AmirDirin@metropolia.fi
+password: aaa
+role: teacher
+
+email: AaroHaavisto@metropolia.fi
+password: 1234
+role: Student
+
+email: admin1@school.edu
+password: 1234567890
+role: admin
+
 ## 14. Testing Instructions
 
 ### Run automated tests
@@ -692,8 +720,8 @@ repository-root/
 │   ├── Sprint_6/                 # Sprint 6 plan and review
 │   ├── Sprint_7/                 # Sprint 7 plan and review
 │   ├── Sprint_8/                 # Sprint 8 plan and review
-│   ├── SQLKaaviot/               # Database test transcript
-│   ├── docs/                     # Test plans, SQL and design documents
+│   ├── SQL_schema-&-SQL_Tests/   # Database schema and CRUD test results
+│   ├── docs/                     # Test plans & results and design documents
 │   ├── Projekti Suunitelma.pdf   # Project plan
 │   ├── Visio.pdf                 # Product vision
 │   └── Tilastotietojen dokumentaatio.pdf
