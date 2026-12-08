@@ -242,6 +242,8 @@ src/main/java/com/example/app/Localisation/i18n.java
 
 `FontSupport.java` provides font and right-to-left support. When adding or changing interface text, the corresponding translation key should be maintained in each language bundle.
 
+
+
 ### Kubernetes deployment
 
 The repository includes Kubernetes manifests under `Classroom_Attendance_System/k8s/`:
@@ -547,6 +549,63 @@ Or if default entrypoint fails, override it to run the JAR directly:
 ```powershell
 docker run --rm -e DISPLAY=host.docker.internal:0 --entrypoint java andrei1033/classroom_attendance_system:latest -jar /app/app.jar
 ```
+
+
+### Run with Kubernetes (local Minikube)
+```bash
+minikube start -p classroom-local --driver=docker
+docker build -t classroom-attendance-system:k8s-v1 .
+minikube -p classroom-local image load classroom-attendance-system:k8s-v1
+kubectl --context=classroom-local apply -f k8s/namespace.yaml
+```
+
+Copy `k8s/database.properties.example` to `k8s/database.properties.local`
+and enter the MariaDB URL, username and password. This local file is ignored
+by Git. The database must be reachable from inside the cluster (including
+VPN routing if needed); `localhost` refers to the pod, not your computer.
+Initialize the database with the SQL schema linked above if necessary.
+
+```bash
+kubectl --context=classroom-local -n classroom create secret generic classroom-db --from-file=database.properties=k8s/database.properties.local
+kubectl kustomize k8s
+kubectl --context=classroom-local apply -k k8s
+kubectl --context=classroom-local -n classroom set image deployment/classroom-attendance classroom-attendance=classroom-attendance-system:k8s-v1
+kubectl --context=classroom-local -n classroom rollout status deployment/classroom-attendance --timeout=180s
+kubectl --context=classroom-local -n classroom get pods
+kubectl --context=classroom-local -n classroom logs deployment/classroom-attendance
+```
+
+The manifest retains the published `khaledmarai/classroom_system:latest`
+image; the `set image` command selects the freshly built local version with
+the container and external configuration fixes. Reapply that command after
+`apply -k`. For a shared cluster, publish the corrected image with a versioned
+tag and update the deployment's image before applying it. For subsequent local
+builds, use a new tag (for example `k8s-v2`) in the build, image-load and set-image
+commands to avoid reusing a cached image.
+
+The Secret is mounted at `/config/database.properties`, and
+`DATABASE_CONFIG_FILE` tells the application to read it instead of the bundled
+configuration. Never commit credentials. After changing the Secret, restart
+the application:
+
+```bash
+kubectl --context=classroom-local -n classroom rollout restart deployment/classroom-attendance
+kubectl --context=classroom-local -n classroom rollout status deployment/classroom-attendance --timeout=180s
+```
+
+This is a **JavaFX desktop application**. Xvfb provides an invisible display
+inside the container; Kubernetes does not expose an interactive window or web
+page. There is no HTTP server, so no Service or Ingress is needed. Use the local
+desktop launch instructions for interactive use. Startup and readiness probes
+check that the Java process exists; they do not verify database connectivity or
+successful login. Tini starts the virtual-display launcher as a child process so
+Xvfb can signal that its display is ready.
+
+For startup errors, use `kubectl --context=classroom-local -n classroom describe
+pods` and the logs command above. To remove the application, run
+`kubectl --context=classroom-local delete namespace classroom` (this also deletes
+its Secret). To remove the entire dedicated local cluster, run
+`minikube delete -p classroom-local`.
 
 If Docker cannot connect to VcXsrv/Xming, try `-e DISPLAY=127.0.0.1:0` or configure Docker Desktop networking for host access.
 
