@@ -64,12 +64,12 @@ The project followed an Agile/Scrum-inspired approach. Work was organised into u
 
 The course README instructions specify eight sprints, each two weeks long. The project plan PDF contains an earlier eight-week MVP schedule and a four-sprint outline. The sprint documentation available in this repository covers Sprints 5–8. The summaries below distinguish documented work from early project-plan information.
 
-| Sprint | Main focus | Planning | Review |
-|---|---|---|---|
-| Sprint 1 | Project planning, product vision, scope, risks and backlog | To be added | To be added |
-| Sprint 2 | Requirements, use cases, database design and testing strategy | To be added | To be added |
-| Sprint 3 | JavaFX UI implementation, automated testing, code coverage and Jenkins CI | To be added | To be added |
-| Sprint 4 | Docker containerisation and container-based development/testing | To be added | To be added |
+| Sprint | Main focus | Planning | Review                                                                  |
+|---|---|---|-------------------------------------------------------------------------|
+| Sprint 1 | Project planning, product vision, scope, risks and backlog | [Sprint 1 plan](Documents/Sprint_1/Sprintti1_suunnitelma.md) | [Sprint 1 review](Documents/Sprint_1/Sprintti1_katselmointiraportti.md) |
+| Sprint 2 | Requirements, use cases, database design and testing strategy | [Sprint 2 plan](Documents/Sprint_2/Sprintti2_suunnitelma.md) | [Sprint 2 review](Documents/Sprint_2/Sprintti2_katselmointiraportti.md) |
+| Sprint 3 | JavaFX UI implementation, automated testing, code coverage and Jenkins CI | [Sprint 3 plan](Documents/Sprint_3/Sprintti3_suunnitelma.md) | [Sprint 3 review](Documents/Sprint_3/Sprintti3_katselmointiraportti.md) |
+| Sprint 4 | Docker containerisation and container-based development/testing | [Sprint 4 plan](Documents/Sprint_4/Sprintti4_suunnitelma.md) | [Sprint 4 review](Documents/Sprint_4/Sprintti4_katselmointiraportti.md) |
 | Sprint 5 | UI localisation, language selection and Arabic right-to-left support. Database-localisation work was planned during this sprint, with implementation treated as Sprint 6 work. | [Sprint 5 plan](Documents/Sprint_5/Sprintti5_suunnitelma.md) | [Sprint 5 review](Documents/Sprint_5/Sprintti5_katselmointiraportti.md) |
 | Sprint 6 | Database localisation, translation data, statistics, architecture documentation, SonarScanner analysis and code refactoring | [Sprint 6 plan](Documents/Sprint_6/Sprintti6_suunnitelma.md) | [Sprint 6 review](Documents/Sprint_6/Sprintti6_katselmointiraportti.md) |
 | Sprint 7 | Functional and non-functional testing, UAT, heuristic evaluation, static analysis and bug fixing | [Sprint 7 plan](Documents/Sprint_7/Sprintti7_suunnitelma.md) | [Sprint 7 review](Documents/Sprint_7/Sprintti7_katselmointiraportti.md) |
